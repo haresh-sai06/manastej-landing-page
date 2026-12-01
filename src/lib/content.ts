@@ -352,8 +352,7 @@ export const team = {
     { name: "Daliya Chakraborty", role: "Founder & CEO", photo: "/team/daliya.webp" as string | null, bio: "Spent five years inside India's institutions, watching burnout go unnoticed, and built Manastej's first version herself." },
     { name: "Haresh Sainaath S", role: "Technical Lead", photo: "/team/haresh.webp" as string | null, bio: "Builds the web, phone and admin apps, and live session transcription." },
     { name: "Ashwath Srinivasan", role: "AI & ML Lead", photo: "/team/ashwath.webp" as string | null, bio: "Builds the session notes AI and the clinical record." },
-    // TODO(asset): add /team/vedant.webp, then set `photo`.
     { name: "Srishti Anand", role: "AI & ML Engineer", photo: "/team/srishti.webp" as string | null, bio: "Builds the AI that turns work patterns into team insight." },
-    { name: "Vedant Bhamare", role: "AI and Full Stack", photo: null as string | null, bio: "Builds the backend, the AI workflows and the app layer." },
+    { name: "Vedant Bhamare", role: "AI and Full Stack", photo: "/team/vedant.webp" as string | null, bio: "Builds the backend, the AI workflows and the app layer." },
   ],
 };
