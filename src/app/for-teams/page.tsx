@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { forTeams, seo } from "@/lib/content";
+import { seo } from "@/lib/content";
 import { Page } from "@/components/subpage/PageFrame";
-import { Block, Cards, Cta, Text } from "@/components/PageBlocks";
+import { PressureStage } from "@/components/subpage/forteams/PressureStage";
 
 export const metadata: Metadata = {
   title: seo.forTeams.title,
@@ -12,11 +12,7 @@ export const metadata: Metadata = {
 export default function ForTeamsPage() {
   return (
     <Page>
-      <Block h1 title={forTeams.title} lede={forTeams.lede}>
-        <Cards items={forTeams.items} />
-        <Text>{forTeams.stat}</Text>
-        <Cta keys={forTeams.ctas} />
-      </Block>
+      <PressureStage />
     </Page>
   );
 }

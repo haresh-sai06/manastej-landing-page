@@ -380,3 +380,79 @@ html.js-motion [data-tide].tide-panel {
   .feat-row::details-content { transition: none; }
 }
 
+/* ===== for-teams pressure map (appended) ===== */
+.teams-grid {
+  background-image:
+    linear-gradient(to right, rgba(157, 196, 190, 0.10) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(157, 196, 190, 0.10) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.teams-drift {
+  background:
+    radial-gradient(ellipse at 18% 28%, rgba(42, 143, 133, 0.38), transparent 52%),
+    radial-gradient(ellipse at 84% 74%, rgba(242, 196, 109, 0.16), transparent 48%);
+  animation: teams-drift calc(var(--dur-breath) * 8) var(--ease-breath) infinite;
+}
+@keyframes teams-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(2.5%, -1.5%, 0); }
+}
+.teams-rail { display: none; }
+.heat-full { display: none; }
+.heat-compact { display: block; }
+.teams-panel + .teams-panel { border-top: 1px solid rgba(157, 196, 190, 0.12); }
+.teams-door { transform-origin: left center; transform-style: preserve-3d; }
+[data-rail-step] { color: rgba(157, 196, 190, 0.5); }
+[data-rail-step][data-active="1"] { color: #56d4cf; }
+
+@media (min-width: 1100px) and (min-height: 650px) {
+  .heat-full { display: block; }
+  .heat-compact { display: none; }
+  .teams-stage {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: start;
+    padding-top: 5.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .teams-rail {
+    display: flex;
+    position: sticky;
+    top: 6rem;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-self: start;
+    min-height: 12rem;
+    border-right: 1px solid rgba(157, 196, 190, 0.16);
+    padding-right: 1rem;
+  }
+  .teams-fraction { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1100px) and (min-height: 650px) {
+  .teams-stage.is-live {
+    height: 100svh;
+    overflow: hidden;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .teams-stage.is-live .teams-rail {
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    justify-content: center;
+  }
+  .teams-stage.is-live .teams-panel {
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top: 0;
+  }
+  .teams-stage.is-live [data-panels] {
+    min-height: 0;
+    height: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teams-drift { animation: none; }
+}
+
