@@ -14,6 +14,8 @@ export const MQ = {
   desktop: "(prefers-reduced-motion: no-preference) and (min-width: 1100px) and (min-height: 650px)",
   mobile: "(prefers-reduced-motion: no-preference) and ((max-width: 1099px) or (max-height: 649px))",
   reduced: "(prefers-reduced-motion: reduce)",
+  // Any viewport, as long as the visitor has not asked for reduced motion. Used for light, non-pinned effects.
+  any: "(prefers-reduced-motion: no-preference)",
 };
 
 /**

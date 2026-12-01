@@ -1,83 +1,38 @@
 "use client";
-import Image from "next/image";
 import { useRef } from "react";
-import { join, contactEmail, contactPhone, contactPhoneHref, nav } from "@/lib/content";
+import { footer } from "@/lib/content";
 import { useScene, gsap, MQ } from "@/lib/motion";
+import Footer from "@/components/shared/Footer";
 
+/** Closing "dawn" band carrying the doc's footer line, then the shared footer. Teal only. */
 export default function Join() {
   const root = useRef<HTMLElement>(null);
   useScene(root, (mm, el) => {
-    mm.add(MQ.motion, () => {
-      // Dawn: the radiance orb rises while layers separate
-      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top bottom", end: "bottom bottom", scrub: 0.6 } });
-      tl.fromTo(".jn-sun", { yPercent: 60, scale: 0.7 }, { yPercent: 0, scale: 1 }, 0)
-        .fromTo(".jn-sky", { opacity: 0 }, { opacity: 1 }, 0)
-        .fromTo(".jn-copy > *", { y: 80, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06 }, 0.25)
-        .fromTo(".jn-hill-a", { yPercent: 30 }, { yPercent: 0 }, 0)
-        .fromTo(".jn-hill-b", { yPercent: 60 }, { yPercent: 0 }, 0);
-
-      // Magnetic CTA
-      const btn = el.querySelector<HTMLElement>(".jn-cta");
-      if (btn && matchMedia("(hover: hover)").matches) {
-        const x = gsap.quickTo(btn, "x", { duration: 0.6, ease: "power3" });
-        const y = gsap.quickTo(btn, "y", { duration: 0.6, ease: "power3" });
-        const move = (e: PointerEvent) => { const r = btn.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.3); y((e.clientY - r.top - r.height / 2) * 0.3); };
-        const leave = () => { x(0); y(0); };
-        btn.addEventListener("pointermove", move); btn.addEventListener("pointerleave", leave);
-        return () => { btn.removeEventListener("pointermove", move); btn.removeEventListener("pointerleave", leave); };
-      }
+    // Non-pinned scrub (transform/opacity only), so it also runs on phones. Off with reduced motion.
+    mm.add(MQ.any, () => {
+      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el.querySelector(".jn-scene"), start: "top bottom", end: "bottom bottom", scrub: 0.6 } });
+      tl.fromTo(el.querySelector(".jn-sun"), { yPercent: 60, scale: 0.7 }, { yPercent: 0, scale: 1 }, 0)
+        .fromTo(el.querySelector(".jn-sky"), { opacity: 0 }, { opacity: 1 }, 0)
+        .fromTo(el.querySelectorAll(".jn-copy > *"), { y: 60, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06 }, 0.25)
+        .fromTo(el.querySelector(".jn-hill-a"), { yPercent: 30 }, { yPercent: 0 }, 0)
+        .fromTo(el.querySelector(".jn-hill-b"), { yPercent: 60 }, { yPercent: 0 }, 0);
     });
   });
 
   return (
-    <section id="contact" ref={root} aria-labelledby="join-title" className="relative overflow-hidden bg-ink">
-      <div className="relative min-h-[100svh]">
-        <div className="jn-sky absolute inset-0 bg-[linear-gradient(180deg,#051311_0%,#0a211e_40%,#1e6b63_75%,#f2c46d_115%)]" aria-hidden="true" />
-        <div className="jn-sun absolute left-1/2 top-[56%] h-[70vmin] w-[70vmin] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#fff6dc_0%,#f2c46d_30%,rgba(242,196,109,.25)_55%,transparent_70%)]" aria-hidden="true" />
+    <>
+    <section id="contact" ref={root} aria-label={footer.tagline} className="relative overflow-hidden bg-ink">
+      <div className="jn-scene relative min-h-[70svh] md:min-h-[90svh]">
+        <div className="jn-sky absolute inset-0 bg-[linear-gradient(180deg,#051311_0%,#0a211e_40%,#1e6b63_75%,#3db8ad_115%)]" aria-hidden="true" />
+        <div className="jn-sun absolute left-1/2 top-[56%] h-[70vmin] w-[70vmin] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#e8f6f4_0%,#56d4cf_30%,rgba(86,212,207,.25)_55%,transparent_70%)]" aria-hidden="true" />
         <svg className="jn-hill-a absolute inset-x-0 bottom-0 h-[38%] w-full" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220C240 140 420 120 720 190s520 40 720-30V400H0Z" fill="#0f2f2b" /></svg>
         <svg className="jn-hill-b absolute inset-x-0 bottom-0 h-[28%] w-full" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160c260 70 520 80 760 20s480-60 680 10V300H0Z" fill="#051311" /></svg>
-
-        <div className="jn-copy relative z-10 mx-auto flex min-h-[100svh] max-w-4xl flex-col items-center justify-center px-5 pb-[26vh] pt-24 text-center">
-          <p className="eyebrow mb-5 text-mint">{join.label}</p>
-          <h2 id="join-title" className="font-serif text-4xl leading-[0.98] text-foam sm:text-5xl lg:text-8xl">
-            Let&apos;s make support <em className="text-radiance">easy to reach.</em>
-          </h2>
-          <p className="mt-5 max-w-lg text-base text-mist sm:mt-6 sm:text-lg">{join.body}</p>
-          <a href={`mailto:${contactEmail}`} className="jn-cta mt-8 inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-foam px-6 py-4 font-semibold text-ink shadow-[0_20px_60px_-15px_rgba(242,196,109,.6)] sm:mt-10 sm:px-8">
-            {join.cta} <span aria-hidden="true">↗</span>
-          </a>
-          <p className="mt-5 text-sm font-medium text-mist">
-            <a href={`mailto:${contactEmail}`} className="hover:underline hover:text-foam">{contactEmail}</a>
-            <span className="mx-2 opacity-40" aria-hidden="true">·</span>
-            <a href={contactPhoneHref} className="hover:underline hover:text-foam">{contactPhone}</a>
-          </p>
+        <div className="jn-copy relative z-10 mx-auto flex min-h-[70svh] max-w-4xl flex-col items-center justify-center px-5 pb-[24vh] pt-24 text-center md:min-h-[90svh]">
+          <p className="font-serif text-4xl leading-[0.98] text-foam sm:text-5xl lg:text-8xl">{footer.tagline}</p>
         </div>
       </div>
-
-      <footer className="relative border-t border-white/5 bg-ink">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-teal"><Image src="/manastej-mark.webp" alt="" width={30} height={23} /></span>
-            <div>
-              <p className="font-serif text-2xl text-foam">Manastej</p>
-              <p className="text-xs text-mist">{join.closing}</p>
-            </div>
-          </div>
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-mist">
-              {nav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-foam">{n.label}</a></li>)}
-            </ul>
-          </nav>
-          <div className="text-xs text-mist/70 md:text-right">
-            <p>
-              <a href={`mailto:${contactEmail}`} className="hover:text-foam">{contactEmail}</a>
-              <span className="mx-1.5 opacity-40" aria-hidden="true">·</span>
-              <a href={contactPhoneHref} className="hover:text-foam">{contactPhone}</a>
-            </p>
-            <p className="mt-1">Where Science Meets the Soul · © 2026</p>
-          </div>
-        </div>
-      </footer>
     </section>
+    <Footer showTagline={false} />
+    </>
   );
 }

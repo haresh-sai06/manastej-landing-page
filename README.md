@@ -2,7 +2,7 @@
 
 A premium, motion-rich redesign concept for [manastej.com](https://manastej.com), built with Next.js 15 (App Router), Tailwind CSS v4, GSAP ScrollTrigger and Lenis.
 
-All copy comes from the current manastej.com. See [`DESIGN.md`](./DESIGN.md) for the concept, inspirations, motion system and open TODOs.
+All copy comes from Daliya's "Manastej website: final copy" (Nov 30, 2026) and lives in `src/lib/content.ts`. See [`DESIGN.md`](./DESIGN.md) for the concept, inspirations, motion system and open TODOs.
 
 ```bash
 npm install

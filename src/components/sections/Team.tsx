@@ -7,45 +7,32 @@ import { useScene, MQ, riseIn } from "@/lib/motion";
 export default function Team() {
   const root = useRef<HTMLElement>(null);
   useScene(root, (mm, el) => {
-    mm.add(MQ.motion, () => riseIn(el));
+    mm.add(MQ.any, () => riseIn(el));
   });
   return (
-    <section id="team" ref={root} aria-labelledby="team-title" className="relative bg-deep py-28 text-foam md:py-40">
+    <section ref={root} aria-labelledby="team-title" className="relative bg-deep pb-28 pt-[calc(var(--strip-h)+8rem)] text-foam md:pb-40 md:pt-[calc(var(--strip-h)+10rem)]">
       <div className="mx-auto max-w-6xl px-5">
-        <p data-rise className="eyebrow mb-5 text-center text-mint">{team.label}</p>
-        <h2 id="team-title" data-rise className="mx-auto max-w-3xl text-center font-serif text-4xl leading-[0.98] sm:text-5xl lg:text-7xl">{team.title}</h2>
-        <div className="mt-16 flex flex-col gap-14 md:mt-24 md:gap-20">
-          {team.members.map((m, i) => {
-            const flip = i % 2 === 1;
-            return (
-              <article
-                key={m.name}
-                data-rise
-                className={`grid min-w-0 items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-14 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}
-              >
-                {/* Cutout portraits — transparent bg sits directly on deep green */}
-                <div className="relative aspect-[4/5] w-full max-w-[22rem] justify-self-center lg:max-w-none">
-                  <Image
-                    src={m.photo}
-                    alt={`Portrait of ${m.name}`}
-                    fill
-                    sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 100vw"
-                    className="object-contain object-center"
-                  />
-                </div>
-                <div className={flip ? "lg:text-right" : ""}>
-                  <h3 className="break-words font-serif text-3xl leading-tight text-foam sm:text-4xl lg:text-5xl">{m.name}</h3>
-                  {m.role && <p className="eyebrow mt-4 text-mint">{m.role}</p>}
-                  {m.bio && (
-                    <p className={`mt-5 max-w-xl whitespace-pre-line text-[15px] leading-relaxed text-mist sm:text-base lg:text-[17px] ${flip ? "lg:ml-auto" : ""}`}>
-                      {m.bio}
-                    </p>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
+        <h1 id="team-title" data-rise className="mx-auto max-w-3xl text-center font-serif text-5xl leading-[0.98] sm:text-6xl lg:text-7xl">{team.title}</h1>
+        <p data-rise className="mx-auto mt-6 max-w-2xl text-center text-lg text-mist md:text-xl">{team.lede}</p>
+        <ul className="mt-16 grid gap-10 sm:grid-cols-2 md:mt-24 lg:grid-cols-3">
+          {team.members.map((m) => (
+            <li key={m.name} data-rise className="flex min-w-0 flex-col items-center text-center">
+              <div className="relative aspect-[4/5] w-full max-w-[18rem]">
+                {m.photo ? (
+                  <Image src={m.photo} alt={`Portrait of ${m.name}`} fill sizes="(min-width: 1024px) 18rem, (min-width: 640px) 40vw, 80vw" className="object-contain object-bottom" />
+                ) : (
+                  // TODO(asset): photo pending. Monogram tile until the image is added in content.ts.
+                  <div className="grid h-full w-full place-items-center rounded-[28px] bg-pine/70 ring-1 ring-mist/15" aria-hidden="true">
+                    <span className="font-serif text-7xl text-mint/60">{m.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
+                  </div>
+                )}
+              </div>
+              <h2 className="mt-6 break-words font-serif text-3xl leading-tight text-foam">{m.name}</h2>
+              <p className="eyebrow mt-3 text-mint">{m.role}</p>
+              <p className="mt-4 max-w-xs text-base leading-relaxed text-mist">{m.bio}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
