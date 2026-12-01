@@ -1,7 +1,7 @@
 "use client";
-import Image from "next/image";
 import { useRef } from "react";
-import { join, ctas, contactEmail, contactPhone, contactPhoneHref, nav, navSections } from "@/lib/content";
+import { join, ctas, contactEmail, contactPhone, contactPhoneHref } from "@/lib/content";
+import Footer from "@/components/Footer";
 import { useScene, gsap, MQ } from "@/lib/motion";
 
 export default function Join() {
@@ -40,7 +40,7 @@ export default function Join() {
         <div className="jn-copy relative z-10 mx-auto flex min-h-[100svh] max-w-4xl flex-col items-center justify-center px-5 pb-[26vh] pt-24 text-center">
           <p className="eyebrow mb-5 text-mint">{join.label}</p>
           <h2 id="join-title" className="font-serif text-4xl leading-[0.98] text-foam sm:text-5xl lg:text-8xl">
-            Both apps are <em className="text-radiance">built.</em>
+            Fix the work. <em className="text-radiance">Protect the person.</em>
           </h2>
           <p className="mt-5 max-w-lg text-base text-mist sm:mt-6 sm:text-lg">{join.body}</p>
           <a href={`mailto:${contactEmail}`} className="jn-cta mt-8 inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-foam px-6 py-4 font-semibold text-ink shadow-[0_20px_60px_-15px_rgba(242,196,109,.6)] sm:mt-10 sm:px-8">
@@ -61,30 +61,7 @@ export default function Join() {
         </div>
       </div>
 
-      <footer className="relative border-t border-white/5 bg-ink">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-teal"><Image src="/manastej-mark.webp" alt="" width={30} height={23} /></span>
-            <div>
-              <p className="font-serif text-2xl text-foam">Manastej</p>
-              <p className="text-xs text-mist">{join.closing}</p>
-            </div>
-          </div>
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-mist">
-              {[...nav, ...navSections].map((n) => <li key={n.href}><a href={n.href} className="hover:text-foam">{n.label}</a></li>)}
-            </ul>
-          </nav>
-          <div className="text-xs text-mist/70 md:text-right">
-            <p>
-              <a href={`mailto:${contactEmail}`} className="hover:text-foam">{contactEmail}</a>
-              <span className="mx-1.5 opacity-40" aria-hidden="true">·</span>
-              <a href={contactPhoneHref} className="hover:text-foam">{contactPhone}</a>
-            </p>
-            <p className="mt-1">© 2026</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </section>
   );
 }

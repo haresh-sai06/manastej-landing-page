@@ -26,7 +26,7 @@ export const hero = {
   eyebrow: "Manastej",
   title: "Burnout starts in the calendar. So do we.",
   sub: "Manastej sees when someone has too much work, helps them say no, and gives them private care their company never sees",
-  body: "We haven't launched yet. Everything on this page is built and being tested.",
+  body: "",
   quote: "Measure the work, not the person.",
   tagline: "Your company sees teams. Never you.",
   pillars: ["My Shield", "Pushback Copilot", "Fair Assign", "Honest Deadlines"],
@@ -41,8 +41,8 @@ export const problem = {
   body: "Webinars, apps and team-building days try to fix the person. Burnout comes from the work. Manastej fixes the work, and shows what overwork costs you in rupees.",
   stats: [
     { label: "Poor mental health costs Indian employers about", value: "$14B", note: "a year, mostly from people working while unwell and people leaving (Deloitte India, 2022)" },
-    { label: "You can undo any answer for", value: "24 hours", note: "in My Shield" },
-    { label: "Languages for live therapy notes", value: "4", note: "English, Hindi, Bengali and Tamil" },
+    { label: "HR sees", value: "Zero names", note: "Only team totals, never individuals" },
+    { label: "Surveys needed", value: "None", note: "No surveys. Team totals only." },
     { label: "Raw data is deleted after", value: "90 days", note: "A monthly data receipt shows exactly what we used." },
   ],
   failuresLabel: "Measure the work, not the person",
@@ -107,7 +107,7 @@ export const privacy = {
 export const tech = {
   label: "05 / Care",
   title: "Support for every hard moment",
-  body: "Built and being tested. Available when we launch.",
+  body: "",
   items: [
     { title: "Asha", body: "Our AI companion, there at 2 a.m. She hands you to a real person when you need one." },
     { title: "Mann Ka Dost", body: "Trained peer listeners on a call, one tap away. Human to human." },
@@ -130,7 +130,7 @@ export const audience = {
 
 export const join = {
   label: "07 / Get Started",
-  title: "Both apps are built.",
+  title: "Fix the work. Protect the person.",
   body: "See it work with your team's real questions.",
   cta: "Book a demo",
   closing: "Measure the work, not the person.",
@@ -140,13 +140,28 @@ export const team = {
   label: "Our Team",
   title: "The people behind Manastej",
   members: [
-    { name: "Daliya Chakraborty", role: "Founder & CEO", photo: "/team/daliya.webp", bio: "Spent five years inside India's institutions, watching burnout go unnoticed, and built Manastej's first version herself." },
-    { name: "Haresh Sainaath S", role: "Technical Lead", photo: "/team/haresh.webp", bio: "Builds the web, phone and admin apps, and live session transcription." },
-    { name: "Ashwath Srinivasan", role: "AI & ML Lead", photo: "/team/ashwath.webp", bio: "Builds the session notes AI and the clinical record." },
-    { name: "Srishti Anand", role: "AI & ML Engineer", photo: "/team/srishti.webp", bio: "Core team member working on LLM training, fine-tuning and evaluation, turning insights from Manastej's apps into useful intelligence, and on VUCA AI, which reads workplace patterns for volatility, uncertainty, complexity and ambiguity. Experienced in generative AI, multi-agent systems and RAG, she built FinAgentX, a multi-agent investment decision-support platform, SmartFarm AI for crop disease detection, and WanderAI, a multi-agent travel planner. Focused on practical, explainable and dependable AI." },
-    { name: "Vedant Bhamare", role: "AI + Full Stack Engineer", photo: "/team/vedant.webp", bio: "AI and full stack engineer specialising in agentic AI, multi-agent systems and generative AI, with 13+ applications built from concept to deployment. His signature project, InsightGen, uses LangGraph agents and a RAG pipeline to turn scattered institutional documents into evidence-grounded NAAC reports. Works across Python, FastAPI, LangChain, Next.js and MongoDB, and placed in the Top 10 of 200 teams at the ByteCamp Hackathon. At Manastej, he builds the AI workflows, backend and app experience." },
+    {
+      name: "Daliya Chakraborty",
+      role: "Founder & CEO",
+      photo: "/team/daliya.webp",
+      bio: "Before founding Manastej, Daliya Chakraborty spent five years on the frontlines of Indian education and institutional systems - where she witnessed firsthand how traditional organizations fail the human mind. Surrounded by silent burnout, lagging indicators, and one-size-fits-all interventions, she realized that the mental wellness crisis wasn’t just a clinical problem; it was an infrastructure failure.\n\nRefusing to wait for a legacy industry to modernize, Daliya became a self-taught systems architect. Leveraging Python, Firebase, and Gemini AI, she single-handedly engineered Manastej’s foundational stack - from its proprietary Cognitive Flow Tracker to its clinical access architecture and billing engine. By approaching mental health through the lens of a geographer, educator, and data technologist - rather than traditional clinical orthodoxy - she designed what institutions were missing: a shift from reactive crisis management to proactive, predictive care.\n\nThat relentless bias for action defines her career. A Republic Day NCC representative, Governor’s Silver Medalist, and author of How I Built the Hiring Velocity Method™, Daliya combines military-grade discipline with deep human empathy - building the next generation of behavioural infrastructure where every mind is seen, supported, and valued.",
+    },
+    {
+      name: "Haresh Sainaath S",
+      role: "Technical Lead",
+      photo: "/team/haresh.webp",
+      bio: "In an industry obsessed with quick patches, Haresh Sainaath operates on a foundational truth: hacks don’t scale; systems do. Bridging AI & ML studies at Sri Krishna College of Technology with relentless production execution, he engineers infrastructure where performance is the ultimate user experience. Moving effortlessly across Rust, Tauri, Next.js, Python, and LangGraph, he pairs telemetry-first backends with 60fps motion-led interfaces. From shipping Nexa Ride to the Apple App Store at Dendo to building voice-driven industrial automation at Tenneco, his bias for action is unmistakable. With 27 architected builds - including real-time AI flood rescue engines (ReliefStream) and hybrid RAG pipelines - Haresh doesn’t just write code. Blending systems-level precision with AI innovation, he builds resilient digital infrastructure designed to perform when it matters most.",
+    },
+    {
+      name: "Ashwath Srinivasan",
+      role: "AI & ML Lead",
+      photo: "/team/ashwath.webp",
+      bio: "Building intelligence beyond algorithms, Ashwath Srinivasan specialises in Agentic AI, LLM fine-tuning, and advanced RAG architectures. With hands-on experience at Hexaware Technologies and expertise in LangGraph, Python, and neural networks, he transforms complex AI concepts into reliable, measurable solutions. From improving model accuracy to engineering intelligent automation, he brings research-driven innovation to the forefront.\n\nAt Manastej, he drives the intelligence powering human-centred innovation.",
+    },
     { name: "Disha", role: "HR Analyst", photo: "/team/disha.webp", bio: "HR Analyst at Manastej, working at the intersection of people analytics, organisational wellbeing and technology. Led the “Jo Koi Nahi Sunta, Hum Sunte Hain” campaign, encouraging people to share real stories of mental health struggles, resilience and personal transformation through blogs and social media. Also built technology projects, including PRAVAH, a real-time flood hazard alert and GIS decision-support platform, and an AI-based multilingual handwritten character recognition system. Passionate about combining analytical thinking, innovation and human-centric initiatives to create meaningful impact." },
-  ],
+    { name: "Vedant Bhamare", role: "AI + Full Stack Engineer", photo: "/team/vedant.webp", bio: "AI and full stack engineer specialising in agentic AI, multi-agent systems and generative AI, with 13+ applications built from concept to deployment. His signature project, InsightGen, uses LangGraph agents and a RAG pipeline to turn scattered institutional documents into evidence-grounded NAAC reports. Works across Python, FastAPI, LangChain, Next.js and MongoDB, and placed in the Top 10 of 200 teams at the ByteCamp Hackathon. At Manastej, he builds the AI workflows, backend and app experience." },
+    { name: "Srishti Anand", role: "AI & ML Engineer", photo: "/team/srishti.webp", bio: "Core team member working on LLM training, fine-tuning and evaluation, turning insights from Manastej's apps into useful intelligence, and on VUCA AI, which reads workplace patterns for volatility, uncertainty, complexity and ambiguity. Experienced in generative AI, multi-agent systems and RAG, she built FinAgentX, a multi-agent investment decision-support platform, SmartFarm AI for crop disease detection, and WanderAI, a multi-agent travel planner. Focused on practical, explainable and dependable AI." },
+  ]
 };
 
 // ---------- Pages that do not exist on main (new routes) ----------
@@ -328,7 +343,7 @@ export const individuals = {
     { title: "Humdard", body: "Video therapy with a licensed therapist." },
     { title: "Teju's garden and Tideways", body: "Calm check-ins and breathing, with no guilt streaks." },
   ] as Item[],
-  pricing: "Pay as you go from a wallet. We'll share prices when we launch.",
+  pricing: "Pay as you go from a wallet.",
   ctas: ["waitlist"] as CtaKey[],
 };
 

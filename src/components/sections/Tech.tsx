@@ -41,7 +41,7 @@ export default function Tech() {
           <h2 id="tech-title" className="font-serif text-4xl leading-[0.98] text-foam sm:text-5xl lg:text-7xl">
               Support for every <em className="text-radiance">hard moment</em>
             </h2>
-            <p className="mx-auto mt-6 max-w-md text-mist">{tech.body}</p>
+            {tech.body ? <p className="mx-auto mt-6 max-w-md text-mist">{tech.body}</p> : null}
           </div>
 
           {/* Orbit (desktop + motion) */}
