@@ -41,7 +41,7 @@ export const problem = {
   body: "Webinars, apps and team-building days try to fix the person. Burnout comes from the work. Manastej fixes the work, and shows what overwork costs you in rupees.",
   stats: [
     { label: "Poor mental health costs Indian employers about", value: "$14B", note: "a year, mostly from people working while unwell and people leaving (Deloitte India, 2022)" },
-    { label: "HR sees", value: "Zero names", note: "Only team totals, never individuals" },
+    { label: "Spots burnout building", value: "Weeks early", note: "A private radar watches 28 days of your capacity. The nudge goes to you only." },
     { label: "Surveys needed", value: "None", note: "No surveys. Team totals only." },
     { label: "Raw data is deleted after", value: "90 days", note: "A monthly data receipt shows exactly what we used." },
   ],
