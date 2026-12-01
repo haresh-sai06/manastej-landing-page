@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import { privacyPage, seo } from "@/lib/content";
+import { seo } from "@/lib/content";
 import { Page } from "@/components/subpage/PageFrame";
-import { Block, Cards } from "@/components/PageBlocks";
+import { PrivacyHero } from "@/components/subpage/privacy/PrivacyHero";
+import { NeverCollect } from "@/components/subpage/privacy/NeverCollect";
+import { RoleSwitcher } from "@/components/subpage/privacy/RoleSwitcher";
+import { DataReceipt } from "@/components/subpage/privacy/DataReceipt";
+import { PrivacyClose } from "@/components/subpage/privacy/PrivacyClose";
 
 export const metadata: Metadata = {
   title: seo.privacy.title,
@@ -12,13 +16,11 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <Page>
-      <Block h1 title={privacyPage.title}>
-        <Cards items={privacyPage.sections} />
-      </Block>
-      <Block title={privacyPage.whoTitle}>
-        <Cards items={privacyPage.who.map(([title, body]) => ({ title, body }))} />
-      </Block>
-      <Block title={privacyPage.controls.title} lede={privacyPage.controls.body} />
+      <PrivacyHero />
+      <NeverCollect />
+      <RoleSwitcher />
+      <DataReceipt />
+      <PrivacyClose />
     </Page>
   );
 }
