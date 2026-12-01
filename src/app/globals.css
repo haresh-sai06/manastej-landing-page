@@ -244,3 +244,139 @@ html.js-motion [data-tide].tide-panel {
   .tide-wave-one { opacity: 1; }
 }
 
+/* ===== features week (appended) ===== */
+.feat-pin { display: none; }
+.feat-flow { display: block; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 1100px) and (min-height: 650px) {
+  .feat-pin { display: block; margin-top: -5rem; }
+  .feat-flow { display: none; }
+  .feat-pin h1 { font-size: clamp(2.35rem, 4.2vw, 4.4rem); }
+}
+
+.feat-rail { display: grid; }
+.feat-cap { grid-area: 1 / 1; }
+.feat-cap-idle { visibility: hidden; }
+
+.feat-block {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 2;
+}
+.feat-tremble-inner,
+.flow-block-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+}
+@keyframes feat-tremble {
+  0%, 100% { transform: translateX(calc(var(--tremble, 1px) * -1)); }
+  50% { transform: translateX(var(--tremble, 1px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-tremble > .feat-tremble-inner,
+  .is-tremble > .flow-block-fill {
+    animation: feat-tremble 0.18s cubic-bezier(.45, 0, .55, 1) infinite;
+  }
+}
+
+.flow-day {
+  display: grid;
+  grid-template-rows: repeat(8, minmax(44px, 1fr));
+  gap: 4px;
+  position: relative;
+}
+.flow-block {
+  grid-row: var(--row);
+  min-height: 44px;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1;
+}
+.flow-pile { margin-left: 1.75rem; }
+[data-flow-stack] .flow-block { min-height: 0; position: absolute; }
+.flow-line { border-color: #f2c46d; color: #f2c46d; }
+.flow-chip,
+.flow-ghost,
+.flow-marker,
+.flow-undo,
+.flow-rupee-live { opacity: 0; }
+.flow-gauge-calm,
+.flow-rupee-final { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-block { grid-row: var(--calm-row); }
+  .flow-block[data-calm="stack"] {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.6rem + (var(--stack, 0) * 0.75rem));
+    height: 1.35rem;
+    min-height: 0;
+    width: auto;
+    grid-row: auto;
+    margin: 0;
+    z-index: 2;
+  }
+  .flow-calendar { padding-bottom: 2.5rem; }
+  .flow-line { border-color: #56d4cf; color: #56d4cf; }
+  .flow-gauge-start { display: none; }
+  .flow-gauge-calm { display: inline; }
+  .flow-rupee-live { display: none; }
+  .flow-rupee-final { display: inline; }
+  .flow-chip, .flow-ghost, .flow-marker, .flow-undo { display: none; }
+}
+
+.feat-row { position: relative; color: #e8f6f4; background: transparent; }
+.feat-row > .feat-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .5s var(--ease-settle);
+}
+.feat-row[open] > .feat-panel { grid-template-rows: 1fr; }
+.feat-panel-inner { overflow: hidden; min-height: 0; }
+.feat-body { opacity: 0; transition: opacity .5s var(--ease-settle); }
+.feat-row[open] .feat-body { opacity: 1; }
+.feat-plus { transition: transform .5s var(--ease-settle); }
+.feat-row[open] .feat-plus { transform: rotate(45deg); }
+.feat-row summary { list-style: none; }
+.feat-row summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1100px) and (min-height: 650px) {
+  .feat-row { transition: color .5s var(--ease-settle); }
+  .feat-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #e8f6f4;
+    pointer-events: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path .5s var(--ease-settle);
+  }
+  .feat-row > * { position: relative; z-index: 1; }
+  .feat-row:hover,
+  .feat-row[open],
+  .feat-row:has(summary:focus-visible) { color: #051311; }
+  .feat-row:hover::before,
+  .feat-row[open]::before,
+  .feat-row:has(summary:focus-visible)::before { clip-path: inset(0 0 0 0); }
+}
+
+@media (max-width: 1099px), (max-height: 649px), (prefers-reduced-motion: reduce) {
+  .feat-row[open] { background: #e8f6f4; color: #051311; }
+}
+
+/* Chrome drops a grid-template-rows transition inside <details> when
+   ::details-content flips to content-visibility:hidden in the same frame. */
+.feat-row::details-content {
+  content-visibility: hidden;
+  transition: content-visibility .5s allow-discrete;
+}
+.feat-row[open]::details-content { content-visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .feat-row > .feat-panel { transition: none !important; }
+  .feat-row:not([open]) > .feat-panel { grid-template-rows: 0fr; }
+  .feat-row::details-content { transition: none; }
+}
+
