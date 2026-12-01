@@ -1,15 +1,10 @@
 import Team from "@/components/sections/Team";
-import Footer from "@/components/shared/Footer";
 
-// TODO(seo): the doc gives no title or meta description for /team, so it inherits the homepage values.
-
+// Reuses main's Team section as is. TODO(seo): the doc gives no title/description for /team.
 export default function TeamPage() {
   return (
-    <>
-      <main id="main">
-        <Team />
-      </main>
-      <Footer />
-    </>
+    <main id="main">
+      <Team />
+    </main>
   );
 }

@@ -11,15 +11,12 @@
   --color-sage: #4c6f69;
   --color-foam: #e8f6f4;
   --color-cream: #f4faf8;
+  --color-radiance: #f2c46d;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
 }
 
-html { background: var(--color-ink); color-scheme: dark; --strip-h: 2.75rem; }
-@media (min-width: 640px) { html { --strip-h: 2rem; } }
-
-/* Crisis strip: thin, always readable (>= 14px), sits above the nav inside the fixed header. */
-.crisis-strip { min-height: var(--strip-h); line-height: 1.25; padding-block: .25rem; }
+html { background: var(--color-ink); color-scheme: dark; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -44,7 +41,7 @@ img, svg { max-width: 100%; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.eyebrow { font-size: .875rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+.eyebrow { font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; font-weight: 600; }
 
 .glass {
   background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
@@ -76,28 +73,10 @@ img, svg { max-width: 100%; }
 .anim-spin { animation: spin-slow 60s linear infinite; }
 .pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
 
-/* Keep the line pulse separate from the hero's GSAP intro and scroll transforms. Phones show two rings. */
+/* Keep the line pulse separate from the hero's GSAP intro and scroll transforms. */
 .hero-ring-line { border: 1px solid rgba(157,196,190,.18); }
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .hero-ring-line { animation: hero-ring-pulse 10s ease-in-out infinite; }
-}
-
-/* Feature line drawings wait until their card is on screen (class added by an IntersectionObserver). */
-.hz-card:not(.art-seen) .art-draw { animation-play-state: paused !important; }
-
-/* Floating hero leaves on phones/tablets only (desktop leaves are driven by the scroll scene). */
-@media (prefers-reduced-motion: no-preference) and ((max-width: 1099px) or (max-height: 649px)) {
-  .leaf-float { animation: floaty 9s ease-in-out infinite; }
-}
-
-/* FAQ: hide the default disclosure triangle. */
-.faq summary::-webkit-details-marker { display: none; }
-
-/* Privacy "Who sees what" table stacks into label/value rows on narrow phones. */
-@media (max-width: 479px) {
-  .who-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .who-table tr { display: block; padding: .75rem 0; }
-  .who-table th[scope="row"], .who-table td { display: block; padding-block: .25rem; }
 }
 @keyframes hero-ring-pulse {
   0%,100% { transform: scale(.94); opacity: .4; }
@@ -117,22 +96,18 @@ img, svg { max-width: 100%; }
 /* Pinned-scene layout variants (only applied while motion is allowed) */
 .pb-pinned .pb-stage { height: 100svh; }
 .pb-pinned .pb-stage > div:last-child { padding-top: 0; padding-bottom: 0; }
+.pb-pinned .pb-beat2 { grid-row-start: 1; margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   #home { height: auto; }
   #home > .sticky { position: relative; height: auto; min-height: 100svh; }
   #home .hero-copy { height: 100svh; }
+  #home .hero-quote { position: relative; opacity: 1; padding: 4rem 1.5rem 6rem; }
 }
 
 /* Phones and tablets keep the feature story in normal document flow. */
 @media (max-width: 1099px), (max-height: 649px) {
   .js-motion [data-intro] { opacity: 1; transform: none; }
-}
-/* Lighter hero intro on phones/tablets: hidden only while JS + motion can reveal it (4s failsafe in layout.tsx). */
-@media (prefers-reduced-motion: no-preference) and ((max-width: 1099px) or (max-height: 649px)) {
-  .js-motion [data-intro] { opacity: 0; transform: translate3d(0,20px,0); }
-}
-@media (max-width: 1099px), (max-height: 649px) {
 
   #home { height: auto; min-height: 100svh; }
   #home > .sticky { position: relative; top: auto; height: auto; min-height: 100svh; overflow: hidden; }
@@ -140,16 +115,17 @@ img, svg { max-width: 100%; }
     height: auto;
     min-height: 100svh;
     justify-content: space-between;
-    padding-top: calc(24svh + var(--strip-h) + min(16vw, 6.5rem) + 0.75rem);
+    padding-top: calc(24svh + min(18vw, 7.5rem) + 0.75rem);
     padding-bottom: max(2rem, env(safe-area-inset-bottom));
   }
   #home .hero-message { position: relative; inset: auto; margin-top: 0; }
+  #home .hero-quote { display: none; }
   .pv-card.sticky { position: relative !important; top: auto !important; }
 }
 
 @media (min-width: 768px) and (max-width: 1099px) {
   #home .hero-copy {
-    padding-top: calc(31svh - 3rem + 9vmin + 1.25rem);
+    padding-top: calc(31svh - 3rem + 10vmin + 1.25rem);
     padding-bottom: 3.25rem;
   }
   .hz-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
@@ -179,6 +155,11 @@ img, svg { max-width: 100%; }
   .hz-on .hz-card .hz-art { height: clamp(10rem, 54vw, 14rem); }
 }
 
+/* Technology orbit only when pinned on desktop with motion */
+.tc-on .tc-stage { height: 100svh; }
+.tc-on .tc-stage > div { height: 100%; display: grid; place-items: center; padding-top: 0; padding-bottom: 0; }
+.tc-on .tc-orbit-wrap { display: block; width: 0; height: 0; }
+.tc-on .tc-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
 
 @media (max-width: 360px) {
   .eyebrow { font-size: .64rem; letter-spacing: .2em; }
@@ -186,7 +167,3 @@ img, svg { max-width: 100%; }
   #home .hero-message { margin-inline: 0; }
 }
 
-
-@media (max-width: 479px) {
-  .hero-badge { letter-spacing: .1em; }
-}

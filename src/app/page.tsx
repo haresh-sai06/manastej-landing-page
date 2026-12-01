@@ -1,36 +1,36 @@
+import SmoothScroll from "@/components/SmoothScroll";
+import Nav from "@/components/Nav";
 import Hero from "@/components/sections/Hero";
+import Marquee from "@/components/sections/Marquee";
 import Problem from "@/components/sections/Problem";
-import Shield from "@/components/sections/Orgs";
-import Features from "@/components/sections/Features";
 import About from "@/components/sections/About";
+import Features from "@/components/sections/Features";
+import Orgs from "@/components/sections/Orgs";
 import Privacy from "@/components/sections/Privacy";
+import Tech from "@/components/sections/Tech";
 import Audience from "@/components/sections/Audience";
-import Faq from "@/components/sections/Faq";
 import Join from "@/components/sections/Join";
-import { care } from "@/lib/content";
+import Team from "@/components/sections/Team";
 
 export default function Home() {
   return (
     <>
-      <main id="main">
+      <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-foam focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+      <SmoothScroll />
+      <Nav />
+      <main>
         <Hero />
+        <Marquee />
         <Problem />
-        <Shield />
-        <Features
-          id="care"
-          label={care.label}
-          title={care.title}
-          intro={care.intro}
-          box={care.box}
-          items={care.items}
-          art={[...care.art]}
-        />
         <About />
+        <Features />
+        <Orgs />
         <Privacy />
+        <Tech />
         <Audience />
-        <Faq />
+        <Team />
+        <Join />
       </main>
-      <Join />
     </>
   );
 }

@@ -1,48 +1,157 @@
-// All visible copy comes from "Manastej website: final copy" (Daliya, Nov 30, 2026).
-// Do not add wording that is not in that document. Gaps are marked TODO and left out of the page.
+// Copy comes from Daliya's "Manastej website: final copy" (Nov 30, 2026).
+// Structure (slots, counts, section order) is unchanged from main: only the strings differ.
+// Doc copy that has no slot in main's layout is listed in the PR description, not forced in.
 
-export type Item = { title: string; body: string };
+export const nav = [
+  { href: "#about", label: "The app" },
+  { href: "#features", label: "Features" },
+  { href: "#organizations", label: "For HR" },
+  { href: "#privacy", label: "Privacy" },
+  { href: "#technology", label: "Care" },
+  { href: "#audience", label: "Who It's For" },
+  { href: "#team", label: "Team" },
+];
 
-// ---------- Contact and CTAs ----------
 export const contactEmail = "info@manastej.com";
 export const contactPhone = "+91 99038 12807";
 export const contactPhoneHref = "tel:+919903812807";
 
-// TODO(form-link): the doc wants each button to open a short form or booking page, not an email draft.
-// The form/booking URLs are not decided yet, so these keep the existing behaviour (an email to info@manastej.com).
-// Replace each `href` with the real form or booking link when it exists.
-const mail = (subject: string) => `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`;
+export const hero = {
+  eyebrow: "Manastej · Launching soon",
+  title: "Burnout starts in the calendar. So do we.",
+  sub: "Manastej sees when someone has too much work, helps them say no, and gives them private care their company never sees",
+  body: "We haven't launched yet. Everything on this page is built and being tested.",
+  quote: "Measure the work, not the person.",
+  tagline: "Launching soon.",
+  pillars: ["My Shield", "Pushback Copilot", "Fair Assign", "Honest Deadlines"],
+  steps: ["See it early", "Fix it fairly", "Prove it", "Care included"],
+  ctaPrimary: "See how it works",
+  ctaSecondary: "Book a demo",
+};
+
+export const problem = {
+  label: "The problem",
+  title: "Billions spent on wellness. Where's the return?",
+  body: "Webinars, apps and team-building days try to fix the person. Burnout comes from the work. Manastej fixes the work, and shows what overwork costs you in rupees.",
+  stats: [
+    { label: "Poor mental health costs Indian employers about", value: "$14B", note: "a year, mostly from people working while unwell and people leaving (Deloitte India, 2022)" },
+    { label: "Every team keeps", value: "15%", note: "of its time free" },
+    { label: "Teams under", value: "8 people", note: "stay hidden" },
+    { label: "Raw data is deleted after", value: "90 days", note: "A monthly data receipt shows exactly what we used." },
+  ],
+  failuresLabel: "Measure the work, not the person",
+  failures: [
+    { who: "For individuals", title: "Talk to someone, on your own terms.", body: "Asha: Our AI companion, there at 2 a.m. She hands you to a real person when you need one." },
+    { who: "For therapists", title: "Less paperwork.", body: "A clearer picture between sessions. Become a founding therapist and help shape the Manastej care network." },
+    { who: "For HR and leaders", title: "See it early", body: "Change-pressure warnings, capacity forecasts and a Monday rebalance." },
+  ],
+};
+
+export const about = {
+  label: "01 / The app",
+  title: "A calm space in your pocket",
+  body: "A calm space in your pocket. Built for iPhone and Android.",
+  audiences: [
+    { k: "The app", title: "Your own garden", body: "A 3D garden and pond where Teju, your companion, waves, waters plants and rests. Tap the water and watch it ripple." },
+    { k: "The app", title: "Check in by touch", body: "Slide glowing arcs and leaf sliders to log mood, energy and sleep in seconds." },
+    { k: "The app", title: "Tideways", body: "Sail with Teju to a breathing cove, a spot to set a worry down, or a beacon that connects you to a listener or therapist." },
+  ],
+};
+
+export const features = {
+  label: "02 / Features",
+  title: "Everything Manastej does",
+  body: "Fix the work, protect the person, care when it's hard, and stay well every day. All in one app.",
+  items: [
+    { tag: "01 / Fix the work", title: "Honest Deadlines", body: "The earliest date your team can really deliver, and what rushing would cost.", note: "What rushing would force, such as two people working at 120%." },
+    { tag: "02 / Fix the work", title: "Load Debt", body: "Overwork tracked like money owed, with its cost in rupees.", note: "Every hour over a healthy limit is logged as debt, paid back only in real recovery weeks." },
+    { tag: "03 / Protect your time", title: "Focus Shield and Pushback Copilot", body: "Protects your time and helps you say no kindly.", note: "Urgent asks and VIPs still get through. Undo within 24 hours." },
+    { tag: "04 / Protect your time", title: "Private burnout radar", body: "Warns you weeks early, and only you.", note: "The nudge goes to you only. Never your manager or HR." },
+    { tag: "05 / Care when it's hard", title: "Live session helper", body: "Notes in English, Hindi, Bengali and Tamil, with a crisis alert built in.", note: "Catches crisis words, including in Hindi and Hinglish." },
+    { tag: "06 / A calm space in your pocket", title: "Teju's garden", body: "A calm 3D garden that never punishes a missed day.", note: "Miss a day and you lose nothing. No countdowns, no guilt." },
+  ],
+};
+
+export const orgs = {
+  label: "03 / Shield",
+  title: "Measure the work,",
+  subtitle: "not the person.",
+  body: "Manastej shows HR and team leads how full every team really is, and helps fix it without watching anyone.",
+  items: [
+    { tag: "01 / Shield", title: "My Shield", body: "See how full your week really is. When new work comes in, it suggests yes, later, or a teammate with time. You can undo any answer for 24 hours." },
+    { tag: "02 / Shield", title: "Pushback Copilot", body: "Say no kindly. One tap writes a polite reply to too much work, late-night asks or clashing deadlines." },
+    { tag: "03 / Shield", title: "For team leads", body: "Fair Assign shows who has room. Honest Deadlines shows the earliest date your team can really deliver." },
+    { tag: "04 / Shield", title: "For HR", body: "Get warned when a team's pressure rises. No surveys. Team totals only." },
+  ],
+  causes: ["Too much work", "Late-night asks", "Clashing deadlines", "Growing project scope"],
+};
+
+export const privacy = {
+  label: "04 / Privacy",
+  title: "Your company sees teams. Never you.",
+  body: "Nothing from your camera, voice or messages ever reaches your employer. No screenshots, keystroke tracking or app tracking. Ever.",
+  items: [
+    { title: "What we never collect", body: "Screenshots, webcam recordings, app or website names, window titles, keystrokes or mouse movements." },
+    { title: "Data receipts", body: "A receipt every month. Raw data is deleted after 90 days." },
+    { title: "Glass box", body: "See the same team numbers HR sees." },
+    { title: "Privacy noise", body: "Team numbers get a little statistical noise, and groups under 8 people are hidden, so no one can be singled out." },
+  ],
+};
+
+export const tech = {
+  label: "05 / Care",
+  title: "Support for every hard moment",
+  body: "Built and being tested. Available when we launch.",
+  items: [
+    { title: "Asha", body: "Our AI companion, there at 2 a.m. She hands you to a real person when you need one." },
+    { title: "Mann Ka Dost", body: "Trained peer listeners on a call, one tap away. Human to human." },
+    { title: "Humdard", body: "Licensed therapists by video. An AI helper takes notes live in English, Hindi, Bengali and Tamil, so your therapist can focus on you." },
+    { title: "Your daily plan", body: "After each session, your routine, breathing and meals update, so you keep getting better between sessions." },
+    { title: "In crisis? Call 112.", body: "Manastej is not an emergency service." },
+  ],
+};
+
+export const audience = {
+  label: "06 / First pilots",
+  title: "Pick your path.",
+  body: "Both apps are built, and we're opening our first pilots.",
+  items: [
+    { title: "For individuals", body: "Be first to try Asha, Mann Ka Dost and Humdard." },
+    { title: "For therapists", body: "Help shape the care network from day one." },
+    { title: "For HR and leaders", body: "See it work with your team's real questions." },
+  ],
+};
+
+export const join = {
+  label: "07 / Launching soon",
+  title: "Built. Launching soon.",
+  body: "See it work with your team's real questions.",
+  cta: "Book a demo",
+  closing: "Measure the work, not the person.",
+};
+
+export const team = {
+  label: "Our Team",
+  title: "The people behind Manastej",
+  members: [
+    { name: "Daliya Chakraborty", role: "Founder & CEO", photo: "/team/daliya.webp", bio: "Spent five years inside India's institutions, watching burnout go unnoticed, and built Manastej's first version herself." },
+    { name: "Haresh Sainaath S", role: "Technical Lead", photo: "/team/haresh.webp", bio: "Builds the web, phone and admin apps, and live session transcription." },
+    { name: "Ashwath Srinivasan", role: "AI & ML Lead", photo: "/team/ashwath.webp", bio: "Builds the session notes AI and the clinical record." },
+    { name: "Srishti Anand", role: "AI & ML Engineer", photo: "/team/srishti.webp", bio: "Core team member working on LLM training, fine-tuning and evaluation, turning insights from Manastej's apps into useful intelligence, and on VUCA AI, which reads workplace patterns for volatility, uncertainty, complexity and ambiguity. Experienced in generative AI, multi-agent systems and RAG, she built FinAgentX, a multi-agent investment decision-support platform, SmartFarm AI for crop disease detection, and WanderAI, a multi-agent travel planner. Focused on practical, explainable and dependable AI." },
+    { name: "Vedant Bhamare", role: "AI + Full Stack Engineer", photo: "/team/vedant.webp", bio: "AI and full stack engineer specialising in agentic AI, multi-agent systems and generative AI, with 13+ applications built from concept to deployment. His signature project, InsightGen, uses LangGraph agents and a RAG pipeline to turn scattered institutional documents into evidence-grounded NAAC reports. Works across Python, FastAPI, LangChain, Next.js and MongoDB, and placed in the Top 10 of 200 teams at the ByteCamp Hackathon. At Manastej, he builds the AI workflows, backend and app experience." },
+    { name: "Disha", role: "HR Analyst", photo: "/team/disha.webp", bio: "HR Analyst at Manastej, working at the intersection of people analytics, organisational wellbeing and technology. Led the “Jo Koi Nahi Sunta, Hum Sunte Hain” campaign, encouraging people to share real stories of mental health struggles, resilience and personal transformation through blogs and social media. Also built technology projects, including PRAVAH, a real-time flood hazard alert and GIS decision-support platform, and an AI-based multilingual handwritten character recognition system. Passionate about combining analytical thinking, innovation and human-centric initiatives to create meaningful impact." },
+  ],
+};
+
+// ---------- Pages that do not exist on main (new routes) ----------
+export type Item = { title: string; body: string };
+export const crisis = "In crisis? Call 112. Manastej is not an emergency service.";
 export const ctas = {
-  demo: { label: "Book a demo", href: mail("Book a demo") },
-  waitlist: { label: "Join the waitlist", href: mail("Join the waitlist") },
-  therapist: { label: "Become a founding therapist", href: mail("Become a founding therapist") },
+  demo: { label: "Book a demo", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Manastej demo request")}` },
+  waitlist: { label: "Join the waitlist", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Join the waitlist")}` },
+  therapist: { label: "Become a founding therapist", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Become a founding therapist")}` },
 };
 export type CtaKey = keyof typeof ctas;
-
-// ---------- Global ----------
-export const nav = [
-  { href: "/individuals", label: "Individuals" },
-  { href: "/therapists", label: "Therapists" },
-  { href: "/for-teams", label: "For Teams" },
-  { href: "/privacy", label: "Privacy" },
-];
-
-export const crisis = "In crisis? Call 112. Manastej is not an emergency service.";
-
-export const footer = {
-  tagline: "Measure the work, not the person.",
-  links: [
-    { href: "/individuals", label: "Individuals" },
-    { href: "/therapists", label: "Therapists" },
-    { href: "/for-teams", label: "For Teams" },
-    { href: "/privacy", label: "Privacy" },
-    { href: "/team", label: "Team" },
-  ],
-  // TODO(legal): "Privacy policy · Terms of use · [Company legal name and registered address]" are not ready
-  // (lawyer review pending), so they are not shown yet.
-};
-
-// ---------- SEO ----------
 export const seo = {
   home: {
     title: "Manastej | Stop Burnout: Therapy for Teams & Individuals",
@@ -77,108 +186,6 @@ export const seo = {
   // TODO(seo): the doc gives no title or meta description for /team. It inherits the homepage values until they are supplied.
 };
 
-// ---------- Homepage ----------
-export const hero = {
-  // Doc: "Early access · Launching [month]". Decision (Dec 1): no month, "Launching soon" only.
-  badge: "Early access · Launching soon",
-  title: "Burnout starts in the calendar. So do we.",
-  lede: "Manastej sees when someone has too much work, helps them say no, and gives them private care their company never sees.",
-  ctas: ["demo", "waitlist", "therapist"] as CtaKey[],
-  note: "We haven't launched yet. Everything on this page is built and being tested.",
-  // TODO(asset): doc design calls for a phone showing My Shield ("Almost full · 37 of 40 hours booked",
-  // a new request, "Move to Thursday" and an Undo button). No screen asset exists yet.
-};
-
-export const problem = {
-  label: "The problem",
-  title: "Billions spent on wellness. Where's the return?",
-  body: "Webinars, apps and team-building days try to fix the person. Burnout comes from the work. Manastej fixes the work, and shows what overwork costs you in rupees.",
-  stat: "Poor mental health costs Indian employers about $14 billion a year, mostly from people working while unwell and people leaving.",
-  footnote: "Deloitte India, Mental health and well-being in the workplace, 2022",
-};
-
-export const shield = {
-  label: "Shield",
-  title: "Measure the work, not the person",
-  items: [
-    { title: "My Shield", body: "See how full your week really is. When new work comes in, it suggests yes, later, or a teammate with time. You can undo any answer for 24 hours." },
-    { title: "Pushback Copilot", body: "Say no kindly. One tap writes a polite reply to too much work, late-night asks or clashing deadlines." },
-    { title: "For team leads", body: "Fair Assign shows who has room. Honest Deadlines shows the earliest date your team can really deliver." },
-    { title: "For HR", body: "Get warned when a team's pressure rises. No surveys. Team totals only." },
-  ] as Item[],
-  link: { label: "See all features →", href: "/features" },
-  // TODO(asset): doc design calls for screens of My Shield and the HR team view.
-};
-
-export const care = {
-  label: "Care",
-  title: "Support for every hard moment",
-  intro: "Built and being tested. Available when we launch.",
-  box: "Manastej is not an emergency service. In crisis, call 112.",
-  items: [
-    { title: "Asha", body: "Our AI companion, there at 2 a.m. She hands you to a real person when you need one." },
-    { title: "Mann Ka Dost", body: "Trained peer listeners on a call, one tap away. Human to human." },
-    { title: "Humdard", body: "Licensed therapists by video. An AI helper takes notes live in English, Hindi, Bengali and Tamil, so your therapist can focus on you." },
-    { title: "Your daily plan", body: "After each session, your routine, breathing and meals update, so you keep getting better between sessions." },
-  ] as Item[],
-  art: ["chat", "call", "session", "plan"] as const,
-  // TODO(asset): doc design calls for Asha's chat screen and the therapist's live session view.
-};
-
-export const app = {
-  label: "The app",
-  title: "A calm space in your pocket",
-  items: [
-    { title: "Your own garden", body: "A 3D garden and pond where Teju, your companion, waves, waters plants and rests. Tap the water and watch it ripple." },
-    { title: "Check in by touch", body: "Slide glowing arcs and leaf sliders to log mood, energy and sleep in seconds." },
-    { title: "Tideways", body: "Sail with Teju to a breathing cove, a spot to set a worry down, or a beacon that connects you to a listener or therapist." },
-    { title: "No guilt streaks", body: "Miss a day and you lose nothing. No countdowns, no pressure." },
-  ] as Item[],
-  platforms: "Built for iPhone and Android.",
-  // TODO(asset): doc design calls for a short looping clip of the garden and a Tideways voyage.
-};
-
-export const privacy = {
-  label: "Privacy",
-  title: "Your company sees teams.",
-  titleEm: "Never you.",
-  items: [
-    "Nothing from your camera, voice or messages ever reaches your employer.",
-    "No screenshots, keystroke tracking or app tracking. Ever.",
-    "Teams under 8 people stay hidden, and every time HR looks at team numbers, it's logged.",
-    "A monthly data receipt shows exactly what we used. Raw data is deleted after 90 days.",
-  ],
-  link: { label: "How we handle your data →", href: "/privacy" },
-};
-
-export const earlyAccess = {
-  label: "Get early access",
-  title: "Built.",
-  titleEm: "Launching soon.",
-  intro: "Both apps are built, and we're opening our first pilots. Pick your path:",
-  paths: [
-    { who: "For HR and leaders", body: "See it work with your team's real questions.", cta: "demo" as CtaKey },
-    { who: "For individuals", body: "Be first to try Asha, Mann Ka Dost and Humdard.", cta: "waitlist" as CtaKey },
-    { who: "For therapists", body: "Help shape the care network from day one.", cta: "therapist" as CtaKey },
-  ],
-};
-
-export const faq = {
-  title: "Questions",
-  items: [
-    { q: "Is Manastej employee monitoring?", a: "No. We only see when meetings happen, never what they're about. HR sees team totals, never names." },
-    { q: "Can my manager see my data?", a: "No. Managers and HR see totals for teams of 8 or more. Your therapy, chats, tracker and journal are only yours." },
-    { q: "Is it free for employees?", a: "Yes. When your company offers Manastej, your company pays. Individuals can also join on their own and pay as they go." },
-    { q: "What does it cost an organisation?", a: "A simple price per employee, per month. Book a demo for a quote." },
-    // TODO(copy): the doc also says "[Add the app's display languages.]". Add them here once confirmed.
-    { q: "Which languages does it support?", a: "Therapy sessions can be transcribed in English, Hindi, Bengali and Tamil." },
-    { q: "Who is Mann Ka Dost?", a: "Trained peer listeners who hear you out. If you need more help, they connect you to a therapist." },
-    { q: "Is Asha a therapist?", a: "No. Asha is an AI companion for everyday support. For therapy, book a session on Humdard." },
-    // TODO(copy): "Does my data train AI models?" is left out until the answer is confirmed.
-  ],
-};
-
-// ---------- /features ----------
 export const featuresPage = {
   title: "Everything Manastej does",
   lede: "Fix the work, protect the person, care when it's hard, and stay well every day. All in one app.",
@@ -281,7 +288,6 @@ export const featuresPage = {
   ctas: ["demo", "waitlist", "therapist"] as CtaKey[],
 };
 
-// ---------- /for-teams ----------
 export const forTeams = {
   title: "See overload before it becomes a resignation.",
   lede: "Manastej shows HR and team leads how full every team really is, and helps fix it without watching anyone.",
@@ -295,7 +301,6 @@ export const forTeams = {
   ctas: ["demo"] as CtaKey[],
 };
 
-// ---------- /therapists ----------
 export const therapists = {
   title: "Less paperwork. A clearer picture between sessions.",
   lede: "Become a founding therapist and help shape the Manastej care network.",
@@ -309,7 +314,6 @@ export const therapists = {
   ctas: ["therapist"] as CtaKey[],
 };
 
-// ---------- /individuals ----------
 export const individuals = {
   title: "Talk to someone, on your own terms.",
   lede: "Your company doesn't offer Manastej? Use it on your own.",
@@ -323,7 +327,6 @@ export const individuals = {
   ctas: ["waitlist"] as CtaKey[],
 };
 
-// ---------- /privacy ----------
 export const privacyPage = {
   title: "Your company sees teams. Never you.",
   sections: [
@@ -344,16 +347,3 @@ export const privacyPage = {
   // and the "Privacy policy · Terms of use" links are left out until confirmed.
 };
 
-// ---------- /team ----------
-export const team = {
-  title: "The people behind Manastej",
-  lede: "A founder who lived the problem, and four engineers who built the product before raising any money.",
-  members: [
-    { name: "Daliya Chakraborty", role: "Founder & CEO", photo: "/team/daliya.webp" as string | null, bio: "Spent five years inside India's institutions, watching burnout go unnoticed, and built Manastej's first version herself." },
-    { name: "Haresh Sainaath S", role: "Technical Lead", photo: "/team/haresh.webp" as string | null, bio: "Builds the web, phone and admin apps, and live session transcription." },
-    { name: "Ashwath Srinivasan", role: "AI & ML Lead", photo: "/team/ashwath.webp" as string | null, bio: "Builds the session notes AI and the clinical record." },
-    { name: "Srishti Anand", role: "AI & ML Engineer", photo: "/team/srishti.webp" as string | null, bio: "Core team member working on LLM training, fine-tuning and evaluation, turning insights from Manastej's apps into useful intelligence, and on VUCA AI, which reads workplace patterns for volatility, uncertainty, complexity and ambiguity. Experienced in generative AI, multi-agent systems and RAG, she built FinAgentX, a multi-agent investment decision-support platform, SmartFarm AI for crop disease detection, and WanderAI, a multi-agent travel planner. Focused on practical, explainable and dependable AI." },
-    { name: "Vedant Bhamare", role: "AI + Full Stack Engineer", photo: "/team/vedant.webp" as string | null, bio: "AI and full stack engineer specialising in agentic AI, multi-agent systems and generative AI, with 13+ applications built from concept to deployment. His signature project, InsightGen, uses LangGraph agents and a RAG pipeline to turn scattered institutional documents into evidence-grounded NAAC reports. Works across Python, FastAPI, LangChain, Next.js and MongoDB, and placed in the Top 10 of 200 teams at the ByteCamp Hackathon. At Manastej, he builds the AI workflows, backend and app experience." },
-    { name: "Disha", role: "HR Analyst", photo: "/team/disha.webp" as string | null, bio: "HR Analyst at Manastej, working at the intersection of people analytics, organisational wellbeing and technology. Led the “Jo Koi Nahi Sunta, Hum Sunte Hain” campaign, encouraging people to share real stories of mental health struggles, resilience and personal transformation through blogs and social media. Also built technology projects, including PRAVAH, a real-time flood hazard alert and GIS decision-support platform, and an AI-based multilingual handwritten character recognition system. Passionate about combining analytical thinking, innovation and human-centric initiatives to create meaningful impact." },
-  ],
-};

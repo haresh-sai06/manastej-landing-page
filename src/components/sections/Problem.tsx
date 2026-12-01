@@ -12,20 +12,25 @@ export default function Problem() {
       const stage = el.querySelector(".pb-stage")!;
       const tl = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: stage, start: "top top", end: "+=140%", pin: true, scrub: 0.7, anticipatePin: 1 },
+        scrollTrigger: { trigger: stage, start: "top top", end: "+=260%", pin: true, scrub: 0.7, anticipatePin: 1 },
       });
       tl.fromTo(".pb-title .w", { opacity: 0.12 }, { opacity: 1, stagger: 0.05, duration: 0.6 }, 0)
-        .fromTo(".pb-bg", { scale: 1.25 }, { scale: 1, duration: 2 }, 0)
-        .from(".pb-body", { y: 40, opacity: 0, duration: 0.5 }, 0.4)
-        .from(".pb-stat", { y: 120, opacity: 0, duration: 0.6 }, 0.7)
-        .to(".pb-stat .crack", { scaleX: 1, duration: 0.5 }, 1.3);
+        .fromTo(".pb-bg", { scale: 1.25 }, { scale: 1, duration: 3 }, 0)
+        .from(".pb-stat", { y: 120, opacity: 0, stagger: 0.12, duration: 0.6 }, 0.35)
+        .to(".pb-intro", { yPercent: -40, opacity: 0, duration: 0.6 }, 1.25)
+        .to(".pb-stats", { y: -60, opacity: 0.0, duration: 0.6 }, 1.25)
+        .fromTo(".pb-fail-label", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4 }, 1.5)
+        // Cards start stacked in the center like a deck, then fan into place
+        .fromTo(
+          ".pb-card",
+          { xPercent: (i) => (1 - i) * 100, rotate: (i) => (i - 1) * 6, y: 260, opacity: 0, scale: 0.9 },
+          { xPercent: 0, rotate: 0, y: 0, opacity: 1, scale: 1, stagger: 0.1, duration: 0.9, ease: "power2.out" },
+          1.6,
+        )
+        .to(".pb-card .crack", { scaleX: 1, stagger: 0.1, duration: 0.4 }, 2.4);
       return () => el.classList.remove("pb-pinned");
     });
-    mm.add(MQ.mobile, () => {
-      wordReveal(el);
-      riseIn(el);
-      gsap.to(el.querySelector(".pb-stat .crack"), { scaleX: 1, duration: 1.2, ease: "power2.out", scrollTrigger: { trigger: el.querySelector(".pb-stat"), start: "top 80%", once: true } });
-    });
+    mm.add(MQ.mobile, () => { wordReveal(el); riseIn(el); });
   });
 
   return (
@@ -37,22 +42,40 @@ export default function Problem() {
         </div>
 
         <div className="relative mx-auto grid h-full max-w-6xl px-5 py-24">
-          <div className="col-start-1 row-start-1 flex min-w-0 flex-col justify-center gap-10 sm:gap-14">
+          {/* Beat 1: title + stats */}
+            <div className="col-start-1 row-start-1 flex min-w-0 flex-col justify-center gap-8 sm:gap-12">
             <div className="pb-intro">
               <p className="eyebrow mb-5 text-teal">{problem.label}</p>
-              <h2 id="problem-title" className="pb-title max-w-5xl font-serif text-4xl leading-[0.98] text-ink sm:text-5xl lg:text-7xl">
+              <h2 id="problem-title" className="pb-title max-w-4xl font-serif text-4xl leading-[0.98] text-ink sm:text-5xl lg:text-8xl">
                 <Words text={problem.title} />
               </h2>
-              <p data-rise className="pb-body mt-6 max-w-2xl text-lg text-sage md:text-xl">{problem.body}</p>
+              <p data-rise className="mt-6 max-w-xl text-lg text-sage">{problem.body}</p>
             </div>
-            <figure data-rise className="pb-stat glass-light relative max-w-3xl overflow-hidden rounded-[28px] p-7 md:p-10">
-              <blockquote className="font-serif text-2xl leading-snug text-ink md:text-4xl">
-                {problem.stat}
-                <sup className="ml-0.5 align-super text-base text-teal">¹</sup>
-              </blockquote>
-              <figcaption className="mt-5 text-sm text-sage">¹ {problem.footnote}</figcaption>
-              <span className="crack absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 bg-gradient-to-r from-teal/80 to-transparent" aria-hidden="true" />
-            </figure>
+            <dl className="pb-stats grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-teal/10 lg:grid-cols-4">
+              {problem.stats.map((s) => (
+                <div key={s.label} data-rise className="pb-stat bg-white p-5 md:p-7">
+                  <dt className="eyebrow text-[10px] text-sage">{s.label}</dt>
+                  <dd className="mt-3 font-serif text-5xl text-ink md:text-6xl">{s.value}</dd>
+                  <dd className="mt-1 text-sm text-sage">{s.note}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Beat 2: the three failures */}
+          <div className="pb-beat2 col-start-1 row-start-2 mt-16 flex flex-col justify-center">
+            <p data-rise className="pb-fail-label eyebrow mb-8 text-center text-teal">{problem.failuresLabel}</p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+              {problem.failures.map((f, i) => (
+                <article key={f.who} data-rise className="pb-card glass-light relative overflow-hidden rounded-[28px] p-7 md:min-h-[330px]">
+                  <span className="font-serif text-7xl text-teal/15" aria-hidden="true">0{i + 1}</span>
+                  <p className="eyebrow mt-2 text-teal">{f.who}</p>
+                  <h3 className="mt-3 font-serif text-4xl text-ink">{f.title}</h3>
+                  <p className="mt-4 text-[15px] leading-relaxed text-sage">{f.body}</p>
+                  <span className="crack absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 bg-gradient-to-r from-teal/80 to-transparent md:scale-x-0" aria-hidden="true" />
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>
