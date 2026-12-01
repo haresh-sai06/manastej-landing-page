@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { featuresPage, seo } from "@/lib/content";
-import { Page, Block, Cards, Cta } from "@/components/PageBlocks";
+import { Page } from "@/components/subpage/PageFrame";
+import { Block, Cards, Cta } from "@/components/PageBlocks";
 
 export const metadata: Metadata = {
   title: seo.features.title,

@@ -1,23 +1,11 @@
 import type { ReactNode } from "react";
 import type { CtaKey, Item } from "@/lib/content";
 import { ctas } from "@/lib/content";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
 
 export { default as Footer } from "@/components/Footer";
 
 /* Markup below reuses main's existing section styling only (Orgs/About/Join): bg-deep section,
    eyebrow + serif heading, `glass` cards, and the Join section's foam pill button. No new visual patterns. */
-
-export function Page({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <Nav />
-      <main id="main" className="relative bg-deep pt-16 text-foam md:pt-20">{children}</main>
-      <Footer />
-    </>
-  );
-}
 
 export function Block({ id, eyebrow, title, h1, lede, children }: { id?: string; eyebrow?: string; title?: string; h1?: boolean; lede?: string; children?: ReactNode }) {
   const H = h1 ? "h1" : "h2";

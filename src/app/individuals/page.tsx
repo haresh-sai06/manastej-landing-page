@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { individuals, seo } from "@/lib/content";
-import { Page, Block, Cards, Cta, Text } from "@/components/PageBlocks";
+import { Page } from "@/components/subpage/PageFrame";
+import { Block, Cards, Cta, Text } from "@/components/PageBlocks";
 
 export const metadata: Metadata = {
   title: seo.individuals.title,

@@ -412,3 +412,27 @@ export const faq = {
     // TODO(copy): app display languages are still to be added to the languages answer.
   ],
 };
+
+// Neutral UI microcopy for the subpages. Approved strings only.
+export const pagesUi = {
+  illustrative: "Illustrative",
+  illustrativeOnly: "Illustrative only",
+  holdToBreathe: "Hold to breathe",
+  breatheIn: "Breathe in",
+  breatheOut: "Breathe out",
+  keep: "Keep",
+  remove: "Remove",
+  signed: "Signed by you",
+  viewAs: "View as",
+  hidden: "Hidden",
+  undo: "Undo",
+  moveTo: "Move to Thursday",
+  booked: "37 of 40 hours booked",
+  scrollHint: "Scroll",
+  tomorrow: "Tomorrow 9:00",
+  hourLine: "40 h",
+  team: "Team",
+  capacity: "Capacity",
+  week: "Week",
+  rupee: "₹",
+};

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { privacyPage, seo } from "@/lib/content";
-import { Page, Block, Cards } from "@/components/PageBlocks";
+import { Page } from "@/components/subpage/PageFrame";
+import { Block, Cards } from "@/components/PageBlocks";
 
 export const metadata: Metadata = {
   title: seo.privacy.title,
