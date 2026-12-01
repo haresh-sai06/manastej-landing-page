@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { therapists, seo } from "@/lib/content";
+import { seo } from "@/lib/content";
 import { Page } from "@/components/subpage/PageFrame";
-import { Block, Lines, Cta } from "@/components/PageBlocks";
+import { Masthead } from "@/components/subpage/therapists/Masthead";
+import { SignatureReport } from "@/components/subpage/therapists/SignatureReport";
+import { Spreads } from "@/components/subpage/therapists/Spreads";
+import { Transcript } from "@/components/subpage/therapists/Transcript";
 
 export const metadata: Metadata = {
   title: seo.therapists.title,
@@ -12,10 +15,12 @@ export const metadata: Metadata = {
 export default function TherapistsPage() {
   return (
     <Page>
-      <Block h1 title={therapists.title} lede={therapists.lede}>
-        <Lines lines={therapists.points} />
-        <Cta keys={therapists.ctas} />
-      </Block>
+      <Masthead />
+      <div className="relative bg-cream text-ink scheme-light">
+        <Transcript />
+        <SignatureReport />
+        <Spreads />
+      </div>
     </Page>
   );
 }

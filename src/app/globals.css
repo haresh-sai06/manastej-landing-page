@@ -456,3 +456,73 @@ html.js-motion [data-tide].tide-panel {
   .teams-drift { animation: none; }
 }
 
+/* ===== therapists paper (appended) ===== */
+/* 4rem floor of clamp(4rem, 14vw, 13rem) overflows a 9-letter nameplate below ~460px, so the floor yields to the container. */
+.th-nameplate { container-type: inline-size; width: 100%; }
+.th-name {
+  font-size: clamp(2.45rem, 13.6cqi, 13rem);
+  line-height: 0.78;
+  letter-spacing: -0.055em;
+}
+.th-sheet {
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  border: 1px solid rgba(5, 19, 17, 0.1);
+  border-radius: 0.75rem;
+  box-shadow: 0 28px 60px -36px rgba(5, 19, 17, 0.45);
+}
+.th-line.is-keep .th-bar { background-color: rgba(86, 212, 207, 0.55); }
+.th-line.is-remove .th-bar,
+.th-line.is-remove [data-marker] { opacity: 0.4; }
+.th-bar {
+  transition: background-color var(--dur-settle) var(--ease-settle), opacity var(--dur-settle) var(--ease-settle);
+}
+.th-strike {
+  transform: scaleX(0);
+  transition: transform var(--dur-settle) var(--ease-settle);
+}
+.th-line.is-remove .th-strike { transform: scaleX(1); }
+.th-coupon {
+  border: 1.5px dashed rgba(5, 19, 17, 0.55);
+  transition: transform var(--dur-settle) var(--ease-settle);
+}
+.th-coupon:hover,
+.th-coupon:focus-within { transform: translateY(-4px); }
+.th-coupon a { white-space: normal; text-align: center; }
+.th-coupon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(90deg, rgba(5, 19, 17, 0.75) 50%, transparent 0),
+    linear-gradient(90deg, rgba(5, 19, 17, 0.75) 50%, transparent 0),
+    linear-gradient(180deg, rgba(5, 19, 17, 0.75) 50%, transparent 0),
+    linear-gradient(180deg, rgba(5, 19, 17, 0.75) 50%, transparent 0);
+  background-size: 16px 1.5px, 16px 1.5px, 1.5px 16px, 1.5px 16px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .th-coupon:hover,
+  .th-coupon:focus-within { border-color: transparent; }
+  .th-coupon:hover::before,
+  .th-coupon:focus-within::before {
+    opacity: 1;
+    animation: th-dash var(--dur-breath) linear infinite;
+  }
+}
+@keyframes th-dash {
+  to { background-position: 16px 0, -16px 100%, 0 -16px, 100% 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .th-stamp {
+    background: #f2c46d;
+    border-color: #f2c46d;
+    transform: rotate(-8deg) scale(1) !important;
+  }
+  .th-coupon::before { animation: none !important; opacity: 0 !important; }
+  .th-line.is-remove .th-strike { transform: scaleX(1); }
+}
+
