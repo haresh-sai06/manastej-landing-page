@@ -208,3 +208,39 @@ html.js-motion [data-tide].tide-panel {
   .tide-panel { display: none !important; }
 }
 
+/* ===== individuals tideways (appended) ===== */
+@keyframes tide-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+@keyframes tide-beam {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+.tide-bob {
+  animation: tide-bob var(--dur-breath) var(--ease-breath) infinite;
+}
+.tide-calm .tide-bob {
+  animation-duration: calc(var(--dur-breath) * 3);
+}
+.tide-beam {
+  transform-box: view-box;
+  transform-origin: 40px 32px;
+  animation: tide-beam var(--dur-breath) var(--ease-breath) infinite;
+}
+.tide-wave-one { opacity: 0; }
+.tide-desktop,
+.tide-breathe-desktop { display: none; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 1100px) and (min-height: 650px) {
+  .tide-desktop { display: block; }
+  .tide-breathe-desktop { display: block; }
+  .tide-flow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tide-bob,
+  .tide-beam,
+  .tide-leaf.anim-floaty { animation: none; }
+  .tide-wave-pair { opacity: 0; }
+  .tide-wave-one { opacity: 1; }
+}
+
