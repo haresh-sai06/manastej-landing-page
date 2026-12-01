@@ -31,7 +31,7 @@ export default function Orgs() {
           </h2>
           <p className="mt-6 max-w-md text-lg text-mist">{orgs.body}</p>
 
-          <figure className="og-fig mt-10 rounded-[28px] bg-pine/60 p-5 ring-1 ring-mist/15" aria-label="Illustration: only groups of eight or more are shown">
+          <figure className="og-fig mt-10 rounded-[28px] bg-pine/60 p-5 ring-1 ring-mist/15" aria-label="Illustration: teams of eight or more are shown, smaller teams are hidden">
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
               {groups.map((n, gi) => (
                 <div key={gi} className={`og-group relative rounded-2xl bg-ink/60 p-3 ${n < 8 ? "small" : "big"}`}>
@@ -39,11 +39,11 @@ export default function Orgs() {
                     {Array.from({ length: n }).map((_, k) => <span key={k} className="og-dot block h-3 w-3 rounded-full bg-mint" />)}
                   </div>
                   {n >= 8 && <span className="og-ring pointer-events-none absolute inset-0 rounded-2xl ring-2 ring-mint/50 opacity-0" aria-hidden="true" />}
-                  {n < 8 && <span className="og-veil absolute inset-0 grid place-items-center rounded-2xl text-[10px] font-semibold uppercase tracking-widest text-mist opacity-0">Suppressed</span>}
+                  {n < 8 && <span className="og-veil absolute inset-0 grid place-items-center rounded-2xl text-[10px] font-semibold uppercase tracking-widest text-mist opacity-0">Hidden</span>}
                 </div>
               ))}
             </div>
-            <figcaption className="og-caption mt-4 text-xs text-mist/80">Illustrative only. Teams under 8 people stay hidden.</figcaption>
+            <figcaption className="og-caption mt-4 text-xs text-mist/80">Illustrative only. Teams of 8 or more are shown. Smaller teams are hidden, so no one can be singled out.</figcaption>
           </figure>
         </div>
 

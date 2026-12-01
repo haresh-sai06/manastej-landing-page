@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { individuals, crisis, seo } from "@/lib/content";
+import { individuals, seo } from "@/lib/content";
 import { Page, Block, Cards, Cta, Text } from "@/components/PageBlocks";
 
 export const metadata: Metadata = {
@@ -15,7 +15,6 @@ export default function IndividualsPage() {
         <Cards items={individuals.items} />
         <Text>{individuals.pricing}</Text>
         <Cta keys={individuals.ctas} />
-        <Text>{crisis}</Text>
       </Block>
     </Page>
   );

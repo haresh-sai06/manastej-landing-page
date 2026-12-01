@@ -11,6 +11,9 @@ import Tech from "@/components/sections/Tech";
 import Audience from "@/components/sections/Audience";
 import Join from "@/components/sections/Join";
 import Team from "@/components/sections/Team";
+import Guilt from "@/components/sections/Guilt";
+import Checks from "@/components/sections/Checks";
+import Faq from "@/components/sections/Faq";
 
 export default function Home() {
   return (
@@ -23,12 +26,15 @@ export default function Home() {
         <Marquee />
         <Problem />
         <About />
+        <Guilt />
         <Features />
         <Orgs />
         <Privacy />
+        <Checks />
         <Tech />
         <Audience />
         <Team />
+        <Faq />
         <Join />
       </main>
     </>

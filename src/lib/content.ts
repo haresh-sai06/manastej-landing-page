@@ -2,14 +2,20 @@
 // Structure (slots, counts, section order) is unchanged from main: only the strings differ.
 // Doc copy that has no slot in main's layout is listed in the PR description, not forced in.
 
+// Pages first (main's nav style), then in-page anchors for the homepage sections (mobile menu + footer).
 export const nav = [
+  { href: "/features", label: "Features" },
+  { href: "/for-teams", label: "For Teams" },
+  { href: "/individuals", label: "Individuals" },
+  { href: "/therapists", label: "Therapists" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/team", label: "Team" },
+];
+export const navSections = [
   { href: "#about", label: "The app" },
-  { href: "#features", label: "Features" },
-  { href: "#organizations", label: "For HR" },
-  { href: "#privacy", label: "Privacy" },
   { href: "#technology", label: "Care" },
   { href: "#audience", label: "Who It's For" },
-  { href: "#team", label: "Team" },
+  { href: "#faq", label: "Questions" },
 ];
 
 export const contactEmail = "info@manastej.com";
@@ -17,12 +23,12 @@ export const contactPhone = "+91 99038 12807";
 export const contactPhoneHref = "tel:+919903812807";
 
 export const hero = {
-  eyebrow: "Manastej · Launching soon",
+  eyebrow: "Manastej",
   title: "Burnout starts in the calendar. So do we.",
   sub: "Manastej sees when someone has too much work, helps them say no, and gives them private care their company never sees",
   body: "We haven't launched yet. Everything on this page is built and being tested.",
   quote: "Measure the work, not the person.",
-  tagline: "Launching soon.",
+  tagline: "Your company sees teams. Never you.",
   pillars: ["My Shield", "Pushback Copilot", "Fair Assign", "Honest Deadlines"],
   steps: ["See it early", "Fix it fairly", "Prove it", "Care included"],
   ctaPrimary: "See how it works",
@@ -35,8 +41,8 @@ export const problem = {
   body: "Webinars, apps and team-building days try to fix the person. Burnout comes from the work. Manastej fixes the work, and shows what overwork costs you in rupees.",
   stats: [
     { label: "Poor mental health costs Indian employers about", value: "$14B", note: "a year, mostly from people working while unwell and people leaving (Deloitte India, 2022)" },
-    { label: "Every team keeps", value: "15%", note: "of its time free" },
-    { label: "Teams under", value: "8 people", note: "stay hidden" },
+    { label: "You can undo any answer for", value: "24 hours", note: "in My Shield" },
+    { label: "Languages for live therapy notes", value: "4", note: "English, Hindi, Bengali and Tamil" },
     { label: "Raw data is deleted after", value: "90 days", note: "A monthly data receipt shows exactly what we used." },
   ],
   failuresLabel: "Measure the work, not the person",
@@ -107,24 +113,24 @@ export const tech = {
     { title: "Mann Ka Dost", body: "Trained peer listeners on a call, one tap away. Human to human." },
     { title: "Humdard", body: "Licensed therapists by video. An AI helper takes notes live in English, Hindi, Bengali and Tamil, so your therapist can focus on you." },
     { title: "Your daily plan", body: "After each session, your routine, breathing and meals update, so you keep getting better between sessions." },
-    { title: "In crisis? Call 112.", body: "Manastej is not an emergency service." },
+    { title: "Urgent help", body: "Need someone right now? Mann Ka Dost is one tap away, and if you need more help, they connect you to a therapist." },
   ],
 };
 
 export const audience = {
   label: "06 / First pilots",
   title: "Pick your path.",
-  body: "Both apps are built, and we're opening our first pilots.",
+  body: "We're opening our first pilots.",
   items: [
-    { title: "For individuals", body: "Be first to try Asha, Mann Ka Dost and Humdard." },
-    { title: "For therapists", body: "Help shape the care network from day one." },
-    { title: "For HR and leaders", body: "See it work with your team's real questions." },
+    { title: "For individuals", body: "Be first to try Asha, Mann Ka Dost and Humdard.", cta: "waitlist" as const },
+    { title: "For therapists", body: "Help shape the care network from day one.", cta: "therapist" as const },
+    { title: "For HR and leaders", body: "See it work with your team's real questions.", cta: "demo" as const },
   ],
 };
 
 export const join = {
-  label: "07 / Launching soon",
-  title: "Built. Launching soon.",
+  label: "07 / Get Started",
+  title: "Both apps are built.",
   body: "See it work with your team's real questions.",
   cta: "Book a demo",
   closing: "Measure the work, not the person.",
@@ -145,7 +151,6 @@ export const team = {
 
 // ---------- Pages that do not exist on main (new routes) ----------
 export type Item = { title: string; body: string };
-export const crisis = "In crisis? Call 112. Manastej is not an emergency service.";
 export const ctas = {
   demo: { label: "Book a demo", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Manastej demo request")}` },
   waitlist: { label: "Join the waitlist", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Join the waitlist")}` },
@@ -156,7 +161,7 @@ export const seo = {
   home: {
     title: "Manastej | Stop Burnout: Therapy for Teams & Individuals",
     description:
-      "Manastej spots overload early, helps people say no to work they can't fit, and offers private therapy for teams and individuals. Launching soon.",
+      "Manastej spots overload early, helps people say no to work they can't fit, and offers private therapy for teams and individuals.",
   },
   features: {
     title: "Manastej Features | Shield, Fair Assign, Private Care",
@@ -347,3 +352,48 @@ export const privacyPage = {
   // and the "Privacy policy · Terms of use" links are left out until confirmed.
 };
 
+
+
+// ---------- Add-on homepage sections (copy from the doc, same wording) ----------
+export const guilt = {
+  label: "The app",
+  title: "No guilt",
+  em: "streaks",
+  body: "Miss a day and you lose nothing. No countdowns, no pressure.",
+};
+
+export const checks = {
+  label: "Privacy you can check",
+  title: "Privacy you can",
+  em: "check.",
+  items: [
+    { title: "Purpose lock", body: "Blocks any attempt to rate one person's performance." },
+    { title: "Consent", body: "See and withdraw every permission, anytime." },
+    { title: "Every look is logged", body: "Teams under 8 people stay hidden, and every time HR looks at team numbers, it's logged." },
+  ],
+  whoTitle: "Who sees what",
+  whoHead: ["Who", "What they see"],
+  who: [
+    ["You", "Everything about you"],
+    ["Your team lead", "Free hours for their own team only"],
+    ["HR", "Team totals for groups of 8 or more, with privacy noise"],
+    ["Your therapist", "Your sessions, with your consent"],
+    ["Your employer", "Never your health data, therapy or journal"],
+  ],
+};
+
+export const faq = {
+  label: "Questions",
+  title: "Questions",
+  items: [
+    { q: "Is Manastej employee monitoring?", a: "No. We only see when meetings happen, never what they're about. HR sees team totals, never names." },
+    { q: "Can my manager see my data?", a: "No. Managers and HR see totals for teams of 8 or more. Your therapy, chats, tracker and journal are only yours." },
+    { q: "Is it free for employees?", a: "Yes. When your company offers Manastej, your company pays. Individuals can also join on their own and pay as they go." },
+    { q: "What does it cost an organisation?", a: "A simple price per employee, per month. Book a demo for a quote." },
+    { q: "Which languages does it support?", a: "Therapy sessions can be transcribed in English, Hindi, Bengali and Tamil." },
+    { q: "Who is Mann Ka Dost?", a: "Trained peer listeners who hear you out. If you need more help, they connect you to a therapist." },
+    { q: "Is Asha a therapist?", a: "No. Asha is an AI companion for everyday support. For therapy, book a session on Humdard." },
+    // TODO(copy): "Does my data train AI models?" is left out until the team confirms the answer.
+    // TODO(copy): app display languages are still to be added to the languages answer.
+  ],
+};

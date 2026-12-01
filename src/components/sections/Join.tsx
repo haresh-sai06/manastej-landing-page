@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useRef } from "react";
-import { join, contactEmail, contactPhone, contactPhoneHref, nav } from "@/lib/content";
+import { join, ctas, contactEmail, contactPhone, contactPhoneHref, nav, navSections } from "@/lib/content";
 import { useScene, gsap, MQ } from "@/lib/motion";
 
 export default function Join() {
@@ -40,12 +40,19 @@ export default function Join() {
         <div className="jn-copy relative z-10 mx-auto flex min-h-[100svh] max-w-4xl flex-col items-center justify-center px-5 pb-[26vh] pt-24 text-center">
           <p className="eyebrow mb-5 text-mint">{join.label}</p>
           <h2 id="join-title" className="font-serif text-4xl leading-[0.98] text-foam sm:text-5xl lg:text-8xl">
-            Built. <em className="text-radiance">Launching soon.</em>
+            Both apps are <em className="text-radiance">built.</em>
           </h2>
           <p className="mt-5 max-w-lg text-base text-mist sm:mt-6 sm:text-lg">{join.body}</p>
           <a href={`mailto:${contactEmail}`} className="jn-cta mt-8 inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-foam px-6 py-4 font-semibold text-ink shadow-[0_20px_60px_-15px_rgba(242,196,109,.6)] sm:mt-10 sm:px-8">
             {join.cta} <span aria-hidden="true">↗</span>
           </a>
+          <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            {(["waitlist", "therapist"] as const).map((k) => (
+              <a key={k} href={ctas[k].href} className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-foam transition-colors hover:bg-white/5 sm:text-base">
+                {ctas[k].label} <span aria-hidden="true" className="ml-2">↗</span>
+              </a>
+            ))}
+          </div>
           <p className="mt-5 text-sm font-medium text-mist">
             <a href={`mailto:${contactEmail}`} className="hover:underline hover:text-foam">{contactEmail}</a>
             <span className="mx-2 opacity-40" aria-hidden="true">·</span>
@@ -65,7 +72,7 @@ export default function Join() {
           </div>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-mist">
-              {nav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-foam">{n.label}</a></li>)}
+              {[...nav, ...navSections].map((n) => <li key={n.href}><a href={n.href} className="hover:text-foam">{n.label}</a></li>)}
             </ul>
           </nav>
           <div className="text-xs text-mist/70 md:text-right">
@@ -74,7 +81,7 @@ export default function Join() {
               <span className="mx-1.5 opacity-40" aria-hidden="true">·</span>
               <a href={contactPhoneHref} className="hover:text-foam">{contactPhone}</a>
             </p>
-            <p className="mt-1">In crisis? Call 112. Manastej is not an emergency service. · © 2026</p>
+            <p className="mt-1">© 2026</p>
           </div>
         </div>
       </footer>

@@ -11,10 +11,10 @@ export const metadata: Metadata = {
   ),
   title: "Manastej | Stop Burnout: Therapy for Teams & Individuals",
   description:
-    "Manastej spots overload early, helps people say no to work they can't fit, and offers private therapy for teams and individuals. Launching soon.",
+    "Manastej spots overload early, helps people say no to work they can't fit, and offers private therapy for teams and individuals.",
   openGraph: {
     title: "Manastej | Stop Burnout: Therapy for Teams & Individuals",
-    description: "Manastej spots overload early, helps people say no to work they can't fit, and offers private therapy for teams and individuals. Launching soon.",
+    description: "Manastej spots overload early, helps people say no to work they can't fit, and offers private therapy for teams and individuals.",
     type: "website",
     images: ["/manastej-logo.png"],
   },
