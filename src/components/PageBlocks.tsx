@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { CtaKey, Item } from "@/lib/content";
-import { ctas } from "@/lib/content";
+import { subpageCtas } from "@/lib/content";
 
 export { default as Footer } from "@/components/Footer";
 
@@ -52,8 +52,8 @@ export function Cta({ keys }: { keys: CtaKey[] }) {
   return (
     <div className="mt-10 flex flex-wrap gap-3">
       {keys.map((k) => (
-        <a key={k} href={ctas[k].href} className="inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-foam px-6 py-4 font-semibold text-ink shadow-[0_20px_60px_-15px_rgba(242,196,109,.6)]">
-          {ctas[k].label} <span aria-hidden="true">↗</span>
+        <a key={k} href={subpageCtas[k].href} className="inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-foam px-6 py-4 font-semibold text-ink shadow-[0_20px_60px_-15px_rgba(242,196,109,.6)]">
+          {subpageCtas[k].label} <span aria-hidden="true">↗</span>
         </a>
       ))}
     </div>

@@ -24,57 +24,57 @@ export const contactPhoneHref = "tel:+919903812807";
 
 export const hero = {
   eyebrow: "Manastej",
-  title: "Burnout starts in the calendar. So do we.",
-  sub: "Manastej sees when someone has too much work, helps them say no, and gives them private care their company never sees",
+  title: "Catch overload before your best people quit.",
+  sub: "Two apps, one load engine. My Shield drafts replies to new work. One tap undoes any of them",
   body: "",
-  quote: "Measure the work, not the person.",
-  tagline: "Your company sees teams. Never you.",
-  pillars: ["My Shield", "Pushback Copilot", "Fair Assign", "Honest Deadlines"],
-  steps: ["See it early", "Fix it fairly", "Prove it", "Care included"],
-  ctaPrimary: "See how it works",
+  quote: "The reply is drafted. One tap undoes it.",
+  tagline: "HR sees team totals. Never your name.",
+  pillars: ["My Shield", "Load Budgets", "Fair Assign", "Impact Simulator"],
+  steps: ["See the load", "Draft the no", "Price it", "Private care"],
+  ctaPrimary: "See the app",
   ctaSecondary: "Book a demo",
 };
 
 export const problem = {
   label: "The problem",
-  title: "Billions spent on wellness. Where's the return?",
-  body: "Webinars, apps and team-building days try to fix the person. Burnout comes from the work. Manastej fixes the work, and shows what overwork costs you in rupees.",
+  title: "The wellness budget is spent. People still leave.",
+  body: "Webinars, apps and team-building days try to fix the person. The overload is in the calendar. Load Debt prices the extra hours in rupees.",
   stats: [
-    { label: "Poor mental health costs Indian employers about", value: "$14B", note: "a year, mostly from people working while unwell and people leaving (Deloitte India, 2022)" },
-    { label: "Spots burnout building", value: "Weeks early", note: "A private radar watches 28 days of your capacity. The nudge goes to you only." },
-    { label: "Surveys needed", value: "None", note: "No surveys. Team totals only." },
-    { label: "Raw data is deleted after", value: "90 days", note: "A monthly data receipt shows exactly what we used." },
+    { label: "Poor mental health costs Indian employers about", value: "$14 billion", note: "a year (Deloitte India, 2022). Mostly people working while unwell, and people leaving." },
+    { label: "Smallest team HR can see", value: "8+", note: "Smaller teams stay hidden. Names are never shown." },
+    { label: "Surveys needed", value: "None", note: "Load comes from calendars and tasks." },
+    { label: "Raw data is deleted after", value: "90 days", note: "A monthly receipt shows what we used." },
   ],
-  failuresLabel: "Measure the work, not the person",
+  failuresLabel: "For you, your therapist, your team",
   failures: [
-    { who: "For individuals", title: "Talk to someone, on your own terms.", body: "Asha: Our AI companion, there at 2 a.m. She hands you to a real person when you need one." },
-    { who: "For therapists", title: "Less paperwork.", body: "A clearer picture between sessions. Become a founding therapist and help shape the Manastej care network." },
-    { who: "For HR and leaders", title: "See it early", body: "Change-pressure warnings, capacity forecasts and a Monday rebalance." },
+    { who: "For individuals", title: "Someone to talk to, any hour.", body: "Asha is an AI companion, there at 2 a.m. When you need a person, she hands you over." },
+    { who: "For therapists", title: "Sign the notes.", body: "The Clinical Ledger writes the notes. You check, edit or remove every line, then sign." },
+    { who: "For HR and leaders", title: "See real load", body: "See which teams are full before someone resigns." },
   ],
 };
 
 export const about = {
   label: "01 / The app",
-  title: "A calm space in your pocket",
-  body: "A calm space in your pocket. Built for iPhone and Android.",
+  title: "Private care, web and phone",
+  body: "Private care on the web and the phone. The garden is on both.",
   audiences: [
-    { k: "The app", title: "Your own garden", body: "A 3D garden and pond where Teju, your companion, waves, waters plants and rests. Tap the water and watch it ripple." },
-    { k: "The app", title: "Check in by touch", body: "Slide glowing arcs and leaf sliders to log mood, energy and sleep in seconds." },
-    { k: "The app", title: "Tideways", body: "Sail with Teju to a breathing cove, a spot to set a worry down, or a beacon that connects you to a listener or therapist." },
+    { k: "Garden", title: "Your own garden", body: "Teju, your garden companion, waves, waters the plants and rests. Tap the pond and it ripples." },
+    { k: "Check-in", title: "Check in by touch", body: "Slide the arcs to log mood, energy and sleep. It takes seconds." },
+    { k: "Voyage", title: "Tideways", body: "Sail with Teju: a cove to breathe, a place to set a worry down, or a beacon to a listener or therapist." },
   ],
 };
 
 export const features = {
   label: "02 / Features",
-  title: "Everything Manastej does",
-  body: "Fix the work, protect the person, care when it's hard, and stay well every day. All in one app.",
+  title: "Two apps. One engine.",
+  body: "Fix the work on the web. Care for the person on the web and phone. One load engine.",
   items: [
-    { tag: "01 / Fix the work", title: "Honest Deadlines", body: "The earliest date your team can really deliver, and what rushing would cost.", note: "What rushing would force, such as two people working at 120%." },
+    { tag: "01 / Fix the work", title: "Honest Deadlines", body: "The earliest date your team can really deliver, and what rushing would cost.", note: "What rushing would force, shown before you promise the date." },
     { tag: "02 / Fix the work", title: "Load Debt", body: "Overwork tracked like money owed, with its cost in rupees.", note: "Every hour over a healthy limit is logged as debt, paid back only in real recovery weeks." },
-    { tag: "03 / Protect your time", title: "Focus Shield and Pushback Copilot", body: "Protects your time and helps you say no kindly.", note: "Urgent asks and VIPs still get through. Undo within 24 hours." },
-    { tag: "04 / Protect your time", title: "Private burnout radar", body: "Warns you weeks early, and only you.", note: "The nudge goes to you only. Never your manager or HR." },
-    { tag: "05 / Care when it's hard", title: "Live session helper", body: "Notes in English, Hindi, Bengali and Tamil, with a crisis alert built in.", note: "Catches crisis words, including in Hindi and Hinglish." },
-    { tag: "06 / A calm space in your pocket", title: "Teju's garden", body: "A calm 3D garden that never punishes a missed day.", note: "Miss a day and you lose nothing. No countdowns, no guilt." },
+    { tag: "03 / Protect your time", title: "My Shield", body: "Drafts the reply to new work. One tap undoes it.", note: "You can switch it off, and choose who always gets through." },
+    { tag: "04 / Protect your time", title: "Private burnout radar", body: "Warns only you when exhaustion is building.", note: "The nudge goes to you only. Never your manager or HR." },
+    { tag: "05 / Care when it's hard", title: "Clinical Ledger", body: "AI writes the notes. The therapist checks every line and signs.", note: "Notes in English, Hindi, Bengali and Tamil." },
+    { tag: "06 / A calm space, web and phone", title: "Teju's garden", body: "A calm 3D garden that never punishes a missed day.", note: "Miss a day and you lose nothing. No countdowns, no guilt." },
   ],
 };
 
@@ -82,12 +82,12 @@ export const orgs = {
   label: "03 / Shield",
   title: "Measure the work,",
   subtitle: "not the person.",
-  body: "Manastej shows HR and team leads how full every team really is, and helps fix it without watching anyone.",
+  body: "HR and leads see how full each team is. Load Budgets price meetings in hours and rupees.",
   items: [
-    { tag: "01 / Shield", title: "My Shield", body: "See how full your week really is. When new work comes in, it suggests yes, later, or a teammate with time. You can undo any answer for 24 hours." },
-    { tag: "02 / Shield", title: "Pushback Copilot", body: "Say no kindly. One tap writes a polite reply to too much work, late-night asks or clashing deadlines." },
-    { tag: "03 / Shield", title: "For team leads", body: "Fair Assign shows who has room. Honest Deadlines shows the earliest date your team can really deliver." },
-    { tag: "04 / Shield", title: "For HR", body: "Get warned when a team's pressure rises. No surveys. Team totals only." },
+    { tag: "01 / Shield", title: "My Shield", body: "See the real week, hidden work included. It drafts accept, later, or pass to someone with time. One tap undoes it." },
+    { tag: "02 / Shield", title: "Pushback Copilot", body: "One tap writes the polite reply." },
+    { tag: "03 / Shield", title: "For team leads", body: "Fair Assign gives work to people with free hours. The Impact Simulator tests a decision first." },
+    { tag: "04 / Shield", title: "For HR", body: "A VUCA score for each team, from work patterns, not surveys: Volatility, Uncertainty, Complexity, Ambiguity." },
   ],
   causes: ["Too much work", "Late-night asks", "Clashing deadlines", "Growing project scope"],
 };
@@ -95,12 +95,12 @@ export const orgs = {
 export const privacy = {
   label: "04 / Privacy",
   title: "Your company sees teams. Never you.",
-  body: "Nothing from your camera, voice or messages ever reaches your employer. No screenshots, keystroke tracking or app tracking. Ever.",
+  body: "Nothing from your camera, voice or messages reaches your employer. No screenshots, keystrokes or app tracking. Built for DPDP, GDPR and the EU AI Act.",
   items: [
     { title: "What we never collect", body: "Screenshots, webcam recordings, app or website names, window titles, keystrokes or mouse movements." },
     { title: "Data receipts", body: "A receipt every month. Raw data is deleted after 90 days." },
     { title: "Glass box", body: "See the same team numbers HR sees." },
-    { title: "Privacy noise", body: "Team numbers get a little statistical noise, and groups under 8 people are hidden, so no one can be singled out." },
+    { title: "Too small to show", body: "A small average can point to one person, so groups under 8 are not shown." },
   ],
 };
 
@@ -110,30 +110,30 @@ export const tech = {
   body: "",
   items: [
     { title: "Asha", body: "Our AI companion, there at 2 a.m. She hands you to a real person when you need one." },
-    { title: "Mann Ka Dost", body: "Trained peer listeners on a call, one tap away. Human to human." },
-    { title: "Humdard", body: "Licensed therapists by video. An AI helper takes notes live in English, Hindi, Bengali and Tamil, so your therapist can focus on you." },
-    { title: "Your daily plan", body: "After each session, your routine, breathing and meals update, so you keep getting better between sessions." },
-    { title: "Urgent help", body: "Need someone right now? Mann Ka Dost is one tap away, and if you need more help, they connect you to a therapist." },
+    { title: "Mann Ka Dost", body: "Trained peer listeners on a call. Human to human, when one is free." },
+    { title: "Humdard", body: "Video therapy with a licensed therapist. They sign the Clinical Ledger. A healing plan covers the time until the next session." },
+    { title: "Dinacharya", body: "A daily routine that bends to your energy and sleep, so a hard week doesn't wipe the habit." },
+    { title: "Daily Tracker", body: "A short log of energy, sleep, stress recovery, focus and mood. Plain-language insights, just for you." },
   ],
 };
 
 export const audience = {
-  label: "06 / First pilots",
-  title: "Pick your path.",
-  body: "We're opening our first pilots.",
+  label: "06 / Who it's for",
+  title: "Who it's for.",
+  body: "Employees, HR, and therapists.",
   items: [
-    { title: "For individuals", body: "Be first to try Asha, Mann Ka Dost and Humdard.", cta: "waitlist" as const },
-    { title: "For therapists", body: "Help shape the care network from day one.", cta: "therapist" as const },
-    { title: "For HR and leaders", body: "See it work with your team's real questions.", cta: "demo" as const },
+    { title: "For individuals", body: "Asha, a peer listener, and video therapy. Private.", cta: "waitlist" as const },
+    { title: "For therapists", body: "You check every note, then sign.", cta: "therapist" as const },
+    { title: "For HR and leaders", body: "See how full the teams are, and test a decision first.", cta: "demo" as const },
   ],
 };
 
 export const join = {
-  label: "07 / Get Started",
-  title: "Fix the work. Protect the person.",
-  body: "See it work with your team's real questions.",
+  label: "07 / Book a demo",
+  title: "Price the load. Keep care private.",
+  body: "Bring your team's real questions.",
   cta: "Book a demo",
-  closing: "Measure the work, not the person.",
+  closing: "Two apps. One load engine.",
 };
 
 export const team = {
@@ -168,15 +168,21 @@ export const team = {
 export type Item = { title: string; body: string };
 export const ctas = {
   demo: { label: "Book a demo", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Manastej demo request")}` },
+  waitlist: { label: "See private care", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Private care")}` },
+  therapist: { label: "Become a therapist", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Manastej therapist")}` },
+};
+export type CtaKey = keyof typeof ctas;
+/** Subpages keep the previous labels. Homepage sections read `ctas`. */
+export const subpageCtas: Record<CtaKey, { label: string; href: string }> = {
+  demo: { label: "Book a demo", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Manastej demo request")}` },
   waitlist: { label: "Join the waitlist", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Join the waitlist")}` },
   therapist: { label: "Become a founding therapist", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Become a founding therapist")}` },
 };
-export type CtaKey = keyof typeof ctas;
 export const seo = {
   home: {
-    title: "Manastej | Stop Burnout: Therapy for Teams & Individuals",
+    title: "Manastej | Catch overload before people quit",
     description:
-      "Manastej spots overload early, helps people say no to work they can't fit, and offers private therapy for teams and individuals.",
+      "My Shield drafts the reply to work that will not fit, with one-tap Undo. Private therapy on web and phone. HR sees anonymous team totals only.",
   },
   features: {
     title: "Manastej Features | My Shield, Fair Assign, Private Care",
@@ -196,7 +202,7 @@ export const seo = {
   individuals: {
     title: "Talk to a Peer Listener or Therapist | Manastej",
     description:
-      "An AI companion any hour, a real listener on a call, or video therapy with a licensed therapist. Private, pay as you go.",
+      "An AI companion any hour, a peer listener on a call, video therapy with a licensed therapist, and your own daily plan. Private, pay as you go.",
   },
   privacy: {
     title: "Privacy at Manastej | Your Company Sees Teams, Never You",
@@ -269,21 +275,21 @@ export const featuresPage = {
     },
     {
       id: "the-mobile-app",
-      title: "A calm space in your pocket",
+      title: "A calm space, web and phone",
       items: [
         { title: "Teju's garden", body: "A little 3D garden you can turn and touch. Tap the pond for ripples and Teju waves, hops and waters the plants." },
         { title: "Keepsakes, not streaks", body: "Check in and your garden grows: blossoms, lanterns, pond stones. Miss a day and nothing is lost." },
         { title: "Daily tracker", body: "A 30-second log of energy, sleep, stress recovery, focus and mood. AI turns it into plain-language insights, just for you." },
         { title: "Tideways voyages", body: "Sail with Teju to Stillwater Cove to breathe for 30, 60 or 90 seconds, Driftwood Workshop to set a worry down or pick one next step, or Signal Hill to reach a listener or therapist in one tap." },
         { title: "Sadhana Sanctuary", body: "Calm spaces for breathing, grounding and meditation, in 3 to 10 minutes." },
-        { title: "Two apps, one engine", body: "The web app is for HR, leads and therapists; the phone app is for your own care and your Shield alerts. Both show the same numbers." },
+        { title: "Two apps, one engine", body: "The web app and the phone share one engine. Teju's garden and private care are on both, and both show the same numbers." },
       ] as Item[],
     },
     {
       id: "stay-well-every-day",
       title: "Stay well every day",
       items: [
-        { title: "Dinacharya", body: "A daily routine that adapts to how much energy and sleep you had, so healthy habits survive a hard week." },
+        { title: "Dinacharya", body: "Your Life Kit for the day: tell it how your day really goes and get a simple plan for meals, a walk and bedtime." },
         { title: "Stress check-in", body: "A personal log for when you want to name a hard moment. Never a workplace survey." },
         { title: "Character Story", body: "Your day as a friendly story, so you can see how it's going." },
         { title: "Gentle nudges", body: "Soft reminders to drink water, breathe or put the screen down, never pushy." },
@@ -335,16 +341,16 @@ export const therapists = {
 
 export const individuals = {
   title: "You don't have to carry it alone.",
-  lede: "No company plan? Join on your own. Private from day one.",
+  lede: "Made for you. Join on your own, pay as you go, and keep it all private.",
   items: [
     { title: "Asha", body: "An AI companion, awake at 2 a.m." },
-    { title: "Mann Ka Dost", body: "A real person who listens, on a call." },
-    { title: "Humdard", body: "Video therapy with a licensed therapist, booked in minutes." },
-    { title: "Teju's garden and Tideways", body: "A calm garden, a quick daily check-in and breathing breaks. No streaks to lose." },
+    { title: "Mann Ka Dost", body: "A trained peer listener, matched to you, on a call. Human to human." },
+    { title: "Humdard", body: "Video therapy with a licensed therapist, and a Healing Plan to follow between sessions." },
+    { title: "Teju's garden and Tideways", body: "A calm garden, a daily tracker, a free Life Kit plan for your day and breathing breaks. No streaks to lose." },
   ] as Item[],
   // Own line for /individuals so the homepage `problem.failures[0]` stays untouched.
   ashaNight: "There at 2 a.m. when no therapist is free, and she hands you to a real person when you need one.",
-  pricing: "Pay as you go from a wallet. Nothing to your employer.",
+  pricing: "Pay as you go from a wallet, and see every receipt.",
   ctas: ["waitlist"] as CtaKey[],
 };
 
@@ -389,8 +395,8 @@ export const checks = {
   title: "Privacy you can",
   em: "check.",
   items: [
-    { title: "Purpose lock", body: "Blocks any attempt to rate one person's performance." },
-    { title: "Consent", body: "See and withdraw every permission, anytime." },
+    { title: "Purpose lock", body: "Built so nobody can score or rank one person." },
+    { title: "Consent", body: "See every permission, and take any of them back." },
     { title: "Every look is logged", body: "Teams under 8 people stay hidden, and every time HR looks at team numbers, it's logged." },
   ],
   whoTitle: "Who sees what",
@@ -398,7 +404,7 @@ export const checks = {
   who: [
     ["You", "Everything about you"],
     ["Your team lead", "Free hours for their own team only"],
-    ["HR", "Team totals for groups of 8 or more, with privacy noise"],
+    ["HR", "Anonymous totals for 8 or more. Wellbeing only if you say yes."],
     ["Your therapist", "Your sessions, with your consent"],
     ["Your employer", "Never your health data, therapy or journal"],
   ],
@@ -408,8 +414,8 @@ export const faq = {
   label: "Questions",
   title: "Questions",
   items: [
-    { q: "Is Manastej employee monitoring?", a: "No. We only see when meetings happen, never what they're about. HR sees team totals, never names." },
-    { q: "Can my manager see my data?", a: "No. Managers and HR see totals for teams of 8 or more. Your therapy, chats, tracker and journal are only yours." },
+    { q: "Is Manastej employee monitoring?", a: "No. We see when a meeting is and how many people are in it, not the title or notes. HR sees team totals, never names." },
+    { q: "Can my manager see my data?", a: "Your lead sees free hours for each person on their team, not your health. HR sees anonymous totals for teams of 8 or more. Therapy, chats, tracker and journal stay yours." },
     { q: "Is it free for employees?", a: "Yes. When your company offers Manastej, your company pays. Individuals can also join on their own and pay as they go." },
     { q: "What does it cost an organisation?", a: "A simple price per employee, per month. Book a demo for a quote." },
     { q: "Which languages does it support?", a: "Therapy sessions can be transcribed in English, Hindi, Bengali and Tamil." },

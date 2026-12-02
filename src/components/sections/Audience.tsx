@@ -22,7 +22,7 @@ export default function Audience() {
       <div className="mx-auto max-w-6xl px-5">
         <p data-rise className="eyebrow mb-5 text-mint">{audience.label}</p>
         <h2 id="aud-title" data-rise className="max-w-3xl font-serif text-4xl leading-[0.98] sm:text-5xl lg:text-7xl">
-          Pick your <em className="text-mint">path.</em>
+          Who it&apos;s <em className="text-mint">for.</em>
         </h2>
         <p data-rise className="mt-6 max-w-xl text-lg text-mist">{audience.body}</p>
       </div>

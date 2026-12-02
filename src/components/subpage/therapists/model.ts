@@ -1,4 +1,4 @@
-import { ctas, featuresPage, therapists } from "@/lib/content";
+import { subpageCtas, featuresPage, therapists } from "@/lib/content";
 
 const care = featuresPage.groups.find((group) => group.id === "care-when-its-hard");
 const helperBody = care?.items.find((item) => item.title === "Clinical Ledger")?.body ?? "";
@@ -28,7 +28,7 @@ export function phraseIn(source: string, phrase: string) {
   return index >= 0 ? source.slice(index, index + phrase.length) : "";
 }
 
-export const nameplate = mastheadWords(ctas.therapist.label);
+export const nameplate = mastheadWords(subpageCtas.therapist.label);
 export const dateline = phraseIn(therapists.lede, "Manastej care network");
 export const languages = listAfter(helperBody, /in (.+?), and marks/);
 export const moments = listAfter(helperBody, /moments like (.+?) for the therapist/);
