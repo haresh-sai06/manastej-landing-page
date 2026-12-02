@@ -122,7 +122,7 @@ export const audience = {
   title: "Who it's for.",
   body: "Employees, HR, and therapists.",
   items: [
-    { title: "For individuals", body: "Asha, a peer listener, and video therapy. Private.", cta: "waitlist" as const },
+    { title: "For individuals", body: "Asha the AI companion, peer listeners and video therapy. Private.", cta: "waitlist" as const },
     { title: "For therapists", body: "You check every note, then sign.", cta: "therapist" as const },
     { title: "For HR and leaders", body: "See how full the teams are, and test a decision first.", cta: "demo" as const },
   ],
