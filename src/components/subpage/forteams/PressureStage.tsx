@@ -13,10 +13,10 @@ import { Rebalance, paintRebalance, playRebalance, primeRebalance, scrubRebalanc
 
 const FEATURES = [
   "Fair Assign",
-  "Honest Deadlines",
-  "Meeting Sunset",
+  "Load Budgets",
+  "Impact Simulator",
+  "VUCA",
   "Load Debt",
-  "Sustainable Work Rating",
   "Asha",
   "Mann Ka Dost",
   "Humdard",

@@ -12,7 +12,7 @@ const days = daysIn(privacyPage.controls.body);
 const privacyGroup = featuresPage.groups.find((group) => group.id === "privacy-you-can-check");
 const receipts = privacyGroup?.items.find((item) => item.title === "Data receipts");
 const glassBox = privacyGroup?.items.find((item) => item.title === "Glass box");
-const noise = privacyGroup?.items.find((item) => item.title === "Privacy noise");
+const noise = privacyGroup?.items.find((item) => item.title === "Hidden in a crowd");
 const notes = [glassBox, noise].filter((item): item is NonNullable<typeof item> => Boolean(item));
 
 export function DataReceipt() {

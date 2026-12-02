@@ -8,7 +8,7 @@ import { SignatureGlyph, artFor } from "@/components/subpage/features/SignatureG
 import { featuresPage } from "@/lib/content";
 import { PAGE_MQ, revealLines, usePageScene } from "@/lib/motion-pages";
 
-const ALSO = ["Private burnout radar", "Live session helper", "Teju's garden"] as const;
+const ALSO = ["Private burnout radar", "Clinical Ledger", "Teju's garden"] as const;
 
 export function Chapters() {
   const rootRef = useRef<HTMLDivElement>(null);

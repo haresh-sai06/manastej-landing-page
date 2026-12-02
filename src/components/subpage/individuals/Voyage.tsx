@@ -4,7 +4,7 @@ import { memo, useRef, useState } from "react";
 import Image from "next/image";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { Leaf } from "@/components/Leaf";
-import { featuresPage, guilt, individuals, problem } from "@/lib/content";
+import { featuresPage, guilt, individuals } from "@/lib/content";
 import { PAGE_MQ, ScrollTrigger, gsap, tokens, usePageScene } from "@/lib/motion-pages";
 import { BreatheCircle, useTideCalm } from "@/components/subpage/individuals/BreatheCircle";
 
@@ -24,7 +24,7 @@ function byTitle<T extends { title: string }>(items: T[] | undefined, title: str
 const garden = byTitle(pocket?.items, "Teju's garden");
 const keepsakes = byTitle(pocket?.items, "Keepsakes, not streaks");
 const voyages = byTitle(pocket?.items, "Tideways voyages");
-const ashaNight = problem.failures[0]?.body;
+const ashaNight = individuals.ashaNight;
 
 const PLACE_NAMES = ["Stillwater Cove", "Driftwood Workshop", "Signal Hill"] as const;
 

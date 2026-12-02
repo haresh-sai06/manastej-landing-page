@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { SplitHeading } from "@/components/subpage/SplitHeading";
 import { Cta } from "@/components/PageBlocks";
-import { checks, featuresPage, privacyPage } from "@/lib/content";
+import { featuresPage, privacyPage } from "@/lib/content";
 import { riseIn } from "@/lib/motion";
 import { PAGE_MQ, revealLines, usePageScene } from "@/lib/motion-pages";
 
@@ -21,7 +21,7 @@ export function PrivacyClose() {
     <section ref={rootRef} className="relative">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-5 sm:py-20 lg:py-24">
         <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
-          {checks.items.map((item) => (
+          {privacyPage.closeItems.map((item) => (
             <article key={item.title} data-rise="" className="glass min-w-0 rounded-[28px] p-7">
               <h3 className="font-serif text-3xl leading-tight text-foam">{item.title}</h3>
               <p className="mt-4 leading-relaxed text-mist">{item.body}</p>

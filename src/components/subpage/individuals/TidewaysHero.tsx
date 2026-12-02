@@ -78,7 +78,7 @@ export const TidewaysHero = memo(function TidewaysHero() {
         <SplitHeading
           as="h1"
           text={individuals.title}
-          accent="on your own terms."
+          accent="carry it alone."
           accentClass="text-radiance"
           className="max-w-4xl"
         />

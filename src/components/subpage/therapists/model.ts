@@ -1,7 +1,7 @@
 import { ctas, featuresPage, therapists } from "@/lib/content";
 
 const care = featuresPage.groups.find((group) => group.id === "care-when-its-hard");
-const helperBody = care?.items.find((item) => item.title === "Live session helper")?.body ?? "";
+const helperBody = care?.items.find((item) => item.title === "Clinical Ledger")?.body ?? "";
 const controlBody = care?.items.find((item) => item.title === "Therapist in control")?.body ?? "";
 
 function listAfter(body: string, pattern: RegExp) {

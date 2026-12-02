@@ -161,7 +161,7 @@ function must(title: string, items: Item[]) {
   return found;
 }
 
-const shield = must("Focus Shield and Pushback Copilot", featuresPage.signature);
+const shield = must("My Shield and Pushback Copilot", featuresPage.signature);
 const fair = must("Fair Assign", featuresPage.groups.find((group) => group.id === "fix-the-work")?.items ?? []);
 const deadlines = must("Honest Deadlines", featuresPage.signature);
 const debt = must("Load Debt", featuresPage.signature);

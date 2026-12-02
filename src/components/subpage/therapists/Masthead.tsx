@@ -6,7 +6,7 @@ import { therapists } from "@/lib/content";
 import { PAGE_MQ, gsap, revealLines, tokens, usePageScene } from "@/lib/motion-pages";
 import { dateline, nameplate } from "./model";
 
-const ACCENT = "A clearer picture between sessions.";
+const ACCENT = "not with notes.";
 
 export function Masthead() {
   const ref = useRef<HTMLElement>(null);
