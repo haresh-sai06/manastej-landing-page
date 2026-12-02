@@ -53,10 +53,10 @@ export default function Join() {
               </a>
             ))}
           </div>
-          <p className="mt-5 text-sm font-medium text-mist">
-            <a href={`mailto:${contactEmail}`} className="hover:underline hover:text-foam">{contactEmail}</a>
+          <p className="mt-5 text-sm font-medium text-ink">
+            <a href={`mailto:${contactEmail}`} className="hover:underline">{contactEmail}</a>
             <span className="mx-2 opacity-40" aria-hidden="true">·</span>
-            <a href={contactPhoneHref} className="hover:underline hover:text-foam">{contactPhone}</a>
+            <a href={contactPhoneHref} className="hover:underline">{contactPhone}</a>
           </p>
         </div>
       </div>
