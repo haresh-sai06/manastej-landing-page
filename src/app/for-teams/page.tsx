@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { seo } from "@/lib/content";
 import { Page } from "@/components/subpage/PageFrame";
 import { PressureStage } from "@/components/subpage/forteams/PressureStage";
+import { WhoSees } from "@/components/subpage/forteams/WhoSees";
 
 export const metadata: Metadata = {
   title: seo.forTeams.title,
@@ -13,6 +14,7 @@ export default function ForTeamsPage() {
   return (
     <Page>
       <PressureStage />
+      <WhoSees />
     </Page>
   );
 }

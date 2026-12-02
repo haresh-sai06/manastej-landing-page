@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000",
   ),
-  title: "Manastej | Catch overload before people quit",
+  title: "Manastej | Care and calmer work for every person",
   description:
-    "My Shield drafts the reply to work that will not fit, with one-tap Undo. Private therapy on web and phone. HR sees anonymous team totals only.",
+    "Burnout starts in the calendar. Manastej helps people say no to too much work, and keeps care private.",
   openGraph: {
-    title: "Manastej | Catch overload before people quit",
-    description: "My Shield drafts the reply to work that will not fit, with one-tap Undo. Private therapy on web and phone. HR sees anonymous team totals only.",
+    title: "Manastej | Care and calmer work for every person",
+    description: "Burnout starts in the calendar. Manastej helps people say no to too much work, and keeps care private.",
     type: "website",
     images: ["/manastej-logo.png"],
   },

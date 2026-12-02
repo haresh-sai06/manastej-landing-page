@@ -24,32 +24,32 @@ export const contactPhoneHref = "tel:+919903812807";
 
 export const hero = {
   eyebrow: "Manastej",
-  title: "Catch overload before your best people quit.",
-  sub: "Two apps, one load engine. My Shield drafts replies to new work. One tap undoes any of them",
+  title: "Burnout starts in the calendar. So do we.",
+  sub: "Manastej sees when someone has too much work, helps them say no, and gives them private care their company never sees",
   body: "",
-  quote: "The reply is drafted. One tap undoes it.",
-  tagline: "HR sees team totals. Never your name.",
-  pillars: ["My Shield", "Load Budgets", "Fair Assign", "Impact Simulator"],
-  steps: ["See the load", "Draft the no", "Price it", "Private care"],
-  ctaPrimary: "See the app",
+  quote: "Care that stays private.",
+  tagline: "Built for people first. Your journal, chats and therapy stay yours.",
+  pillars: ["Asha", "Mann Ka Dost", "Fair Assign", "Honest Deadlines"],
+  steps: ["See it early", "Fix it fairly", "Prove it", "Care included"],
+  ctaPrimary: "See how it works",
   ctaSecondary: "Book a demo",
 };
 
 export const problem = {
   label: "The problem",
   title: "The wellness budget is spent. People still leave.",
-  body: "Webinars, apps and team-building days try to fix the person. The overload is in the calendar. Load Debt prices the extra hours in rupees.",
+  body: "Webinars, apps and team-building days try to fix the person. The overload is in the calendar, and it costs real money.",
   stats: [
     { label: "Poor mental health costs Indian employers about", value: "$14 billion", note: "a year (Deloitte India, 2022). Mostly people working while unwell, and people leaving." },
-    { label: "Smallest team HR can see", value: "8+", note: "Smaller teams stay hidden. Names are never shown." },
-    { label: "Surveys needed", value: "None", note: "Load comes from calendars and tasks." },
+    { label: "Smallest team anyone can see", value: "8+", note: "Smaller teams stay hidden, and names are never shown." },
+    { label: "Surveys needed", value: "None", note: "We read calendars and tasks, not surveys." },
     { label: "Raw data is deleted after", value: "90 days", note: "A monthly receipt shows what we used." },
   ],
   failuresLabel: "For you, your therapist, your team",
   failures: [
-    { who: "For individuals", title: "Someone to talk to, any hour.", body: "Asha is an AI companion, there at 2 a.m. When you need a person, she hands you over." },
-    { who: "For therapists", title: "Sign the notes.", body: "The Clinical Ledger writes the notes. You check, edit or remove every line, then sign." },
-    { who: "For HR and leaders", title: "See real load", body: "See which teams are full before someone resigns." },
+    { who: "For individuals", title: "Someone to talk to, any hour.", body: "Asha (AI companion), Mann Ka Dost (peer listeners) and Humdard (video therapy)." },
+    { who: "For therapists", title: "Less paperwork.", body: "A clearer picture between sessions. Become a therapist and help shape the Manastej care network." },
+    { who: "For HR and leaders", title: "See it early", body: "Change-pressure warnings, capacity forecasts and a Monday rebalance." },
   ],
 };
 
@@ -67,11 +67,11 @@ export const about = {
 export const features = {
   label: "02 / Features",
   title: "Two apps. One engine.",
-  body: "Fix the work on the web. Care for the person on the web and phone. One load engine.",
+  body: "Calmer work and private care, on the web and the phone. One engine for both.",
   items: [
     { tag: "01 / Fix the work", title: "Honest Deadlines", body: "The earliest date your team can really deliver, and what rushing would cost.", note: "What rushing would force, shown before you promise the date." },
-    { tag: "02 / Fix the work", title: "Load Debt", body: "Overwork tracked like money owed, with its cost in rupees.", note: "Every hour over a healthy limit is logged as debt, paid back only in real recovery weeks." },
-    { tag: "03 / Protect your time", title: "My Shield", body: "Drafts the reply to new work. One tap undoes it.", note: "You can switch it off, and choose who always gets through." },
+    { tag: "02 / Your day", title: "Dinacharya", body: "A daily routine that bends to your energy and sleep.", note: "The Life Kit is free, so a hard week doesn't wipe the habit you built." },
+    { tag: "03 / Someone to talk to", title: "Mann Ka Dost", body: "Trained peer listeners on a call, human to human.", note: "If you need more help, they connect you to a therapist." },
     { tag: "04 / Protect your time", title: "Private burnout radar", body: "Warns only you when exhaustion is building.", note: "The nudge goes to you only. Never your manager or HR." },
     { tag: "05 / Care when it's hard", title: "Clinical Ledger", body: "AI writes the notes. The therapist checks every line and signs.", note: "Notes in English, Hindi, Bengali and Tamil." },
     { tag: "06 / A calm space, web and phone", title: "Teju's garden", body: "A calm 3D garden that never punishes a missed day.", note: "Miss a day and you lose nothing. No countdowns, no guilt." },
@@ -87,20 +87,20 @@ export const orgs = {
     { tag: "01 / Shield", title: "My Shield", body: "See the real week, hidden work included. It drafts accept, later, or pass to someone with time. One tap undoes it." },
     { tag: "02 / Shield", title: "Pushback Copilot", body: "One tap writes the polite reply." },
     { tag: "03 / Shield", title: "For team leads", body: "Fair Assign gives work to people with free hours. The Impact Simulator tests a decision first." },
-    { tag: "04 / Shield", title: "For HR", body: "A VUCA score for each team, from work patterns, not surveys: Volatility, Uncertainty, Complexity, Ambiguity." },
+    { tag: "04 / Shield", title: "For HR", body: "A simple score for how unpredictable and complex each team's work is, from work patterns, not surveys." },
   ],
   causes: ["Too much work", "Late-night asks", "Clashing deadlines", "Growing project scope"],
 };
 
 export const privacy = {
   label: "04 / Privacy",
-  title: "Your company sees teams. Never you.",
-  body: "Nothing from your camera, voice or messages reaches your employer. No screenshots, keystrokes or app tracking. Built for DPDP, GDPR and the EU AI Act.",
+  title: "Your privacy comes first.",
+  body: "We never take screenshots, webcam recordings, keystrokes or app tracking. Built for DPDP, GDPR and the EU AI Act.",
   items: [
     { title: "What we never collect", body: "Screenshots, webcam recordings, app or website names, window titles, keystrokes or mouse movements." },
     { title: "Data receipts", body: "A receipt every month. Raw data is deleted after 90 days." },
-    { title: "Glass box", body: "See the same team numbers HR sees." },
-    { title: "Too small to show", body: "A small average can point to one person, so groups under 8 are not shown." },
+    { title: "Your journal stays yours", body: "Therapy, chats, tracker and journal stay yours." },
+    { title: "You can take it back", body: "See every permission, and take any of them back." },
   ],
 };
 
@@ -130,10 +130,10 @@ export const audience = {
 
 export const join = {
   label: "07 / Book a demo",
-  title: "Price the load. Keep care private.",
-  body: "Bring your team's real questions.",
+  title: "Talk to us. See it live.",
+  body: "Bring your questions. We'll show you how it works for your team, your clients or yourself.",
   cta: "Book a demo",
-  closing: "Two apps. One load engine.",
+  closing: "Two apps. One engine.",
 };
 
 export const team = {
@@ -180,9 +180,9 @@ export const subpageCtas: Record<CtaKey, { label: string; href: string }> = {
 };
 export const seo = {
   home: {
-    title: "Manastej | Catch overload before people quit",
+    title: "Manastej | Care and calmer work for every person",
     description:
-      "My Shield drafts the reply to work that will not fit, with one-tap Undo. Private therapy on web and phone. HR sees anonymous team totals only.",
+      "Burnout starts in the calendar. Manastej helps people say no to too much work, and keeps care private.",
   },
   features: {
     title: "Manastej Features | My Shield, Fair Assign, Private Care",
@@ -326,6 +326,27 @@ export const forTeams = {
   ctas: ["demo"] as CtaKey[],
 };
 
+// Moved off the homepage. Same facts as the old `checks` block: purpose lock, consent, the access log, and who sees what.
+export const forTeamsChecks = {
+  label: "Privacy you can check",
+  title: "Privacy you can",
+  em: "check.",
+  items: [
+    { title: "Purpose lock", body: "Built so nobody can score or rank one person." },
+    { title: "Consent", body: "See every permission, and take any of them back." },
+    { title: "Every look is logged", body: "Teams under 8 people stay hidden, and every time HR looks at team numbers, it's logged." },
+  ] as Item[],
+  whoTitle: "Who sees what",
+  whoHead: ["Who", "What they see"],
+  who: [
+    ["You", "Everything about you"],
+    ["Your team lead", "Free hours for their own team only"],
+    ["HR", "Anonymous totals for 8 or more. Wellbeing only if you say yes."],
+    ["Your therapist", "Your sessions, with your consent"],
+    ["Your employer", "Never your health data, therapy or journal"],
+  ],
+};
+
 export const therapists = {
   title: "Spend your hours with clients, not with notes.",
   lede: "Become a founding therapist. Your Clinical Ledger writes up every session, and you help shape the Manastej care network.",
@@ -390,34 +411,14 @@ export const guilt = {
   body: "Miss a day and you lose nothing. No countdowns, no pressure.",
 };
 
-export const checks = {
-  label: "Privacy you can check",
-  title: "Privacy you can",
-  em: "check.",
-  items: [
-    { title: "Purpose lock", body: "Built so nobody can score or rank one person." },
-    { title: "Consent", body: "See every permission, and take any of them back." },
-    { title: "Every look is logged", body: "Teams under 8 people stay hidden, and every time HR looks at team numbers, it's logged." },
-  ],
-  whoTitle: "Who sees what",
-  whoHead: ["Who", "What they see"],
-  who: [
-    ["You", "Everything about you"],
-    ["Your team lead", "Free hours for their own team only"],
-    ["HR", "Anonymous totals for 8 or more. Wellbeing only if you say yes."],
-    ["Your therapist", "Your sessions, with your consent"],
-    ["Your employer", "Never your health data, therapy or journal"],
-  ],
-};
-
 export const faq = {
   label: "Questions",
   title: "Questions",
   items: [
-    { q: "Is Manastej employee monitoring?", a: "No. We see when a meeting is and how many people are in it, not the title or notes. HR sees team totals, never names." },
-    { q: "Can my manager see my data?", a: "Your lead sees free hours for each person on their team, not your health. HR sees anonymous totals for teams of 8 or more. Therapy, chats, tracker and journal stay yours." },
-    { q: "Is it free for employees?", a: "Yes. When your company offers Manastej, your company pays. Individuals can also join on their own and pay as they go." },
-    { q: "What does it cost an organisation?", a: "A simple price per employee, per month. Book a demo for a quote." },
+    { q: "Is Manastej a monitoring tool?", a: "No. We never take screenshots. We see when a meeting is and how many people are in it, not the title or notes. Team totals never include names." },
+    { q: "Who can see my data?", a: "You see your own. Your lead sees free hours only, not your health. HR sees anonymous totals for teams of 8 or more. Therapy, chats, tracker and journal stay yours." },
+    { q: "Is it free?", a: "Yes, when a company offers Manastej, the company pays. You can also join on your own and pay as you go." },
+    { q: "What does it cost?", a: "Companies pay a simple price per person, per month. Book a demo for a quote." },
     { q: "Which languages does it support?", a: "Therapy sessions can be transcribed in English, Hindi, Bengali and Tamil." },
     { q: "Who is Mann Ka Dost?", a: "Trained peer listeners who hear you out. If you need more help, they connect you to a therapist." },
     { q: "Is Asha a therapist?", a: "No. Asha is an AI companion for everyday support. For therapy, book a session on Humdard." },
