@@ -1,12 +1,58 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type MouseEvent, type PointerEvent } from "react";
 import { FeatureArt } from "@/components/FeatureArt";
 import { Cta } from "@/components/PageBlocks";
 import { SplitHeading } from "@/components/subpage/SplitHeading";
 import { SignatureGlyph, artFor } from "@/components/subpage/features/SignatureGlyph";
 import { featuresPage } from "@/lib/content";
 import { PAGE_MQ, revealLines, usePageScene } from "@/lib/motion-pages";
+
+const HOVER_DELAY = 110;
+const hoverTimers = new WeakMap<HTMLDetailsElement, number>();
+
+/** Hover opens a row (mouse only, motion allowed). Touch, keyboard and click keep the native toggle. */
+function canHoverOpen(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse") return false;
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function hoverEnter(event: PointerEvent<HTMLDetailsElement>) {
+  if (!canHoverOpen(event)) return;
+  const el = event.currentTarget;
+  if (el.open) return;
+  const timer = window.setTimeout(() => {
+    hoverTimers.delete(el);
+    if (!el.open && el.matches(":hover")) {
+      el.dataset.hover = "1";
+      el.open = true;
+    }
+  }, HOVER_DELAY);
+  hoverTimers.set(el, timer);
+}
+
+function hoverLeave(event: PointerEvent<HTMLDetailsElement>) {
+  const el = event.currentTarget;
+  const timer = hoverTimers.get(el);
+  if (timer !== undefined) {
+    window.clearTimeout(timer);
+    hoverTimers.delete(el);
+  }
+  if (el.dataset.hover === "1") {
+    delete el.dataset.hover;
+    el.open = false;
+  }
+}
+
+/** A click on a row that hover opened pins it open; a click on a pinned row closes it. Otherwise native toggle. */
+function summaryClick(event: MouseEvent<HTMLElement>) {
+  const el = event.currentTarget.parentElement as HTMLDetailsElement | null;
+  if (!el) return;
+  if (el.dataset.hover === "1") {
+    event.preventDefault();
+    delete el.dataset.hover;
+  }
+}
 
 const ALSO = ["Private burnout radar", "Clinical Ledger", "Teju's garden"] as const;
 
@@ -32,8 +78,8 @@ export function Chapters() {
                 const art = row % 5;
                 row += 1;
                 return (
-                  <details key={item.title} className="feat-row border-b border-white/10">
-                    <summary className="flex min-h-11 cursor-pointer items-center gap-4 py-4 sm:py-5">
+                  <details key={item.title} className="feat-row border-b border-white/10" onPointerEnter={hoverEnter} onPointerLeave={hoverLeave}>
+                    <summary onClick={summaryClick} className="flex min-h-11 cursor-pointer items-center gap-4 py-4 sm:py-5">
                       <span data-split className="min-w-0 flex-1 font-serif text-3xl leading-[1.05] text-balance lg:text-5xl">
                         {item.title}
                       </span>
