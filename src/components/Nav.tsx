@@ -1,12 +1,15 @@
 "use client";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav } from "@/lib/content";
+import { nav, navSections } from "@/lib/content";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
+  const home = usePathname() === "/";
+  const anchor = (h: string) => (home ? h : `/${h}`);
 
   useEffect(() => {
     const onScroll = () => {
@@ -28,7 +31,7 @@ export default function Nav() {
           scrolled ? "mx-3 border border-white/10 bg-ink/75 shadow-[0_10px_40px_-10px_rgba(0,0,0,.5)] backdrop-blur-xl md:mx-auto" : "mx-3 md:mx-auto"
         }`}
       >
-        <a href="#home" className="flex items-center gap-2.5 rounded-full pl-1 pr-3" aria-label="Manastej home">
+        <a href={home ? "#home" : "/"} className="flex items-center gap-2.5 rounded-full pl-1 pr-3" aria-label="Manastej home">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-teal">
             <Image src="/manastej-mark.webp" alt="" width={26} height={20} priority />
           </span>
@@ -44,8 +47,8 @@ export default function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <a href="#contact" className="hidden rounded-full bg-foam px-4 py-2 text-sm font-semibold text-ink transition-transform hover:scale-[1.03] sm:inline-block">
-            Join the Journey ↗
+          <a href={anchor("#contact")} className="hidden rounded-full bg-foam px-4 py-2 text-sm font-semibold text-ink transition-transform hover:scale-[1.03] sm:inline-block">
+            Book a demo ↗
           </a>
           <button
             className="grid h-10 w-10 place-items-center rounded-full border border-white/15 lg:hidden"
@@ -67,9 +70,17 @@ export default function Nav() {
         className={`mx-3 mt-2 max-h-[min(80svh,560px)] overflow-y-auto overscroll-contain border border-white/10 bg-ink/90 backdrop-blur-xl rounded-3xl transition-all duration-500 lg:hidden ${open ? "opacity-100" : "pointer-events-none max-h-0 opacity-0"}`}
       >
         <ul className="p-3">
-          {[...nav, { href: "#contact", label: "Join the Journey ↗" }].map((n) => (
+          {[...nav, { href: anchor("#contact"), label: "Book a demo ↗" }].map((n) => (
             <li key={n.href}>
               <a href={n.href} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="block rounded-2xl px-4 py-3 font-serif text-2xl text-foam hover:bg-white/5">
+                {n.label}
+              </a>
+            </li>
+          ))}
+          <li className="eyebrow px-4 pb-1 pt-4 text-mint" aria-hidden="true">On the homepage</li>
+          {navSections.map((n) => (
+            <li key={n.href}>
+              <a href={anchor(n.href)} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="block rounded-2xl px-4 py-2.5 text-lg text-mist hover:bg-white/5 hover:text-foam">
                 {n.label}
               </a>
             </li>

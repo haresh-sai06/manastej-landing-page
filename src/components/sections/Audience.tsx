@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { audience } from "@/lib/content";
+import { audience, ctas } from "@/lib/content";
 import { useScene, gsap, MQ, riseIn } from "@/lib/motion";
 
 export default function Audience() {
@@ -22,7 +22,7 @@ export default function Audience() {
       <div className="mx-auto max-w-6xl px-5">
         <p data-rise className="eyebrow mb-5 text-mint">{audience.label}</p>
         <h2 id="aud-title" data-rise className="max-w-3xl font-serif text-4xl leading-[0.98] sm:text-5xl lg:text-7xl">
-          Built for people, <em className="text-mint">wherever they are.</em>
+          Who it&apos;s <em className="text-mint">for.</em>
         </h2>
         <p data-rise className="mt-6 max-w-xl text-lg text-mist">{audience.body}</p>
       </div>
@@ -36,6 +36,9 @@ export default function Audience() {
             <div className="au-copy mx-auto mt-6 flex max-w-2xl flex-col items-center gap-3 px-5 text-center">
               <h3 className="font-serif text-2xl text-foam">0{i + 1} · {a.title}</h3>
               <p className="max-w-md text-mist">{a.body}</p>
+              <a href={ctas[a.cta].href} className="mt-2 inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-foam transition-colors hover:bg-white/5">
+                {ctas[a.cta].label} <span aria-hidden="true" className="ml-2">↗</span>
+              </a>
             </div>
           </div>
         ))}

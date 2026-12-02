@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000",
   ),
-  title: "Manastej | AI-Powered Mental Wellness & Therapy Platform",
+  title: "Manastej | Care and calmer work for every person",
   description:
-    "Manastej makes everyday mental health support easy to reach: 2-minute check-ins, someone to talk to, real therapists, and private team-level burnout insights for employers.",
+    "Burnout starts in the calendar. Manastej helps people say no to too much work, and keeps care private.",
   openGraph: {
-    title: "Manastej | Where Science Meets the Soul",
-    description: "Mental health support people actually use, for you, your therapist and your team.",
+    title: "Manastej | Care and calmer work for every person",
+    description: "Burnout starts in the calendar. Manastej helps people say no to too much work, and keeps care private.",
     type: "website",
     images: ["/manastej-logo.png"],
   },

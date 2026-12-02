@@ -106,12 +106,12 @@ export default function Hero() {
             <p data-intro className="mt-8 max-w-xl text-pretty text-sm text-mist md:mt-10 md:text-base">
               <strong className="block font-semibold text-foam">{hero.sub}.</strong>
               {/* Keep hyphenated words (2-minute, team-level) from splitting across lines */}
-              {hero.body.split(" ").map((w, i) => (
+              {hero.body ? hero.body.split(" ").map((w, i) => (
                 <span key={i}>
                   {i > 0 && " "}
                   {w.includes("-") ? <span className="whitespace-nowrap">{w}</span> : w}
                 </span>
-              ))}
+              )) : null}
             </p>
           </div>
           <div data-intro className="mt-auto pt-6 flex flex-col sm:flex-row items-center justify-center gap-3.5 md:gap-4">

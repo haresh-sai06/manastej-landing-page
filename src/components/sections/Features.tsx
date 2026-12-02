@@ -42,13 +42,13 @@ export default function Features() {
     <section id="features" ref={root} aria-labelledby="features-title" className="relative bg-ink">
       <div className="hz-stage relative overflow-hidden">
         <div className="hz-bgword pointer-events-none absolute -left-[5vw] top-1/2 hidden -translate-y-1/2 whitespace-nowrap font-serif text-[28vw] italic leading-none text-white/[0.025] md:block" aria-hidden="true">
-          reflect · care · connect · grow
+          fix · protect · care · stay well
         </div>
         <div className="hz-track relative flex flex-col gap-6 px-5 py-24">
           <header className="hz-intro flex shrink-0 flex-col justify-center md:pr-16">
             <p className="eyebrow mb-5 text-mint">{features.label}</p>
             <h2 id="features-title" className="font-serif text-5xl leading-[0.95] text-foam md:text-7xl">
-              What you can do with <em className="text-mint">Manastej</em>
+              Two apps. <em className="text-mint">One engine.</em>
             </h2>
             <p className="mt-6 max-w-md text-lg text-mist">{features.body}</p>
             <p className="eyebrow mt-10 hidden items-center gap-3 text-mist/70 lg:flex" aria-hidden="true">Keep scrolling <span className="inline-block h-px w-16 bg-mist/40" /></p>

@@ -32,7 +32,7 @@ export default function Privacy() {
         <div className="max-w-3xl">
           <p data-rise className="eyebrow mb-5 text-mint">{privacy.label}</p>
           <h2 id="privacy-title" data-rise className="font-serif text-4xl leading-[0.98] text-foam sm:text-5xl lg:text-8xl">
-            Privacy is <em className="text-mint">non-negotiable.</em>
+            Your privacy <em className="text-mint">comes first.</em>
           </h2>
           <p data-rise className="mt-6 max-w-xl text-lg text-mist">{privacy.body}</p>
         </div>
