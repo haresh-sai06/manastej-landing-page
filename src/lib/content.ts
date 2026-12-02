@@ -29,7 +29,7 @@ export const hero = {
   body: "",
   quote: "Care that stays private.",
   tagline: "Built for people first. Your journal, chats and therapy stay yours.",
-  pillars: ["Asha", "Mann Ka Dost", "Fair Assign", "Honest Deadlines"],
+  pillars: ["Asha", "Mann Ka Dost", "Humdard", "Dinacharya"],
   steps: ["See it early", "Fix it fairly", "Prove it", "Care included"],
   ctaPrimary: "See how it works",
   ctaSecondary: "Book a demo",
@@ -280,7 +280,7 @@ export const featuresPage = {
         { title: "Teju's garden", body: "A little 3D garden you can turn and touch. Tap the pond for ripples and Teju waves, hops and waters the plants." },
         { title: "Keepsakes, not streaks", body: "Check in and your garden grows: blossoms, lanterns, pond stones. Miss a day and nothing is lost." },
         { title: "Daily tracker", body: "A 30-second log of energy, sleep, stress recovery, focus and mood. AI turns it into plain-language insights, just for you." },
-        { title: "Tideways voyages", body: "Sail with Teju to Stillwater Cove to breathe for 30, 60 or 90 seconds, Driftwood Workshop to set a worry down or pick one next step, or Signal Hill to reach a listener or therapist in one tap." },
+        { title: "Tideways voyages", body: "A calm voyage with Teju: somewhere to breathe, somewhere to set a worry down, and a beacon to a listener or therapist." },
         { title: "Sadhana Sanctuary", body: "Calm spaces for breathing, grounding and meditation, in 3 to 10 minutes." },
         { title: "Two apps, one engine", body: "The web app and the phone share one engine. Teju's garden and private care are on both, and both show the same numbers." },
       ] as Item[],
@@ -343,7 +343,7 @@ export const forTeamsChecks = {
   who: [
     ["You (any role)", "Everything about you."],
     ["Team leads", "Free hours for their own team only. Nothing about your health."],
-    ["HR", "Anonymous totals for teams of 8 or more. Wellbeing numbers only with consent."],
+    ["HR", "Anonymous totals for teams of 8 or more. Wellbeing numbers only with your consent."],
     ["Therapists", "Sessions only with your consent."],
     ["Everyone else", "Never your health data, therapy or journal."],
   ],
@@ -397,6 +397,22 @@ export const privacyPage = {
   whoHead: ["Who", "What they see"],
   who: forTeamsChecks.who,
   controls: { title: "Your controls", body: "A receipt every month, raw data deleted after 90 days, and any consent withdrawn whenever you like." },
+  // Right column beside the illustrative receipt. Facts already on the page; labels name the two halves.
+  receiptAside: [
+    {
+      title: "What a monthly receipt shows",
+      body: "A plain receipt every month shows what was used.",
+      points: [
+        { label: "What was used", body: "Meeting times and head-counts, task due dates, and hidden work you choose to count." },
+        { label: "What was not collected", body: "Screenshots, webcam recordings, app or website names, window titles, keystrokes or mouse movements." },
+      ],
+    },
+    {
+      title: "Your controls",
+      body: "See every permission, and take any of them back. A receipt every month, raw data deleted after 90 days, and any consent withdrawn whenever you like.",
+      points: [],
+    },
+  ],
   // TODO(copy): "AI and your data" (which AI services process data, where it is stored, whether it trains AI models)
   // and the "Privacy policy · Terms of use" links are left out until confirmed.
 };
@@ -416,7 +432,7 @@ export const faq = {
   title: "Questions",
   items: [
     { q: "Is Manastej a monitoring tool?", a: "No. We never take screenshots. We see when a meeting is and how many people are in it, not the title or notes. Team totals never include names." },
-    { q: "Who can see my data?", a: "You see your own. Your lead sees free hours only, not your health. HR sees anonymous totals for teams of 8 or more. Therapy, chats, tracker and journal stay yours." },
+    { q: "Who can see my data?", a: "You see everything about you. Team leads see only free hours for their own team. HR sees only anonymous totals for teams of 8 or more, and wellbeing numbers only with your consent. Therapists see sessions only with your consent. Nobody else ever sees your health data, therapy or journal." },
     { q: "Is it free?", a: "Yes, when a company offers Manastej, the company pays. You can also join on your own and pay as you go." },
     { q: "What does it cost?", a: "Companies pay a simple price per person, per month. Book a demo for a quote." },
     { q: "Which languages does it support?", a: "Therapy sessions can be transcribed in English, Hindi, Bengali and Tamil." },

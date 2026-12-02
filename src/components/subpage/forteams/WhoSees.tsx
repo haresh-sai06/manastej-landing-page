@@ -1,11 +1,11 @@
 import { forTeamsChecks } from "@/lib/content";
 
-// Checks content moved from the homepage. Same glass cards and wrapping table, on the for-teams page.
+// Check cards moved from the homepage. The who-sees table now lives on /privacy; the switcher follows this section.
 export function WhoSees() {
   return (
-    <section aria-labelledby="who-sees-title" className="mx-auto max-w-6xl px-4 py-16 sm:px-5 sm:py-20 lg:py-24">
+    <section aria-labelledby="privacy-check-title" className="mx-auto max-w-6xl px-4 py-16 sm:px-5 sm:py-20 lg:py-24">
       <p className="font-mono text-sm tracking-[0.18em] text-mint">{forTeamsChecks.label}</p>
-      <h2 id="who-sees-title" className="mt-5 max-w-4xl font-serif text-4xl leading-[0.98] text-foam sm:text-5xl lg:text-7xl">
+      <h2 id="privacy-check-title" className="mt-5 max-w-4xl font-serif text-4xl leading-[0.98] text-foam sm:text-5xl lg:text-7xl">
         {forTeamsChecks.title} <em className="text-mint">{forTeamsChecks.em}</em>
       </h2>
 
@@ -17,27 +17,6 @@ export function WhoSees() {
             <p className="mt-4 leading-relaxed text-mist">{item.body}</p>
           </article>
         ))}
-      </div>
-
-      <div className="glass mt-8 min-w-0 rounded-[28px] p-5 sm:mt-10 sm:p-8 lg:p-10">
-        <h3 className="font-serif text-3xl text-foam sm:text-4xl">{forTeamsChecks.whoTitle}</h3>
-        <table className="mt-6 w-full table-fixed border-collapse text-left">
-          <thead>
-            <tr>
-              {forTeamsChecks.whoHead.map((h, i) => (
-                <th key={h} scope="col" className={`break-words pb-3 pr-4 text-left font-mono text-sm tracking-[0.18em] text-mint ${i === 0 ? "w-2/5" : ""}`}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {forTeamsChecks.who.map(([who, what]) => (
-              <tr key={who} className="border-t border-white/10">
-                <th scope="row" className="w-2/5 break-words py-4 pr-4 align-top font-serif text-xl text-foam sm:text-2xl">{who}</th>
-                <td className="break-words py-4 align-top text-mist sm:text-lg">{what}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
       </div>
     </section>
   );

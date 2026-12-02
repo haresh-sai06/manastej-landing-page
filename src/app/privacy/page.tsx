@@ -3,8 +3,9 @@ import { seo } from "@/lib/content";
 import { Page } from "@/components/subpage/PageFrame";
 import { PrivacyHero } from "@/components/subpage/privacy/PrivacyHero";
 import { NeverCollect } from "@/components/subpage/privacy/NeverCollect";
-import { RoleSwitcher } from "@/components/subpage/privacy/RoleSwitcher";
+import { WhoTable } from "@/components/subpage/privacy/WhoTable";
 import { DataReceipt } from "@/components/subpage/privacy/DataReceipt";
+import { PrivacyKeeps } from "@/components/subpage/privacy/PrivacyKeeps";
 import { PrivacyClose } from "@/components/subpage/privacy/PrivacyClose";
 
 export const metadata: Metadata = {
@@ -18,8 +19,9 @@ export default function PrivacyPage() {
     <Page>
       <PrivacyHero />
       <NeverCollect />
-      <RoleSwitcher />
+      <WhoTable />
       <DataReceipt />
+      <PrivacyKeeps />
       <PrivacyClose />
     </Page>
   );

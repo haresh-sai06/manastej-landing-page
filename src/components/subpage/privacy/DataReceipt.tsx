@@ -95,8 +95,8 @@ export function DataReceipt() {
             {receipts.title}
           </h2>
         )}
-        <div className="mt-10">
-          <div className="mx-auto w-full max-w-md lg:mx-0">
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:gap-12">
+          <div className="mx-auto w-full min-w-0 max-w-md lg:mx-0">
             <div aria-hidden="true" className="mx-8 h-4 rounded-b-xl bg-ink shadow-[inset_0_-8px_8px_rgba(0,0,0,.55)]" />
             <div className="overflow-hidden rounded-b-2xl bg-ink/40">
               <article data-receipt="" className="text-ink">
@@ -152,6 +152,24 @@ export function DataReceipt() {
                 </div>
               </article>
             </div>
+          </div>
+          <div className="grid min-w-0 content-start gap-4 sm:gap-5">
+            {privacyPage.receiptAside.map((card) => (
+              <article key={card.title} className="glass min-w-0 rounded-[28px] p-7">
+                <h3 className="font-serif text-3xl leading-tight text-foam">{card.title}</h3>
+                <p className="mt-4 leading-relaxed text-mist">{card.body}</p>
+                {card.points.length > 0 && (
+                  <ul className="mt-5 space-y-4">
+                    {card.points.map((point) => (
+                      <li key={point.label} className="min-w-0">
+                        <p className="eyebrow text-mint">{point.label}</p>
+                        <p className="mt-2 break-words leading-relaxed text-mist">{point.body}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
           </div>
         </div>
       </div>

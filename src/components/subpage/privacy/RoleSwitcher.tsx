@@ -209,9 +209,8 @@ export function RoleSwitcher() {
   }, [role]);
 
   return (
-    <section className="relative" aria-labelledby="who-sees-title">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-5 sm:py-20 lg:py-24">
-        <h2 id="who-sees-title" className="max-w-4xl font-serif text-4xl leading-[0.98] sm:text-5xl lg:text-7xl">
+    <section aria-labelledby="who-sees-title" className="mx-auto min-w-0 max-w-6xl px-4 py-16 sm:px-5 sm:py-20 lg:py-24">
+        <h2 id="who-sees-title" className="max-w-4xl font-serif text-4xl leading-[0.98] text-foam sm:text-5xl lg:text-7xl">
           {privacyPage.whoTitle}
         </h2>
         <div className="mt-8 mb-3 flex items-center gap-6">
@@ -284,7 +283,6 @@ export function RoleSwitcher() {
             {sentence}
           </p>
         </div>
-      </div>
     </section>
   );
 }

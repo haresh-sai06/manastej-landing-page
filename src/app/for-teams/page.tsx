@@ -3,6 +3,7 @@ import { seo } from "@/lib/content";
 import { Page } from "@/components/subpage/PageFrame";
 import { PressureStage } from "@/components/subpage/forteams/PressureStage";
 import { WhoSees } from "@/components/subpage/forteams/WhoSees";
+import { RoleSwitcher } from "@/components/subpage/privacy/RoleSwitcher";
 
 export const metadata: Metadata = {
   title: seo.forTeams.title,
@@ -15,6 +16,7 @@ export default function ForTeamsPage() {
     <Page>
       <PressureStage />
       <WhoSees />
+      <RoleSwitcher />
     </Page>
   );
 }
