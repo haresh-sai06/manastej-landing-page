@@ -11,9 +11,6 @@ const lines = linesFromUse(privacyPage.sections[0].body);
 const days = daysIn(privacyPage.controls.body);
 const privacyGroup = featuresPage.groups.find((group) => group.id === "privacy-you-can-check");
 const receipts = privacyGroup?.items.find((item) => item.title === "Data receipts");
-const glassBox = privacyGroup?.items.find((item) => item.title === "Glass box");
-const noise = privacyGroup?.items.find((item) => item.title === "Hidden in a crowd");
-const notes = [glassBox, noise].filter((item): item is NonNullable<typeof item> => Boolean(item));
 
 export function DataReceipt() {
   const rootRef = useRef<HTMLElement>(null);
@@ -98,8 +95,8 @@ export function DataReceipt() {
             {receipts.title}
           </h2>
         )}
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,28rem)_1fr] lg:gap-12">
-          <div className="mx-auto w-full max-w-md">
+        <div className="mt-10">
+          <div className="mx-auto w-full max-w-md lg:mx-0">
             <div aria-hidden="true" className="mx-8 h-4 rounded-b-xl bg-ink shadow-[inset_0_-8px_8px_rgba(0,0,0,.55)]" />
             <div className="overflow-hidden rounded-b-2xl bg-ink/40">
               <article data-receipt="" className="text-ink">
@@ -155,14 +152,6 @@ export function DataReceipt() {
                 </div>
               </article>
             </div>
-          </div>
-          <div className="grid min-w-0 gap-4">
-            {notes.map((item) => (
-              <article key={item.title} className="glass rounded-[28px] p-7">
-                <h3 className="font-serif text-3xl leading-tight text-foam">{item.title}</h3>
-                <p className="mt-4 leading-relaxed text-mist">{item.body}</p>
-              </article>
-            ))}
           </div>
         </div>
       </div>

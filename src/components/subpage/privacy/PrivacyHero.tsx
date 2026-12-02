@@ -393,7 +393,7 @@ export function PrivacyHero() {
     <section ref={rootRef} className="relative -mt-16 min-h-[100svh] overflow-hidden bg-ink text-foam md:-mt-20">
       <div className="mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-4 py-24 sm:px-5">
         <p className="eyebrow mb-5 text-mint">{privacyPage.eyebrow}</p>
-        <SplitHeading as="h1" text={privacyPage.title} accent="Never you." accentClass="text-radiance" className="max-w-4xl" />
+        <SplitHeading as="h1" text={privacyPage.title} accent="yours." accentClass="text-radiance" className="max-w-4xl" />
         <figure className="mt-10 sm:mt-14">
           <div className="overflow-hidden rounded-[28px] bg-pine/50 p-3 ring-1 ring-mist/15 sm:p-5">
             <div ref={stageRef} className="relative touch-pan-y">

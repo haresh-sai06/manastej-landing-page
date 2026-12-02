@@ -15,13 +15,13 @@ type Mode = "clear" | "dim" | "lock";
 
 const PANELS: PanelId[] = ["hours", "totals", "sessions", "health", "journal"];
 
-// Sessions stands for therapy, so the employer lock covers health, therapy and journal.
+// First-column labels from privacyPage.who. Sessions stands for therapy.
 function modeOf(id: PanelId, role: string): Mode {
-  if (role === "You") return "clear";
-  if (role === "Your team lead") return id === "hours" ? "clear" : "dim";
+  if (role.startsWith("You")) return "clear";
+  if (role === "Team leads") return id === "hours" ? "clear" : "dim";
   if (role === "HR") return id === "totals" ? "clear" : "dim";
-  if (role === "Your therapist") return id === "sessions" ? "clear" : "dim";
-  if (role === "Your employer") {
+  if (role === "Therapists") return id === "sessions" ? "clear" : "dim";
+  if (role === "Everyone else") {
     if (id === "sessions" || id === "health" || id === "journal") return "lock";
     return "dim";
   }
@@ -258,7 +258,7 @@ export function RoleSwitcher() {
             <div ref={gridRef} className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3" aria-hidden="true">
               {panels.map((id) => {
                 const mode = modeOf(id, role);
-                const solo = mode === "clear" && role !== "You";
+                const solo = mode === "clear" && !role.startsWith("You");
                 return (
                   <div
                     key={id}

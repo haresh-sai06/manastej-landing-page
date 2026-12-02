@@ -95,7 +95,7 @@ export const orgs = {
 export const privacy = {
   label: "04 / Privacy",
   title: "Your privacy comes first.",
-  body: "We never take screenshots, webcam recordings, keystrokes or app tracking. Built for DPDP, GDPR and the EU AI Act.",
+  body: "We never take screenshots, webcam recordings, keystrokes or app tracking.",
   items: [
     { title: "What we never collect", body: "Screenshots, webcam recordings, app or website names, window titles, keystrokes or mouse movements." },
     { title: "Data receipts", body: "A receipt every month. Raw data is deleted after 90 days." },
@@ -205,9 +205,9 @@ export const seo = {
       "An AI companion any hour, a peer listener on a call, video therapy with a licensed therapist, and your own daily plan. Private, pay as you go.",
   },
   privacy: {
-    title: "Privacy at Manastej | Your Company Sees Teams, Never You",
+    title: "Privacy at Manastej | Your Data Stays Yours",
     description:
-      "No surveys, no screen tracking, anonymous team totals only, and 90-day deletion. Built for DPDP, GDPR and the EU AI Act.",
+      "No surveys, no screen tracking, anonymous team totals only, and 90-day deletion.",
   },
   // TODO(seo): the doc gives no title or meta description for /team. It inherits the homepage values until they are supplied.
 };
@@ -249,7 +249,7 @@ export const featuresPage = {
     },
     {
       id: "protect-your-time",
-      title: "For you: your week, defended",
+      title: "For employees: your week, defended",
       items: [
         { title: "My Shield", body: "Near your limit it answers new requests for you: accept, defer, send a written update, pass to a teammate with room, or ask your lead. You see the reason, and one tap undoes any answer." },
         { title: "Pushback Copilot", body: "Kind, ready-made replies for too much work, late-night asks and clashing deadlines." },
@@ -261,7 +261,7 @@ export const featuresPage = {
     },
     {
       id: "care-when-its-hard",
-      title: "When it's hard: private care",
+      title: "For individuals: private care when it's hard",
       items: [
         { title: "Asha", body: "An AI companion for any hour, with safety limits and a handover to a person when needed." },
         { title: "Mann Ka Dost", body: "A trained peer listener, human to human. See who's free right now, save favourites, rate the call." },
@@ -333,17 +333,19 @@ export const forTeamsChecks = {
   em: "check.",
   items: [
     { title: "Purpose lock", body: "Built so nobody can score or rank one person." },
-    { title: "Consent", body: "See every permission, and take any of them back." },
-    { title: "Every look is logged", body: "Teams under 8 people stay hidden, and every time HR looks at team numbers, it's logged." },
+    { title: "Consent", body: "See every permission, and take any of them back. Wellbeing numbers join team totals only if you say yes." },
+    { title: "Every look is logged", body: "Teams under 8 people stay hidden and totals are blurred a little, so nobody can be picked out. Every time HR looks at team numbers, it's logged." },
+    { title: "What we look at", body: "Meeting times and head-counts, task due dates, and hidden work you choose to count." },
+    { title: "Glass box", body: "Open the same team totals HR opens. No surprises." },
   ] as Item[],
   whoTitle: "Who sees what",
   whoHead: ["Who", "What they see"],
   who: [
-    ["You", "Everything about you"],
-    ["Your team lead", "Free hours for their own team only"],
-    ["HR", "Anonymous totals for 8 or more. Wellbeing only if you say yes."],
-    ["Your therapist", "Your sessions, with your consent"],
-    ["Your employer", "Never your health data, therapy or journal"],
+    ["You (any role)", "Everything about you."],
+    ["Team leads", "Free hours for their own team only. Nothing about your health."],
+    ["HR", "Anonymous totals for teams of 8 or more. Wellbeing numbers only with consent."],
+    ["Therapists", "Sessions only with your consent."],
+    ["Everyone else", "Never your health data, therapy or journal."],
   ],
 };
 
@@ -373,29 +375,27 @@ export const individuals = {
   ashaNight: "There at 2 a.m. when no therapist is free, and she hands you to a real person when you need one.",
   pricing: "Pay as you go from a wallet, and see every receipt.",
   ctas: ["waitlist"] as CtaKey[],
+  life: {
+    label: "For you",
+    title: "A routine, a closer look, and your story.",
+    items: [
+      { title: "Dinacharya", body: "The Life Kit is a free daily routine that bends to your energy and sleep, so a hard week doesn't wipe the habit." },
+      { title: "Deep Insights", body: "A closer look at your own mood, energy, sleep and stress recovery, by day, week and month, with a plain read of what you could try next. It opens once you have logged your first Daily Tracker entry." },
+      { title: "Life Story", body: "The Character Story tells your day back as a friendly animated story: calm, energised or low. On a low day, a gentle nudge of support." },
+    ] as Item[],
+  },
 };
 
 export const privacyPage = {
-  eyebrow: "Privacy you can check · DPDP · GDPR · EU AI Act",
-  title: "Your company sees teams. Never you.",
+  eyebrow: "Privacy you can check",
+  title: "Your data stays yours.",
   sections: [
-    { title: "What Manastej looks at", body: "Meeting times and head-counts, task due dates, and hidden work you choose to count." },
+    { title: "What Manastej looks at", body: "Your tracker stays yours, your journal stays yours, your chats stay yours, and your therapy stays yours." },
     { title: "What we never touch", body: "Screenshots, webcam recordings, app or website names, window titles, keystrokes or mouse movements." },
   ] as Item[],
   whoTitle: "Who sees what",
   whoHead: ["Who", "What they see"],
-  who: [
-    ["You", "All of it. It's yours."],
-    ["Your team lead", "Free hours for their own team. Nothing about your health."],
-    ["HR", "Anonymous totals for teams of 8 or more. No names."],
-    ["Your therapist", "Your sessions, only if you say yes."],
-    ["Your employer", "Never your health, therapy or journal. Not once."],
-  ],
-  closeItems: [
-    { title: "Purpose lock", body: "Built so nobody can use it to score or rank one person." },
-    { title: "Consent", body: "Every permission is yours to see and take back. Wellbeing scores join team totals only if you say yes." },
-    { title: "Every look is logged", body: "Each time HR opens team numbers it goes in a log, and the system refuses any team under 8." },
-  ] as Item[],
+  who: forTeamsChecks.who,
   controls: { title: "Your controls", body: "A receipt every month, raw data deleted after 90 days, and any consent withdrawn whenever you like." },
   // TODO(copy): "AI and your data" (which AI services process data, where it is stored, whether it trains AI models)
   // and the "Privacy policy · Terms of use" links are left out until confirmed.

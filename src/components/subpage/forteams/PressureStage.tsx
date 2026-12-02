@@ -285,7 +285,9 @@ export function PressureStage() {
             <article key={item.title} data-panel={index} className="teams-panel bg-deep py-14">
               <div className="flex h-full min-h-0 flex-col justify-center gap-5">
                 <PanelCopy item={item} index={index} />
-                <Chart index={index} />
+                <div className={index === 2 ? "-mt-8 sm:-mt-10" : undefined}>
+                  <Chart index={index} />
+                </div>
               </div>
             </article>
           ))}

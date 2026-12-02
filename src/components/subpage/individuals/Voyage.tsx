@@ -1,12 +1,11 @@
 "use client";
 
-import { memo, useRef, useState } from "react";
+import { memo, useRef } from "react";
 import Image from "next/image";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { Leaf } from "@/components/Leaf";
 import { featuresPage, guilt, individuals } from "@/lib/content";
 import { PAGE_MQ, ScrollTrigger, gsap, tokens, usePageScene } from "@/lib/motion-pages";
-import { BreatheCircle, useTideCalm } from "@/components/subpage/individuals/BreatheCircle";
 
 if (typeof window !== "undefined") gsap.registerPlugin(MotionPathPlugin);
 
@@ -23,27 +22,7 @@ function byTitle<T extends { title: string }>(items: T[] | undefined, title: str
 
 const garden = byTitle(pocket?.items, "Teju's garden");
 const keepsakes = byTitle(pocket?.items, "Keepsakes, not streaks");
-const voyages = byTitle(pocket?.items, "Tideways voyages");
 const ashaNight = individuals.ashaNight;
-
-const PLACE_NAMES = ["Stillwater Cove", "Driftwood Workshop", "Signal Hill"] as const;
-
-/** Clauses are exact slices of the Tideways voyages sentence, with the linking for/to removed. */
-function tideDestinations(body: string) {
-  return PLACE_NAMES.map((name, index) => {
-    const start = body.indexOf(name);
-    if (start < 0) return { name, clause: "" };
-    const next = PLACE_NAMES[index + 1];
-    const end = next ? body.indexOf(next) : body.length;
-    let clause = body.slice(start + name.length, end < 0 ? body.length : end);
-    clause = clause.replace(/,\s*or\s*$/i, "").replace(/[,.\s]+$/g, "").trim();
-    clause = clause.replace(/^(?:for|to)\s+/, "");
-    return { name, clause };
-  });
-}
-
-const destinations = voyages ? tideDestinations(voyages.body) : [];
-const breathChoices = (destinations[0]?.clause.match(/\d+/g) ?? []).map(Number).filter((n) => n > 0);
 
 function Lighthouse({ id, dense }: { id: string; dense?: boolean }) {
   return (
@@ -155,7 +134,7 @@ function StopCopy({ index, beamId, dense }: { index: number; beamId: string; den
   const title = dense ? "font-serif text-base leading-tight text-foam" : "mt-4 font-serif text-3xl leading-tight text-foam";
   if (index === 3 && dense) {
     return (
-      <div className="grid grid-cols-4 items-start gap-x-3">
+      <div className="grid grid-cols-3 items-start gap-x-3">
         <div className="min-w-0">
           <GardenArt dense />
           <h3 className={title}>{item.title}</h3>
@@ -170,11 +149,6 @@ function StopCopy({ index, beamId, dense }: { index: number; beamId: string; den
         {keepsakes ? (
           <div className="min-w-0 [&>h4:first-child]:mt-0">
             <FeatureBlock title={keepsakes.title} body={keepsakes.body} bodyClass={body} dense />
-          </div>
-        ) : null}
-        {voyages ? (
-          <div className="min-w-0 [&>h4:first-child]:mt-0">
-            <FeatureBlock title={voyages.title} body={voyages.body} bodyClass={body} dense />
           </div>
         ) : null}
       </div>
@@ -192,7 +166,6 @@ function StopCopy({ index, beamId, dense }: { index: number; beamId: string; den
         <div className="min-w-0">
           {garden ? <FeatureBlock title={garden.title} body={garden.body} bodyClass={body} /> : null}
           {keepsakes ? <FeatureBlock title={keepsakes.title} body={keepsakes.body} bodyClass={body} /> : null}
-          {voyages ? <FeatureBlock title={voyages.title} body={voyages.body} bodyClass={body} /> : null}
         </div>
       </>
     );
@@ -217,20 +190,6 @@ function StopCopy({ index, beamId, dense }: { index: number; beamId: string; den
   );
 }
 
-function DestinationChips({ dense }: { dense?: boolean }) {
-  if (!destinations.length) return null;
-  return (
-    <ul className={`flex flex-col sm:flex-row sm:flex-wrap ${dense ? "mt-1 gap-1" : "mt-4 gap-2"}`}>
-      {destinations.map((spot) => (
-        <li key={spot.name} className={`glass min-w-0 sm:max-w-xs sm:flex-1 ${dense ? "rounded-2xl px-2.5 py-1" : "rounded-[20px] px-3 py-2"}`}>
-          <p className={`font-serif leading-tight text-foam ${dense ? "text-sm" : "text-base"}`}>{spot.name}</p>
-          {spot.clause ? <p className={`text-mist ${dense ? "mt-0.5 text-[12px] leading-snug" : "mt-1 text-sm leading-snug"}`}>{spot.clause}</p> : null}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function Ripple() {
   return (
     <span className="pointer-events-none absolute -bottom-3 left-1/2 w-24 -translate-x-1/2" aria-hidden="true">
@@ -239,66 +198,11 @@ function Ripple() {
   );
 }
 
-function StillwaterHold() {
-  const spot = destinations[0];
-  const choices = breathChoices;
-  const [selected, setSelected] = useState(choices[0] ?? 0);
-  const [holding, setHolding] = useState(false);
-  if (!spot) return null;
-
-  const pick = (index: number, key: string) => {
-    if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "ArrowDown" && key !== "ArrowUp") return null;
-    const delta = key === "ArrowRight" || key === "ArrowDown" ? 1 : -1;
-    return (index + delta + choices.length) % choices.length;
-  };
-
-  return (
-    <div className="mx-auto flex max-w-3xl flex-col items-center px-1 py-6 text-center sm:py-10">
-      <h2 className="font-serif text-4xl leading-[0.98] text-foam sm:text-5xl">{spot.name}</h2>
-      {choices.length ? (
-        <div role="radiogroup" aria-label={spot.clause || spot.name} className="relative z-[60] mt-6 inline-flex max-w-full rounded-full border border-white/15 p-1">
-          {choices.map((seconds, index) => {
-            const on = selected === seconds;
-            return (
-              <button
-                key={seconds}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                disabled={holding}
-                onClick={() => setSelected(seconds)}
-                onKeyDown={(event) => {
-                  const next = pick(index, event.key);
-                  if (next == null) return;
-                  event.preventDefault();
-                  setSelected(choices[next]);
-                  const buttons = event.currentTarget.parentElement?.querySelectorAll("button");
-                  buttons?.[next]?.focus();
-                }}
-                className={`min-h-11 min-w-14 rounded-full px-4 text-sm font-semibold ${on ? "bg-foam text-ink" : "text-foam hover:bg-white/5"}`}
-              >
-                {seconds}
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
-      {spot.clause ? <p className="mt-4 max-w-md text-base leading-relaxed text-mist">{spot.clause}</p> : null}
-      <div className="mt-8">
-        <BreatheCircle seconds={selected} onHoldChange={setHolding} />
-      </div>
-    </div>
-  );
-}
-
 function Ferry({ width }: { width: number }) {
-  const { calm } = useTideCalm();
   const height = Math.round((width * 180) / 292);
   return (
-    <div className={calm ? "tide-calm" : undefined}>
-      <div className="tide-bob">
-        <Image src="/teju/teju-ferry.webp" alt="" width={292} height={180} className="h-auto max-w-full" style={{ width, height }} />
-      </div>
+    <div className="tide-bob">
+      <Image src="/teju/teju-ferry.webp" alt="" width={292} height={180} className="h-auto max-w-full" style={{ width, height }} />
     </div>
   );
 }
@@ -485,15 +389,10 @@ export const Voyage = memo(function Voyage() {
                 <article className="glass rounded-[28px] px-3.5 py-1.5">
                   <StopCopy index={index} beamId={`tide-beam-${index}`} dense />
                 </article>
-                {index === 3 ? <DestinationChips dense /> : null}
               </div>
             ))}
           </div>
         </div>
-      </div>
-
-      <div className="tide-breathe-desktop">
-        <StillwaterHold />
       </div>
 
       <div className="tide-flow">
@@ -511,7 +410,6 @@ export const Voyage = memo(function Voyage() {
                 </article>
               </div>
             ))}
-            <StillwaterHold />
             <div data-reveal="flow" className="relative">
               <Ripple />
               <article className="glass rounded-[28px] p-7">
@@ -519,7 +417,6 @@ export const Voyage = memo(function Voyage() {
                   <StopCopy index={3} beamId="tide-beam-flow-3" />
                 </div>
               </article>
-              <DestinationChips />
             </div>
           </div>
         </div>

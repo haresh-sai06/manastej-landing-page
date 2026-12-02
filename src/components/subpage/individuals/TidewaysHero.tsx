@@ -1,41 +1,38 @@
 "use client";
 
-import { memo, useMemo, useRef, useState } from "react";
+import { memo, useRef } from "react";
 import Image from "next/image";
 import { about, individuals, pagesUi } from "@/lib/content";
 import { SplitHeading } from "@/components/subpage/SplitHeading";
 import { ShaderHero } from "@/components/subpage/ShaderHero";
 import { Cta } from "@/components/PageBlocks";
 import { PAGE_MQ, ScrollTrigger, gsap, prefersReducedMotion, revealLines, tokens, usePageScene } from "@/lib/motion-pages";
-import { useTideCalm, TideCalmContext } from "@/components/subpage/individuals/BreatheCircle";
 import { Voyage } from "@/components/subpage/individuals/Voyage";
+import { Life } from "@/components/subpage/individuals/Life";
 
 const eyebrow = about.audiences.find((item) => item.title === "Tideways")?.title;
 
 function HeroBackdrop() {
-  const { calm } = useTideCalm();
   return (
     <>
       <div className="absolute inset-0">
-        <ShaderHero preset="water" calm={calm} className="min-h-[100svh]" />
+        <ShaderHero preset="water" className="min-h-[100svh]" />
       </div>
       <div className="pointer-events-none absolute inset-x-0 top-[34%] z-[2] flex justify-center sm:top-[42%]">
-        <div className={calm ? "tide-calm" : undefined}>
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="absolute left-1/2 top-[78%] h-px w-[min(88vw,68rem)] -translate-x-1/2 bg-gradient-to-r from-transparent via-radiance/80 to-transparent"
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-[78%] h-px w-[min(88vw,68rem)] -translate-x-1/2 bg-gradient-to-r from-transparent via-radiance/80 to-transparent"
+          />
+          <div className="tide-bob relative">
+            <Image
+              src="/teju/teju-ferry.webp"
+              alt=""
+              width={292}
+              height={180}
+              priority
+              className="h-auto w-[220px] max-w-[70vw]"
             />
-            <div className="tide-bob relative">
-              <Image
-                src="/teju/teju-ferry.webp"
-                alt=""
-                width={292}
-                height={180}
-                priority
-                className="h-auto w-[220px] max-w-[70vw]"
-              />
-            </div>
           </div>
         </div>
       </div>
@@ -109,13 +106,12 @@ const TidewaysClose = memo(function TidewaysClose() {
 });
 
 export function IndividualsExperience() {
-  const [calm, setCalm] = useState(false);
-  const value = useMemo(() => ({ calm, setCalm }), [calm]);
   return (
-    <TideCalmContext.Provider value={value}>
+    <>
       <TidewaysHero />
       <Voyage />
+      <Life />
       <TidewaysClose />
-    </TideCalmContext.Provider>
+    </>
   );
 }
