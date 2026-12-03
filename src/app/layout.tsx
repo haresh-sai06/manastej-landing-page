@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Instrument_Serif } from "next/font/google";
+import { seo } from "@/lib/content";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
@@ -9,12 +10,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000",
   ),
-  title: "Manastej | Care and calmer work for every person",
-  description:
-    "Burnout starts in the calendar. Manastej helps people say no to too much work, and keeps care private.",
+  title: seo.home.title,
+  description: seo.home.description,
   openGraph: {
-    title: "Manastej | Care and calmer work for every person",
-    description: "Burnout starts in the calendar. Manastej helps people say no to too much work, and keeps care private.",
+    title: seo.home.title,
+    description: seo.home.description,
     type: "website",
     images: ["/manastej-logo.png"],
   },

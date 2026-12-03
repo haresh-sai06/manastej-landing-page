@@ -95,7 +95,7 @@ img, svg { max-width: 100%; }
 
 /* Pinned-scene layout variants (only applied while motion is allowed) */
 .pb-pinned .pb-stage { height: 100svh; }
-.pb-pinned .pb-stage > div:last-child { padding-top: 0; padding-bottom: 0; }
+.pb-pinned .pb-stage > div:last-child { padding-top: 5.5rem; padding-bottom: 2rem; }
 .pb-pinned .pb-beat2 { grid-row-start: 1; margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
