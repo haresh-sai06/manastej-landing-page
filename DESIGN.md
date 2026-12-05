@@ -4,4 +4,4 @@ The live visual design is the main `index.html` from `manastej/Manastej-website-
 
 `docs/source/planner-redesign.html` is an alternative, quieter planner-style design kept for reference only.
 
-Hash links (`#page:For HR` and so on) were rewritten to the existing marketing routes so SEO pages stay at stable URLs.
+The shipped site is the home page at `/` with no top navbar, plus `/privacy`, which is linked from the footer. Other source pages are not routed; their old URLs redirect home.

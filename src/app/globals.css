@@ -6,7 +6,7 @@
   --sh:0 22px 44px -22px rgba(10,59,56,.35);--r:20px;--ease:cubic-bezier(.22,1,.36,1)
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{font-family:var(--font-inter),Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3{font-family:var(--font-fraunces),Fraunces,Georgia,serif;font-weight:600;line-height:1.14;letter-spacing:-.02em}
 h1{font-size:clamp(32px,4.8vw,56px)}h2{font-size:clamp(26px,3.6vw,44px)}h3{font-size:19px}

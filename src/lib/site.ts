@@ -44,17 +44,6 @@ export function initSite(page: string): () => void {
     a.classList.toggle("act", a.dataset.nav === page);
   });
 
-  const burger = document.getElementById("burger");
-  const mob = document.getElementById("mob");
-  if (burger && mob) {
-    const toggle = () => {
-      const open = mob.classList.toggle("open");
-      burger.setAttribute("aria-expanded", String(open));
-    };
-    on(burger, "click", toggle);
-    cleanups.push(() => mob.classList.remove("open"));
-  }
-
   const hdr = document.getElementById("hdr");
   const prog = document.getElementById("prog");
   const onScroll = () => {
