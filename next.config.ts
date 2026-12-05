@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
-const retired = ["/features", "/for-teams", "/individuals", "/therapists", "/team"];
+const retired = ["/for-teams", "/individuals", "/therapists", "/team", "/blog", "/features", "/privacy"];
 
 export default function nextConfig(phase: string): NextConfig {
   return {
