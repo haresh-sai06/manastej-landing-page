@@ -7,16 +7,16 @@ const groups = [
   {
     heading: "Product",
     items: [
-      { href: "/features", label: "Features" },
-      { href: "/for-teams", label: "For Teams" },
-      { href: "/individuals", label: "Individuals" },
-      { href: "/therapists", label: "Therapists" },
+      { href: "#features", label: "Features" },
+      { href: "#audience", label: "For Teams" },
+      { href: "#audience", label: "Individuals" },
+      { href: "#audience", label: "Therapists" },
     ],
   },
   {
     heading: "Company",
     items: [
-      { href: "/team", label: "Team" },
+      { href: "#team", label: "Team" },
       { href: "/privacy", label: "Privacy" },
     ],
   },
@@ -55,7 +55,7 @@ export default function Footer() {
             <p className="eyebrow mb-4 text-mint">{g.heading}</p>
             <ul className="flex flex-col gap-2.5 text-sm text-mist">
               {g.items.map((n) => (
-                <li key={n.href}>
+                <li key={`${n.label}-${n.href}`}>
                   <a href={hrefFor(n.href)} className="hover:text-foam">{n.label}</a>
                 </li>
               ))}
