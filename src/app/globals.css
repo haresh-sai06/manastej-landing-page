@@ -1,4 +1,4 @@
-/* Ported from manastej/Manastej-website-new index.html (8b45c57). */
+/* Ported from manastej/Manastej-website-new index.html (8111bf6). */
 
 :root{
   --rind:#0A3B38;--rind2:#11564F;--t:#0E7C74;--tm:#17A08F;--mint:#3CC4A6;--mint-l:#E1F6EF;--mint-x:#F3FBF8;
@@ -21,7 +21,7 @@ em.hot{font-style:italic;font-weight:500;color:var(--melon)}
 #prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--mint),var(--sun),var(--melon));transition:width .1s linear}
 header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.82);border-bottom:1px solid transparent;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);transition:border-color .3s,box-shadow .3s}
 header.scrolled{border-color:var(--ln);box-shadow:0 8px 24px -18px rgba(10,59,56,.4)}
-.nav{display:flex;align-items:center;justify-content:flex-start;height:70px;gap:16px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-fraunces),Fraunces,serif;font-size:24px;letter-spacing:-.02em;color:var(--rind)}
 .brand img{height:40px;width:40px;border-radius:11px;object-fit:cover;box-shadow:0 6px 14px -8px rgba(10,59,56,.55);transition:transform .6s var(--ease)}.brand:hover img{transform:rotate(-8deg) scale(1.06)}
 .links{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:var(--g)}

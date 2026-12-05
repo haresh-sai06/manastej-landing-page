@@ -1,10 +1,37 @@
-export const seo = {
-  home: {
+import type { SitePage } from "@/content/html";
+
+export const seo: Record<SitePage, { title: string; description: string }> = {
+  Home: {
     title: "Manastej | Corporate Mental Wellness Platform India",
     description:
       "Manastej finds workplace burnout from real work, not surveys, and gives every employee private therapy and peer support. Bridging HR tools and mental wellness.",
   },
-} as const;
+  "For HR": {
+    title: "Employee Burnout Platform for HR & CHROs | Manastej",
+    description:
+      "See how full every team really is, score VUCA from real work, and prove wellness ROI in rupees. Private therapy included. Built for HR, CHROs and people leaders.",
+  },
+  Wellness: {
+    title: "Online Therapy in India | Talk to a Psychologist | Manastej",
+    description:
+      "Talk to a licensed psychologist online, a trained peer listener, or Asha at 2 a.m. Private help for anxiety, low mood and burnout that your employer never sees.",
+  },
+  Therapists: {
+    title: "Join as a Therapist Online in India | Manastej Care Network",
+    description:
+      "Join 100+ psychologists and 200+ peer listeners in the Manastej Wellbeing Network. Flexible hours, real clients, and AI-drafted notes you check and sign.",
+  },
+  Team: {
+    title: "About Manastej | The Team Behind the Platform",
+    description:
+      "Meet the engineers, AI researchers and people-analytics team building Manastej, the bridge between HR tools and corporate mental wellness in India.",
+  },
+  Blog: {
+    title: "Manastej Blog | Workplace Burnout & Mental Wellness",
+    description:
+      "Writing from the Manastej team on workplace burnout, anxiety, overthinking and the gap between HR tools and human care. Plus stories from our listening campaign.",
+  },
+};
 
 export const jsonLd = {
   "@context": "https://schema.org",
@@ -96,6 +123,20 @@ export const jsonLd = {
           },
         },
       ],
+    },
+    {
+      "@type": "BlogPosting",
+      headline: "“I'm just tired.” And what those three words really mean.",
+      description:
+        "The story behind the #IWishSomeoneHadListened campaign, and what people often mean when they say they are just tired.",
+      inLanguage: "en-IN",
+      datePublished: "2026-12-05",
+      dateModified: "2026-12-05",
+      image: "https://www.manastej.com/assets/og-manastej.jpg",
+      author: { "@id": "https://www.manastej.com/#org" },
+      publisher: { "@id": "https://www.manastej.com/#org" },
+      mainEntityOfPage: "https://www.manastej.com/blog#blog-art",
+      keywords: "workplace burnout, emotional exhaustion, I'm just tired, listening, mental wellness India",
     },
   ],
 };
