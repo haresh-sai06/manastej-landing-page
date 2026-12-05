@@ -15,8 +15,8 @@ const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.manastej.com"),
-  title: seo.home.title,
-  description: seo.home.description,
+  title: seo.Home.title,
+  description: seo.Home.description,
   authors: [{ name: "Manastej" }],
   robots: { index: true, follow: true },
   alternates: { canonical: "https://www.manastej.com/" },
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Manastej",
     locale: "en_IN",
-    title: seo.home.title,
-    description: seo.home.description,
+    title: seo.Home.title,
+    description: seo.Home.description,
     url: "https://www.manastej.com/",
     images: [
       {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: seo.home.title,
+    title: seo.Home.title,
     description: "Manastej finds workplace burnout from real work, not surveys, and gives every employee private therapy and peer support.",
     images: ["/assets/og-manastej.jpg"],
   },

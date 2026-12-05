@@ -1,7 +1,11 @@
-import { HASH_REDIRECT } from "@/lib/routes";
+import type { SitePage } from "@/content/html";
+import { HASH_ANCHOR, HASH_REDIRECT } from "@/lib/routes";
 
-/** Wire the ported vanilla home page. Returns a cleanup for React unmount / strict mode. */
-export function initSite(): () => void {
+const APPLY_FORM =
+  "https://docs.google.com/forms/d/e/1FAIpQLSddfeuRTP1ySn1kEwcXAA-9Ru90sI8d4259yEb43qQ1R-lZKg/viewform?usp=dialog";
+
+/** Wire the ported vanilla site. Returns a cleanup for React unmount / strict mode. */
+export function initSite(page: SitePage): () => void {
   const cleanups: Array<() => void> = [];
   const on = <K extends keyof WindowEventMap>(
     target: Window | Document | Element,
@@ -16,19 +20,51 @@ export function initSite(): () => void {
   document.documentElement.classList.add("js");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Honour leftover #page:Name links (bookmarked from the source HTML).
+  // Honour leftover #page:Name links from the source HTML.
   if (location.hash.indexOf("#page:") === 0) {
     const name = decodeURIComponent(location.hash.slice(6));
     const dest = HASH_REDIRECT[name] ?? "/";
-    if (dest !== `${location.pathname}${location.hash}`) {
+    if (dest !== location.pathname) {
+      location.replace(dest);
+      return () => {};
+    }
+    history.replaceState(null, "", location.pathname);
+  } else if (location.hash.length > 1) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const dest = HASH_ANCHOR[id];
+    if (dest && !dest.startsWith(location.pathname + "#") && dest !== location.pathname) {
       location.replace(dest);
       return () => {};
     }
   }
 
   document.querySelectorAll<HTMLElement>(".page").forEach((p) => {
-    p.classList.toggle("on", p.dataset.page === "Home");
+    p.classList.toggle("on", p.dataset.page === page);
   });
+  document.querySelectorAll<HTMLElement>("[data-nav]").forEach((a) => {
+    a.classList.toggle("act", a.dataset.nav === page);
+  });
+
+  const burger = document.getElementById("burger");
+  const mob = document.getElementById("mob");
+  if (burger && mob) {
+    const toggle = () => {
+      const open = mob.classList.toggle("open");
+      burger.setAttribute("aria-expanded", String(open));
+    };
+    on(burger, "click", toggle);
+    // Close the drawer after a nav tap.
+    on(mob, "click", (e) => {
+      const a = (e.target as HTMLElement | null)?.closest("a");
+      if (!a) return;
+      mob.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    });
+    cleanups.push(() => {
+      mob.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  }
 
   const hdr = document.getElementById("hdr");
   const prog = document.getElementById("prog");
@@ -109,8 +145,6 @@ export function initSite(): () => void {
   document.querySelectorAll("[data-count], #capcard").forEach((el) => io.observe(el));
   cleanups.push(() => io.disconnect());
 
-  const APPLY_FORM =
-    "https://docs.google.com/forms/d/e/1FAIpQLSddfeuRTP1ySn1kEwcXAA-9Ru90sI8d4259yEb43qQ1R-lZKg/viewform?usp=dialog";
   if (/^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//.test(APPLY_FORM)) {
     document.querySelectorAll<HTMLAnchorElement>("[data-apply]").forEach((a) => {
       a.href = APPLY_FORM;
@@ -140,8 +174,8 @@ export function initSite(): () => void {
     const f = (t: number) => {
       if (t0 === null) t0 = t;
       const k = Math.min(1, (t - t0) / d);
-      const e = 1 - Math.pow(1 - k, 3);
-      el.textContent = String(Math.round(from + (to - from) * e));
+      const ease = 1 - Math.pow(1 - k, 3);
+      el.textContent = String(Math.round(from + (to - from) * ease));
       if (k < 1) requestAnimationFrame(f);
     };
     requestAnimationFrame(f);
@@ -157,7 +191,7 @@ export function initSite(): () => void {
     let paused = false;
     const set = (k: number) => {
       nodes.forEach((n, j) => n.classList.toggle("on", j === k));
-      dots.forEach((d, j) => d.classList.toggle("on", j === k));
+      dots.forEach((dot, j) => dot.classList.toggle("on", j === k));
     };
     set(0);
     nodes.forEach((n, j) => {
