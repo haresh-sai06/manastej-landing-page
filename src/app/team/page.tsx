@@ -1,16 +1,17 @@
-import Team from "@/components/sections/Team";
-import Nav from "@/components/Nav";
-import { Footer } from "@/components/PageBlocks";
+import type { Metadata } from "next";
+import { Site } from "@/components/Site";
+import { seo } from "@/lib/seo";
 
-// Reuses main's Team section as is. TODO(seo): the doc gives no title/description for /team.
-export default function TeamPage() {
-  return (
-    <>
-      <Nav />
-      <main id="main">
-        <Team />
-      </main>
-      <Footer />
-    </>
-  );
+export const metadata: Metadata = {
+  title: seo.team.title,
+  description: seo.team.description,
+  alternates: { canonical: "/team" },
+  openGraph: {
+    title: seo.team.title,
+    description: seo.team.description,
+  },
+};
+
+export default function Page() {
+  return <Site page="Team" />;
 }

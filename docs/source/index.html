@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manastej | Fair work, private care, and the numbers to prove it</title>
+<meta name="description" content="Manastej shows how much work each team is really carrying, protects people before they burn out, prices overload in rupees, and gives every employee private therapy their company never sees.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rind:#0A3B38;--rind2:#11564F;--t:#0E7C74;--tm:#17A08F;--mint:#3CC4A6;--mint-l:#E1F6EF;--mint-x:#F3FBF8;
+  --melon:#F0506A;--melon-d:#C2344E;--melon-l:#FFE9EC;--sun:#F2AE38;--sun-d:#A86E0C;--sun-l:#FFF3D8;
+  --cream:#FFFAF4;--ink:#0E2A28;--g:#4D6866;--ln:#DDEDE9;--mono:'DM Mono',ui-monospace,monospace;
+  --sh:0 22px 44px -22px rgba(10,59,56,.35);--r:20px;--ease:cubic-bezier(.22,1,.36,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.14;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.8vw,56px)}h2{font-size:clamp(26px,3.6vw,44px)}h3{font-size:19px}
+p{color:var(--g)}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+button{font:inherit}
+em.tej{font-style:italic;font-weight:500;background:linear-gradient(90deg,var(--t),var(--mint) 60%,var(--tm));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+em.hot{font-style:italic;font-weight:500;color:var(--melon)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* progress + header */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--mint),var(--sun),var(--melon));transition:width .1s linear}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.82);border-bottom:1px solid transparent;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);transition:border-color .3s,box-shadow .3s}
+header.scrolled{border-color:var(--ln);box-shadow:0 8px 24px -18px rgba(10,59,56,.4)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:24px;letter-spacing:-.02em;color:var(--rind)}
+.brand img{height:40px;width:auto;transition:transform .6s var(--ease)}.brand:hover img{transform:rotate(-8deg) scale(1.06)}
+.links{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:var(--g)}
+.links a{padding:8px 12px;border-radius:999px;position:relative;transition:color .2s,background .2s}
+.links a:hover{color:var(--rind);background:var(--mint-x)}
+.links a.act{color:var(--rind);background:var(--mint-l)}
+.links .signin{font-family:var(--mono);font-size:13px;color:var(--t);margin-left:8px}
+.links .btn{margin-left:6px}
+.burger{display:none;background:#fff;border:1px solid var(--ln);border-radius:10px;padding:9px 11px;cursor:pointer}
+.mob{display:none;border-top:1px solid var(--ln);background:#fff;padding:8px 24px 18px}
+.mob.open{display:block;animation:drop .35s var(--ease)}
+.mob a{display:block;padding:12px 0;border-bottom:1px solid var(--ln);font-weight:500}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-size:14.5px;font-weight:600;border:1.5px solid transparent;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+.bp{background:linear-gradient(135deg,var(--t),var(--tm));color:#fff;box-shadow:0 10px 22px -10px rgba(14,124,116,.7)}
+.bp:hover{box-shadow:0 14px 28px -10px rgba(14,124,116,.8)}
+.bm{background:linear-gradient(135deg,var(--melon),#F7737F);color:#fff;box-shadow:0 10px 22px -10px rgba(240,80,106,.75)}
+.bg{background:#fff;color:var(--rind);border-color:var(--ln)}.bg:hover{border-color:var(--mint);background:var(--mint-x)}
+.bs{padding:9px 16px;font-size:13.5px;border-radius:10px}
+.arr{transition:transform .2s}.btn:hover .arr{transform:translateX(3px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* pages */
+.page{display:none}
+.page.on{display:block;animation:pgIn .6s var(--ease)}
+@keyframes pgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:92px 0;position:relative}
+.s-mint{background:var(--mint-x)}
+.s-cream{background:var(--cream)}
+.lbl{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--t);margin-bottom:18px;padding:6px 12px;border-radius:999px;background:var(--mint-l)}
+.lbl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--melon);box-shadow:0 0 0 3px rgba(240,80,106,.2)}
+.lead{font-size:18px;max-width:64ch;margin-top:18px;line-height:1.72}
+
+/* hero */
+.hero{overflow:hidden;padding:72px 0 88px;background:linear-gradient(180deg,#F4FBF8 0%,#fff 80%)}
+.hero .wrap{position:relative;z-index:1}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;animation:float 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#BDEFDF;top:-120px;left:-80px}
+.b2{width:360px;height:360px;background:#FFD3D9;top:40px;right:-90px;animation-delay:-4s}
+.b3{width:300px;height:300px;background:#FFE7B5;bottom:-140px;left:40%;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.06)}66%{transform:translate(-24px,18px) scale(.96)}}
+.hero.center{text-align:center}.hero.center .lead{margin-left:auto;margin-right:auto}.hero.center .row{justify-content:center}
+.wordmark{display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:clamp(46px,9vw,104px);line-height:1;letter-spacing:-.03em;color:var(--rind)}
+.wordmark img{height:clamp(80px,15vw,170px);width:auto;margin:0 -6px;animation:breathe 6s ease-in-out infinite}
+.wordmark em{font-style:italic;font-weight:500;background:linear-gradient(90deg,var(--tm),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04) rotate(-1deg)}}
+.hero h1{margin-top:28px}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hv{position:relative}
+.hv img{max-width:300px;width:100%;margin:0 auto;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 26px 30px rgba(10,59,56,.18))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.up{animation:up .8s var(--ease) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.pill{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.7);color:var(--g)}
+.pill i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+/* marquee */
+.marq{overflow:hidden;background:linear-gradient(90deg,var(--rind),var(--rind2));padding:15px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .in{display:flex;gap:48px;width:max-content;animation:mv 42s linear infinite;font-family:var(--mono);font-size:13px;color:#CDEDE6;white-space:nowrap}
+.marq:hover .in{animation-play-state:paused}
+.marq .in span::before{content:"✦ ";color:var(--sun)}
+.marq .in span:nth-child(3n+2)::before{color:var(--melon)}
+.marq .in span:nth-child(3n)::before{color:var(--mint)}
+@keyframes mv{to{transform:translateX(-50%)}}
+
+/* bento cards */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:44px}
+.bento.b4{grid-template-columns:repeat(4,1fr)}
+.cell{--mx:50%;--my:50%;position:relative;overflow:hidden;border:1px solid var(--ln);border-radius:var(--r);padding:26px;background:#fff;grid-column:span 2;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.cell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(360px circle at var(--mx) var(--my),rgba(60,196,166,.16),transparent 60%)}
+.cell:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#A9DCCF}
+.cell:hover::before{opacity:1}
+.cell>*{position:relative}
+.cell.w3{grid-column:span 3}.cell.w6{grid-column:span 6}
+.cell.dark{background:radial-gradient(120% 90% at 100% 0%,rgba(240,80,106,.22),transparent 50%),linear-gradient(155deg,var(--rind),var(--rind2));color:#fff;border-color:var(--rind)}
+.cell.dark::before{background:radial-gradient(360px circle at var(--mx) var(--my),rgba(255,255,255,.1),transparent 60%)}
+.cell.dark p{color:#C8E8E1}.cell.dark h3{color:#fff}
+.cell.soft{background:var(--mint-x)}
+.cell.warm{background:var(--cream);border-color:#F4E4D2}
+.cell.pink{background:var(--melon-l);border-color:#F8CCD3}
+.cell h3{margin:14px 0 8px}.cell p{font-size:15px}
+.n{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:var(--mint-l);color:var(--t)}
+.n.m{background:var(--melon-l);color:var(--melon-d)}
+.n.s{background:var(--sun-l);color:var(--sun-d)}
+.dark .n{background:rgba(255,255,255,.1);color:#9EE7D5}
+.big{font-family:Fraunces,serif;font-size:56px;line-height:1;letter-spacing:-.03em;background:linear-gradient(135deg,var(--t),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big.m{background:linear-gradient(135deg,var(--melon),var(--sun))}
+.big.m,.big{-webkit-background-clip:text;background-clip:text}
+
+/* tabs */
+.tabs{position:relative;display:inline-flex;gap:4px;flex-wrap:wrap;margin-top:28px;background:#fff;border:1px solid var(--ln);padding:6px;border-radius:14px;max-width:100%}
+.tab{position:relative;z-index:1;padding:9px 16px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;color:var(--g);border:none;background:none;transition:color .25s}
+.tab.on{color:#fff}
+.tab-ind{position:absolute;z-index:0;top:6px;height:calc(100% - 12px);border-radius:10px;background:linear-gradient(135deg,var(--t),var(--tm));box-shadow:0 6px 14px -6px rgba(14,124,116,.6);transition:left .4s var(--ease),width .4s var(--ease)}
+.pane{display:none;margin-top:22px;max-width:78ch}
+.pane.on{display:block;animation:up .5s var(--ease)}
+.vp{border:1px solid var(--ln);border-radius:var(--r);padding:28px;background:#fff;max-width:760px}
+.vp h3{margin-bottom:8px}
+.vp .no{margin-top:14px;font-family:var(--mono);font-size:12.5px;color:var(--melon-d);background:var(--melon-l);display:inline-block;padding:6px 12px;border-radius:8px}
+
+/* check list */
+.ck{list-style:none;max-width:76ch}
+.ck li{padding:12px 0 12px 32px;position:relative;border-bottom:1px solid var(--ln);font-size:15.5px;color:var(--g)}
+.ck li::before{content:"";position:absolute;left:2px;top:17px;width:18px;height:18px;border-radius:6px;background:var(--mint-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230E7C74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.ck li b{color:var(--ink);font-weight:600}
+.dark .ck li{border-color:rgba(255,255,255,.12);color:#C8E8E1}
+.dark .ck li b{color:#fff}
+.dark .ck li::before{background-color:rgba(255,255,255,.12);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%239EE7D5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.sp .cell{grid-column:auto;padding:34px}
+
+/* FLOW component */
+.flow{display:flex;align-items:stretch;margin-top:44px}
+.fnode{flex:1;min-width:0;border:1px solid var(--ln);background:#fff;border-radius:var(--r);padding:22px;position:relative;transition:transform .45s var(--ease),box-shadow .45s,border-color .45s,background .45s;cursor:default}
+.fnode .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--mint-l);color:var(--t);font-family:var(--mono);font-size:14px;font-weight:500;margin-bottom:14px;transition:background .45s,color .45s,transform .45s var(--ease)}
+.fnode h3{font-size:17px;margin-bottom:6px}
+.fnode p{font-size:14px;line-height:1.6}
+.fnode.on{border-color:var(--mint);box-shadow:0 0 0 5px rgba(60,196,166,.14),var(--sh);transform:translateY(-6px)}
+.fnode.on .ic{background:linear-gradient(135deg,var(--t),var(--mint));color:#fff;transform:rotate(-6deg) scale(1.06)}
+.fnode.m.on{border-color:var(--melon);box-shadow:0 0 0 5px rgba(240,80,106,.13),var(--sh)}
+.fnode.m.on .ic{background:linear-gradient(135deg,var(--melon),#F7737F)}
+.fnode.s.on{border-color:var(--sun);box-shadow:0 0 0 5px rgba(242,174,56,.18),var(--sh)}
+.fnode.s.on .ic{background:linear-gradient(135deg,var(--sun),#F7C66A)}
+.flink{flex:0 0 48px;align-self:center;height:2px;position:relative;background:repeating-linear-gradient(90deg,var(--mint) 0 6px,transparent 6px 12px);background-size:24px 2px;animation:dash 1.1s linear infinite}
+.flink::after{content:"";position:absolute;top:50%;left:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--melon);box-shadow:0 0 0 4px rgba(240,80,106,.2);animation:travel 1.8s var(--ease) infinite}
+.flink:nth-of-type(4n)::after{animation-delay:.45s}
+@keyframes dash{to{background-position:24px 0}}
+@keyframes travel{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+.flow-cap{margin-top:22px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;color:var(--g)}
+.flow-cap .dots{display:flex;gap:6px}.flow-cap .dots i{width:22px;height:4px;border-radius:4px;background:var(--ln);transition:background .4s,width .4s}
+.flow-cap .dots i.on{background:var(--mint);width:36px}
+.dark-sec{background:radial-gradient(70% 60% at 90% 0%,rgba(240,80,106,.18),transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(60,196,166,.18),transparent 60%),linear-gradient(160deg,var(--rind),#082E2B);color:#fff}
+.dark-sec h2,.dark-sec h3{color:#fff}.dark-sec p{color:#C8E8E1}
+.dark-sec .lbl{background:rgba(255,255,255,.08);color:#9EE7D5}
+.dark-sec .fnode{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.dark-sec .fnode h3{color:#fff}.dark-sec .fnode .ic{background:rgba(255,255,255,.1);color:#9EE7D5}
+.dark-sec .fnode.on{background:rgba(255,255,255,.1);border-color:var(--mint)}
+.dark-sec .flow-cap{color:#9EC9C2}.dark-sec .flow-cap .dots i{background:rgba(255,255,255,.15)}.dark-sec .flow-cap .dots i.on{background:var(--mint)}
+
+/* Shield simulator */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.panel{border:1px solid var(--ln);border-radius:var(--r);background:#fff;padding:30px;box-shadow:var(--sh)}
+.meter{position:relative;height:18px;border-radius:999px;background:var(--mint-x);border:1px solid var(--ln);margin-top:26px;overflow:hidden}
+.mfill{height:100%;width:55%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--tm));transition:width .8s var(--ease),background .6s}
+.mfill.near{background:linear-gradient(90deg,var(--mint),var(--sun))}
+.mfill.full{background:linear-gradient(90deg,var(--sun),var(--melon))}
+.mmark{position:absolute;top:-4px;bottom:-4px;width:2px;background:rgba(14,42,40,.25)}
+.mscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--g);margin-top:8px}
+.mlabels{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.hrs{font-family:Fraunces,serif;font-size:30px;color:var(--rind)}.hrs small{font-family:Inter;font-size:14px;color:var(--g);font-weight:400}
+.zone{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;transition:background .4s,color .4s}
+.z-room{background:var(--mint-l);color:var(--t)}.z-near{background:var(--sun-l);color:var(--sun-d)}.z-full{background:var(--melon-l);color:var(--melon-d)}
+.ssteps{list-style:none;margin-top:6px}
+.ssteps li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;padding:14px 0;border-bottom:1px dashed var(--ln);opacity:.45;transition:opacity .4s}
+.ssteps li.on{opacity:1}
+.ssteps .k{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--mint-x);border:1px solid var(--ln);font-family:var(--mono);font-size:13px;color:var(--t);transition:all .4s var(--ease)}
+.ssteps li.on .k{background:linear-gradient(135deg,var(--t),var(--mint));color:#fff;border-color:transparent;transform:scale(1.08)}
+.ssteps b{display:block;font-size:15px;color:var(--ink)}.ssteps span{font-size:14px;color:var(--g)}
+.outcome{margin-top:18px;border-radius:14px;padding:16px 18px;font-size:14.5px;border:1px solid var(--ln);background:var(--mint-x);color:var(--ink);min-height:74px;transition:background .4s,border-color .4s}
+.outcome.near{background:var(--sun-l);border-color:#F5DBA3}
+.outcome.full{background:var(--melon-l);border-color:#F8C7CF}
+.outcome.pop{animation:pop .5s var(--ease)}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:none;opacity:1}}
+
+/* steps timeline */
+.steps{position:relative;margin-top:30px;max-width:820px}
+.steps::before{content:"";position:absolute;left:23px;top:20px;bottom:20px;width:2px;background:var(--ln)}
+.steps .rail{position:absolute;left:23px;top:20px;width:2px;height:0;background:linear-gradient(180deg,var(--mint),var(--sun),var(--melon));transition:height .2s linear}
+.step{display:grid;grid-template-columns:48px 1fr;gap:22px;padding:22px 0;position:relative}
+.sn{width:48px;height:48px;border-radius:14px;background:#fff;border:1.5px solid var(--ln);color:var(--t);font-family:var(--mono);font-size:15px;display:grid;place-items:center;position:relative;z-index:1;transition:all .5s var(--ease)}
+.step.in .sn{background:linear-gradient(135deg,var(--t),var(--mint));color:#fff;border-color:transparent;box-shadow:0 10px 20px -8px rgba(14,124,116,.6)}
+.step h3{margin:10px 0 6px}
+
+/* table */
+.tbl{overflow-x:auto;margin-top:30px;border:1px solid var(--ln);border-radius:var(--r);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--rind);text-align:left;padding:16px;border-bottom:1px solid var(--ln);background:var(--mint-x)}
+th.hl{background:var(--t);color:#fff}
+td{padding:15px 16px;border-bottom:1px solid var(--ln);vertical-align:top;color:var(--g)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;color:var(--ink)}
+td.hl{background:rgba(60,196,166,.08);color:var(--rind);font-weight:500}
+td.old{text-decoration:line-through;text-decoration-color:rgba(240,80,106,.45)}
+tr{transition:background .2s}tbody tr:hover td{background:var(--mint-x)}tbody tr:hover td.hl{background:rgba(60,196,166,.16)}
+
+/* details */
+details{border:1px solid var(--ln);border-radius:14px;padding:18px 22px;margin-top:10px;background:#fff;transition:border-color .3s,box-shadow .3s}
+details[open]{border-color:#A9DCCF;box-shadow:var(--sh)}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--mint-l);color:var(--t);font-size:18px;font-family:var(--mono);transition:transform .3s var(--ease),background .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--melon-l);color:var(--melon-d)}
+details p{margin-top:10px;font-size:15px;animation:up .4s var(--ease)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1px solid #F8CCD3;background:#fff;border-radius:999px;padding:8px 15px;font-size:13px;color:var(--ink);font-family:var(--mono);transition:transform .2s,background .2s}
+.chip:hover{transform:translateY(-2px) rotate(-1deg);background:var(--melon-l)}
+.chip::before{content:"✕ ";color:var(--melon)}
+
+/* privacy svg */
+.dflow{margin-top:40px;border:1px solid var(--ln);border-radius:var(--r);background:#fff;padding:22px;overflow-x:auto;box-shadow:var(--sh)}
+.dflow svg{width:100%;min-width:700px;height:auto;display:block}
+.dflow .nd rect{rx:16}
+.dflow text{font-family:Inter,sans-serif}
+.dflow .t1{font-size:15px;font-weight:600;fill:var(--ink)}
+.dflow .t2{font-size:12px;fill:var(--g);font-family:'DM Mono',monospace}
+.pth{fill:none;stroke-width:2.5;stroke-dasharray:7 9;animation:flowdash 1.2s linear infinite}
+@keyframes flowdash{to{stroke-dashoffset:-32}}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--g)}
+.legend i{display:inline-block;width:22px;height:3px;border-radius:3px;margin-right:6px;vertical-align:3px}
+
+/* team */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mem{border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:#fff;transition:transform .35s var(--ease),box-shadow .35s}
+.mem:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.ph{height:310px;background:linear-gradient(160deg,var(--mint-l),var(--melon-l));overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .7s var(--ease)}
+.mem:hover .ph img{transform:scale(1.05)}
+.mi{padding:22px}.mi h3{margin-bottom:6px}
+.role{display:inline-block;font-family:var(--mono);color:var(--t);background:var(--mint-l);padding:3px 10px;border-radius:999px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.mem:nth-child(3n+2) .role{background:var(--melon-l);color:var(--melon-d)}
+.mem:nth-child(3n) .role{background:var(--sun-l);color:var(--sun-d)}
+.mi p{font-size:13.5px;line-height:1.62}
+
+/* blog */
+.bi{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-top:36px;align-items:stretch}
+.bcard{display:block;position:relative;overflow:hidden;border:1px solid var(--ln);border-radius:var(--r);padding:26px;background:#fff;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.bcard:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#A9DCCF}
+.bcard.feat{display:flex;flex-direction:column;justify-content:flex-end;min-height:380px;padding:34px;color:#fff;border-color:var(--rind);background:radial-gradient(90% 70% at 100% 0%,rgba(240,80,106,.45),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(60,196,166,.35),transparent 60%),linear-gradient(155deg,var(--rind),#082E2B)}
+.bcard.feat h3{color:#fff;font-size:clamp(24px,2.8vw,32px)}.bcard.feat p{color:#C8E8E1;font-size:15.5px}
+.bcard.feat .read{margin-top:20px;display:inline-flex;gap:8px;font-weight:600;color:#fff}
+.bcard.feat:hover .arr{transform:translateX(4px)}
+.bcard h3{font-size:18px;margin:12px 0 8px}.bcard p{font-size:14.5px}
+.bmeta{font-family:var(--mono);font-size:11.5px;color:var(--g);margin-top:14px}
+.bcard.feat .bmeta{color:#9EE7D5}
+.aside-cards{display:flex;flex-direction:column;gap:16px}
+.art{padding:80px 0 90px}
+.prose{max-width:720px;margin:0 auto;padding:0 24px}
+.art-header{padding-bottom:32px;border-bottom:1px solid var(--ln);margin-bottom:40px}
+.art-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.art-header h2{font-size:clamp(28px,4.2vw,46px)}
+.art-body h3{font-size:22px;margin:40px 0 12px}
+.art-body p{margin-bottom:18px;font-size:16.5px;line-height:1.8}
+.art-body p strong{color:var(--ink)}
+.art-body blockquote{position:relative;margin:32px 0;padding:22px 26px 22px 30px;border-radius:0 16px 16px 0;background:linear-gradient(90deg,var(--melon-l),#fff);border-left:4px solid var(--melon)}
+.art-body blockquote p{font-family:Fraunces,serif;font-size:20px;font-style:italic;color:var(--rind);margin:0;line-height:1.5}
+.art-body .aside{background:var(--sun-l);border:1px solid #F5DBA3;border-radius:16px;padding:22px 26px;margin:32px 0}
+.art-body .aside p{color:#5E4310;font-size:15px;margin:0}
+.camp-box{border-radius:var(--r);padding:30px 32px;margin:44px 0 0;color:#fff;background:radial-gradient(80% 80% at 100% 0%,rgba(240,80,106,.4),transparent 60%),linear-gradient(150deg,var(--rind),var(--rind2))}
+.camp-box h4{font-family:Fraunces,serif;font-size:22px;font-weight:600;margin-bottom:6px}
+.camp-box p{color:#C8E8E1!important;font-size:15px;margin:0 0 16px!important}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.ht{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;color:#fff}
+.camp-box .bg{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.ig-bio{display:flex;align-items:center;gap:24px;padding:26px;background:#fff;border:1px solid var(--ln);border-radius:var(--r);margin-top:30px}
+.ig-av{flex:0 0 76px;width:76px;height:76px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--sun),var(--melon),#B84FD1,var(--sun))}
+.ig-av img,.ig-av span{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;background:var(--mint-l);display:grid;place-items:center;font-family:Fraunces,serif;font-size:26px;color:var(--t)}
+.ig-bio h4{font-size:16px;font-weight:600;margin-bottom:4px}
+.ig-bio p{font-size:14px;margin:0 0 12px}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.ig-card{display:block;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:#fff;transition:transform .35s var(--ease),box-shadow .35s}
+.ig-card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.ig-img{height:220px;overflow:hidden;background:linear-gradient(150deg,var(--mint-l),var(--melon-l))}
+.ig-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.ig-card:hover .ig-img img{transform:scale(1.06)}
+.ig-card .icb{padding:18px}
+.ig-card .icb p{font-size:13.5px;line-height:1.6;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:960px){.bi{grid-template-columns:1fr}.bcard.feat{min-height:300px}.ig-grid{grid-template-columns:1fr 1fr}.art{padding:56px 0 64px}}
+@media(max-width:560px){.ig-grid{grid-template-columns:1fr}.ig-bio{flex-direction:column;align-items:flex-start}}
+
+/* CTA band */
+.band{position:relative;overflow:hidden;color:#fff;text-align:center;padding:96px 24px;background:radial-gradient(60% 80% at 15% 20%,rgba(60,196,166,.35),transparent 60%),radial-gradient(50% 70% at 85% 80%,rgba(240,80,106,.35),transparent 60%),linear-gradient(150deg,var(--rind),#082E2B)}
+.band::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.band>*{position:relative}
+.band h2{color:#fff;max-width:22ch;margin:0 auto}.band p{color:#CDEDE6;max-width:56ch;margin:16px auto 0;font-size:17px}
+.band .bg{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.band .bg:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.band .note{font-size:13px;color:#9EC9C2;margin-top:22px;font-family:var(--mono)}
+
+/* footer */
+footer{background:#06221F;color:#8FC0B8;padding:68px 0 28px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;margin-bottom:44px}
+footer h4{color:#fff;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;font-weight:500}
+footer .fl a{display:block;padding:5px 0;transition:color .2s,transform .2s}footer .fl a:hover{color:#fff;transform:translateX(3px)}
+.fb{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:#5E918A;font-family:var(--mono)}
+
+/* ===== polish ===== */
+h1,h2{text-wrap:balance}p{text-wrap:pretty}
+::selection{background:var(--melon);color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--mint-l);color:var(--t);margin-bottom:16px;transition:transform .4s var(--ease)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cell:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.pink .ico{background:#fff;color:var(--melon)}.warm .ico{background:var(--sun-l);color:var(--sun-d)}
+.dark .ico{background:rgba(255,255,255,.1);color:#9EE7D5}
+.top-ico{display:flex;align-items:center;justify-content:space-between}
+.top-ico .ico{margin:0}
+
+/* app window mockup (home hero) */
+.mock{position:relative;max-width:1000px;margin:64px auto 0}
+.win{position:relative;z-index:1;background:#fff;border:1px solid var(--ln);border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 0 0 10px rgba(255,255,255,.55),0 50px 90px -40px rgba(10,59,56,.5)}
+.winbar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--ln);background:var(--mint-x)}
+.winbar i{width:11px;height:11px;border-radius:50%;background:#F0506A}.winbar i:nth-child(2){background:#F2AE38}.winbar i:nth-child(3){background:#3CC4A6}
+.winbar span{margin-left:14px;font-family:var(--mono);font-size:12px;color:var(--g);background:#fff;border:1px solid var(--ln);border-radius:8px;padding:3px 14px}
+.wgrid{display:grid;grid-template-columns:210px 1fr}
+.wside{border-right:1px solid var(--ln);padding:20px 14px;background:linear-gradient(180deg,#fff,var(--mint-x))}
+.wside b{display:block;font-family:Fraunces,serif;font-size:18px;color:var(--rind);padding:0 10px 14px}
+.wside a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13.5px;color:var(--g);cursor:default}
+.wside a i{width:8px;height:8px;border-radius:3px;background:var(--ln)}
+.wside a.on{background:var(--mint-l);color:var(--rind);font-weight:600}.wside a.on i{background:var(--t)}
+.wside .care{margin-top:18px;padding:12px;border-radius:12px;background:var(--melon-l);font-size:12.5px;color:var(--melon-d);line-height:1.5}
+.wmain{padding:24px 26px 20px}
+.whead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.whead h4{font-family:Fraunces,serif;font-size:22px;font-weight:600;color:var(--rind)}
+.whead small{display:block;font-size:13px;color:var(--g);font-family:Inter}
+.days{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;height:220px;border-bottom:1.5px solid var(--ink)}
+.limit{position:absolute;left:-8px;right:-8px;bottom:160px;border-top:2px dashed var(--melon);z-index:2;pointer-events:none}
+.limit span{position:absolute;right:0;top:-22px;font-family:var(--mono);font-size:11px;color:var(--melon-d);background:#fff;padding:0 6px;border-radius:6px}
+.col{display:flex;flex-direction:column-reverse;gap:3px;height:100%}
+.blk{height:calc(var(--h)*20px - 3px);border-radius:6px;transform-origin:bottom;transition:transform .6s var(--ease),opacity .4s}
+.bk-m{background:linear-gradient(180deg,var(--tm),var(--t))}.bk-t{background:linear-gradient(180deg,#6BD6BD,var(--mint))}
+.bk-h{background:repeating-linear-gradient(135deg,var(--sun) 0 6px,#F7C66A 6px 11px)}
+.req{display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff;background:linear-gradient(180deg,#F7737F,var(--melon));box-shadow:0 8px 18px -8px rgba(240,80,106,.8)}
+.req.ok{background:linear-gradient(180deg,#6BD6BD,var(--t));box-shadow:0 8px 18px -8px rgba(14,124,116,.8)}
+.board.pre .blk{transform:scaleY(0)}
+.col.over{animation:shake .5s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.dlab{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--g);text-align:center}
+.wfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}
+.wleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--g)}
+.wleg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.replay{background:none;border:1px solid var(--ln);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--t);cursor:pointer}
+.replay:hover{border-color:var(--mint);background:var(--mint-x)}
+.toast{position:absolute;z-index:2;display:flex;gap:12px;align-items:flex-start;max-width:280px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid var(--ln);box-shadow:var(--sh);text-align:left;font-size:13px;line-height:1.45;color:var(--ink);opacity:0;transform:translateY(12px) scale(.96);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.toast.show{opacity:1;transform:none}
+.toast b{display:block;font-size:13.5px}
+.toast .dot{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.tA{left:-56px;top:120px}.tA .dot{background:linear-gradient(135deg,var(--melon),#F7737F)}
+.tB{right:60px;bottom:-40px}.tB .dot{background:linear-gradient(135deg,var(--t),var(--mint))}
+.tC{right:-40px;top:40px}.tC .dot{background:linear-gradient(135deg,var(--sun),#F7C66A)}
+
+/* HR capacity mockup */
+.capcard{background:#fff;border:1px solid var(--ln);border-radius:22px;padding:26px;box-shadow:0 0 0 10px rgba(255,255,255,.55),0 40px 80px -40px rgba(10,59,56,.45)}
+.capcard h4{font-family:Fraunces,serif;font-size:20px;font-weight:600;color:var(--rind)}
+.capcard .sub{font-size:12.5px;color:var(--g);font-family:var(--mono);margin-bottom:18px}
+.caprow{display:grid;grid-template-columns:110px 1fr 44px;gap:12px;align-items:center;padding:7px 0;font-size:13.5px}
+.capbar{position:relative;height:14px;border-radius:999px;background:var(--mint-x);overflow:hidden}
+.capbar::before{content:"";position:absolute;top:0;bottom:0;left:calc(70%/1.1);width:calc(10%/1.1);background:rgba(60,196,166,.18);border-left:1px dashed var(--mint);border-right:1px dashed var(--mint)}
+.capbar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;transition:width 1.2s var(--ease)}
+.capcard.in .capbar i{width:var(--w)}
+.capbar i.ok{background:linear-gradient(90deg,var(--mint),var(--t))}.capbar i.nr{background:linear-gradient(90deg,var(--mint),var(--sun))}.capbar i.fl{background:linear-gradient(90deg,var(--sun),var(--melon))}
+.caprow b{font-family:var(--mono);font-size:12.5px;text-align:right}
+.capnote{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--melon-l);font-size:13px;color:var(--melon-d)}
+.capnote b{color:var(--melon-d)}
+
+/* phone mockup (wellness hero) */
+.phonewrap{position:relative;display:flex;justify-content:center}
+.phone{position:relative;width:290px;border-radius:44px;padding:12px;background:#0B2B28;box-shadow:0 50px 90px -40px rgba(10,59,56,.6),inset 0 0 0 2px #1E4642}
+.phone::before{content:"";position:absolute;top:20px;left:50%;width:90px;height:22px;margin-left:-45px;border-radius:999px;background:#0B2B28;z-index:2}
+.screen{border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#F3FBF8,#fff 40%);padding:46px 18px 20px;min-height:540px}
+.screen .hi{font-size:12px;color:var(--g)}
+.screen h5{font-family:Fraunces,serif;font-size:21px;font-weight:600;color:var(--rind);margin:2px 0 12px}
+.teju{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--mint-l);margin-bottom:14px}
+.teju img{width:54px;height:54px;object-fit:contain}
+.teju p{font-size:12.5px;color:var(--rind);line-height:1.45}
+.q{font-size:13px;font-weight:600;margin:12px 0 8px;color:var(--ink)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{height:38px;border-radius:12px;border:1px solid var(--ln);background:#fff;font-size:13px;font-weight:600;color:var(--g);cursor:pointer;transition:all .25s var(--ease)}
+.scale button.on{background:linear-gradient(135deg,var(--t),var(--mint));color:#fff;border-color:transparent;transform:translateY(-2px)}
+.sleep{height:10px;border-radius:999px;background:var(--mint-x);overflow:hidden}
+.sleep i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--sun),var(--melon));border-radius:999px}
+.sleepl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--g);margin-top:6px}
+.breathe{margin-top:16px;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--rind);color:#fff;font-size:13px}
+.breathe .orb{flex:0 0 38px;height:38px;border-radius:50%;background:radial-gradient(circle,#9EE7D5,var(--mint));animation:orb 4s ease-in-out infinite}
+@keyframes orb{50%{transform:scale(.7);opacity:.7}}
+.garden{margin-top:12px;padding:12px;border-radius:16px;background:var(--sun-l);font-size:12.5px;color:var(--sun-d)}
+.garden .leaves{display:flex;gap:4px;margin-top:8px}
+.garden .leaves i{width:18px;height:18px;border-radius:0 12px 0 12px;background:var(--mint);opacity:.35}
+.garden .leaves i.on{opacity:1}
+.ptoast{position:absolute;left:50%;bottom:-30px;margin-left:-130px;width:260px;max-width:260px}
+
+@media(max-width:1100px){.tA{left:-12px}.tB{right:-12px}.tC{right:-8px}}
+@media(max-width:960px){.wgrid{grid-template-columns:1fr}.wside{display:none}.toast{position:static;max-width:none;margin-top:12px;opacity:1;transform:none}.mock{margin-top:44px}.ptoast{display:none}}
+@media(max-width:560px){.days,.dlab{gap:6px}.wmain{padding:18px 14px}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--dl,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:1020px){.links{display:none}.burger{display:block}}
+@media(max-width:960px){
+  .sp,.fg,.sim,.hgrid{grid-template-columns:1fr}
+  section{padding:64px 0}.hero{padding:44px 0 60px}
+  .cell,.cell.w3,.cell.w6{grid-column:span 6}.bento.b4 .cell{grid-column:span 4}
+  .tg{grid-template-columns:1fr 1fr}
+  .flow{flex-direction:column}
+  .flink{flex:0 0 36px;width:2px;height:auto;align-self:center;background:repeating-linear-gradient(180deg,var(--mint) 0 6px,transparent 6px 12px);background-size:2px 24px;animation:dashv 1.1s linear infinite}
+  .flink::after{left:50%;top:0;margin-left:-5px;margin-top:0;animation:travelv 1.8s var(--ease) infinite}
+  .fnode.on{transform:translateX(4px)}
+}
+@keyframes dashv{to{background-position:0 24px}}
+@keyframes travelv{0%{top:0;opacity:0}15%,85%{opacity:1}100%{top:calc(100% - 10px);opacity:0}}
+@media(min-width:600px) and (max-width:960px){.cell{grid-column:span 3}.bento.b4 .cell{grid-column:span 2}}
+@media(max-width:560px){.tg{grid-template-columns:1fr}.tabs{display:flex}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header id="hdr"><div class="wrap nav">
+  <a class="brand" href="#page:Home"><img src="https://www.manastej.com/_next/image?url=%2Fmanastej-mark.webp&w=256&q=90" alt="Manastej">Manas<em class="tej">Tej</em></a>
+  <nav class="links">
+    <a href="#page:For HR" data-nav="For HR">For HR</a>
+    <a href="#page:Wellness" data-nav="Wellness">Mental wellness</a>
+    <a href="#page:Therapists" data-nav="Therapists">For therapists</a>
+    <a href="#page:Privacy" data-nav="Privacy">Privacy</a>
+    <a href="#page:Team" data-nav="Team">Team</a>
+    <a href="#page:Blog" data-nav="Blog">Blog</a>
+    <a class="signin" href="mailto:hello@manastej.com">Sign in</a>
+    <a class="btn bm bs" href="#hr-demo">Book a demo <span class="arr">→</span></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="20" height="14" fill="none" stroke="#0E2A28" stroke-width="2"><path d="M0 1h20M0 7h20M0 13h20"/></svg></button>
+</div>
+<div class="mob" id="mob"><a href="#page:Home">Home</a><a href="#page:For HR">For HR</a><a href="#page:Wellness">Mental wellness</a><a href="#page:Therapists">For therapists</a><a href="#page:Privacy">Privacy</a><a href="#page:Team">Team</a><a href="#page:Blog">Blog</a><a href="mailto:hello@manastej.com">Sign in</a></div>
+</header>
+
+<main>
+<!-- ======================= HOME ======================= -->
+<div class="page" data-page="Home">
+<section class="hero center">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div class="lbl up">01 / What Manastej is</div>
+    <div class="wordmark up"><span>Manas</span><img src="https://www.manastej.com/media/botanical-brain.webp" alt="A head with a garden growing inside it" onerror="this.style.display='none'"><em>Tej</em></div>
+    <h1 class="up d1">Fair work. Private care.<br>And the <em class="tej">numbers</em> to prove it.</h1>
+    <p class="lead up d2">Companies already have tools to assign work, track performance and measure productivity. They also spend on wellness. Burnout still grows every year. Manastej reads the real work, finds the overload before it breaks someone, says in plain words what to fix, and gives every person private therapy and peer support their company never sees.</p>
+    <div class="row up d3"><a class="btn bp" href="#page:For HR">Book a 20-min demo <span class="arr">→</span></a><a class="btn bg" href="#page:Wellness">See the wellness app</a></div>
+    <div class="pills up d3"><span class="pill"><i style="background:var(--mint)"></i>Room</span><span class="pill"><i style="background:var(--sun)"></i>Near the limit</span><span class="pill"><i style="background:var(--melon)"></i>Full, protected</span></div>
+
+    <div class="mock up d3">
+      <div class="toast tC" id="tC"><div class="dot">!</div><div><b>Hidden work counted</b>Reviews, cover and mentoring now show up in your week.</div></div>
+      <div class="win board pre" id="board" aria-label="Example: a working week filling up, and Shield moving a new request from a full Thursday to Friday">
+        <div class="winbar"><i></i><i></i><i></i><span>app.manastej.com/shield</span></div>
+        <div class="wgrid">
+          <div class="wside">
+            <b>Manastej</b>
+            <a class="on"><i></i>My Shield</a><a><i></i>Team Capacity</a><a><i></i>VUCA</a><a><i></i>Load Debt</a><a><i></i>My Data</a>
+            <div class="care">Asha is awake if today feels heavy. Private, never shared.</div>
+          </div>
+          <div class="wmain">
+            <div class="whead"><h4>Your week<small id="wk-total">32 h committed of a 40 h limit</small></h4><span class="zone z-near" id="wk-zone">Near the limit</span></div>
+            <div class="days">
+              <div class="limit"><span>8 h daily limit</span></div>
+              <div class="col"><div class="blk bk-m" style="--h:2"></div><div class="blk bk-t" style="--h:3"></div><div class="blk bk-h" style="--h:1"></div></div>
+              <div class="col"><div class="blk bk-m" style="--h:3"></div><div class="blk bk-t" style="--h:3"></div><div class="blk bk-h" style="--h:1.5"></div></div>
+              <div class="col"><div class="blk bk-m" style="--h:2"></div><div class="blk bk-t" style="--h:3.5"></div><div class="blk bk-h" style="--h:1"></div></div>
+              <div class="col" id="thu"><div class="blk bk-m" style="--h:3"></div><div class="blk bk-t" style="--h:3"></div><div class="blk bk-h" style="--h:1"></div></div>
+              <div class="col" id="fri"><div class="blk bk-m" style="--h:1.5"></div><div class="blk bk-t" style="--h:2"></div><div class="blk bk-h" style="--h:.5"></div></div>
+            </div>
+            <div class="dlab"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+            <div class="wfoot"><div class="wleg"><span><i style="background:var(--t)"></i>Meetings</span><span><i style="background:var(--mint)"></i>Tasks</span><span><i style="background:var(--sun)"></i>Hidden work</span></div><button class="replay" id="replay">Replay</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="toast tA" id="tA"><div class="dot">3h</div><div><b>New request for Thursday</b>Client deck, due Thursday. Thursday is already full.</div></div>
+      <div class="toast tB" id="tB"><div class="dot">✓</div><div><b>Shield moved it to Friday</b>The asker was told why. One tap undoes it.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq"><div class="in">
+  <span>Finds burnout in the process, not in a survey</span><span>VUCA scored from real work patterns</span><span>AI gives the exact fix</span><span>Therapy, peer listeners, Asha at 2 a.m.</span><span>HR sees team totals only</span><span>India's first AI clinical ledger</span>
+  <span>Finds burnout in the process, not in a survey</span><span>VUCA scored from real work patterns</span><span>AI gives the exact fix</span><span>Therapy, peer listeners, Asha at 2 a.m.</span><span>HR sees team totals only</span><span>India's first AI clinical ledger</span>
+</div></div>
+
+<section><div class="wrap">
+  <div class="lbl">02 / The problem we saw</div>
+  <h2>Most companies treat burnout as a wellness problem. We think it is a <em class="hot">work</em> problem.</h2>
+  <p class="lead">They buy meditation apps and run webinars, and people still leave. The cause is usually the work itself: too much of it, arriving from too many directions, with nobody adding it up. A manager sees one request, not the 50-hour week it lands on. By the time HR notices, it shows up as sick days or a resignation.</p>
+  <div class="bento">
+    <div class="cell w3 dark"><div class="n">01</div><h3>HR tools and wellness never talk</h3><p>Your HR system assigns the work. Your wellness vendor offers meditation. Neither knows what the other sees. The gap between them is where burnout lives, and where every year's surprises come from.</p></div>
+    <div class="cell w3 pink"><div class="n m">02</div><h3>Surveys arrive too late</h3><p>A pulse survey tells you how people felt last quarter. By then the most overloaded person has already resigned, or is too far gone to recover quickly.</p></div>
+    <div class="cell"><div class="n">03</div><h3>Hidden work is never counted</h3><p>Mentoring, reviews, cover, approvals, late-night messages. None of it is on a task list. All of it fills the week.</p></div>
+    <div class="cell warm"><div class="n s">04</div><h3>The same people say yes</h3><p>Work goes to whoever agreed last time. Your most reliable people carry double the load. That is who you lose first.</p></div>
+    <div class="cell soft"><div class="n">05</div><h3>Wellness spend has no ROI</h3><p>Helplines, webinars, apps. Nobody can show one number that changed, so the budget is cut every year.</p></div>
+  </div>
+</div></section>
+
+<section class="dark-sec"><div class="wrap">
+  <div class="lbl">03 / How it flows</div>
+  <h2>From a calendar to a calmer week, in four moves.</h2>
+  <p class="lead">Ambiguity is handled during the work, not after a survey. Watch a week move through Manastej.</p>
+  <div class="flow" data-cycle>
+    <div class="fnode"><div class="ic">01</div><h3>Read the real work</h3><p>Meeting times, task due dates and hidden work you choose to count. Never titles or messages.</p></div>
+    <div class="flink"></div>
+    <div class="fnode s"><div class="ic">02</div><h3>Add up the load</h3><p>Every person's week against their limit: room, near the limit, or full. VUCA scored per team.</p></div>
+    <div class="flink"></div>
+    <div class="fnode"><div class="ic">03</div><h3>AI names the fix</h3><p>Rebalance these tasks, cut this meeting block, open a hiring case. Priced in rupees.</p></div>
+    <div class="flink"></div>
+    <div class="fnode m"><div class="ic">04</div><h3>Care is already there</h3><p>Therapy, peer listeners and Asha in the same app, private to the person.</p></div>
+  </div>
+  <div class="flow-cap"><div class="dots"><i></i><i></i><i></i><i></i></div><span>Hover any step to pause</span></div>
+</div></section>
+
+<section class="s-mint"><div class="wrap">
+  <div class="lbl">04 / What we created</div>
+  <h2>We fix the work first, then we look after the <em class="tej">person</em>.</h2>
+  <p class="lead">Manastej does an overall analysis of the workplace, finds the burnout, and lets AI give the exact solution based on VUCA metrics. And the care is already in the same platform, private to the person.</p>
+  <div class="sp">
+    <div class="cell"><div class="n">HALF ONE · THE WORKPLACE</div><h3 style="font-size:24px">Find burnout in the work itself</h3>
+      <ul class="ck" style="margin-top:14px"><li><b>See the real week.</b> Meetings, tasks and hidden work added up against each person's limit: room, near the limit, or full.</li><li><b>Protect people automatically.</b> When someone is full, new work is held, redirected or rescheduled, and the asker is told kindly, with a reason.</li><li><b>Score VUCA from work patterns.</b> See when a team's work is changing too fast, and the step that will calm it down.</li><li><b>Show what overload costs.</b> Overwork becomes a debt in rupees, team by team, and big changes can be costed before anyone says yes.</li></ul></div>
+    <div class="cell dark"><div class="n">HALF TWO · THE PERSON</div><h3 style="font-size:24px">Private care, on web and phone</h3>
+      <ul class="ck" style="margin-top:14px"><li><b>Someone to talk to.</b> Licensed therapists by video, trained peer listeners, and Asha, an AI companion awake at 2 a.m. who points you to a real person.</li><li><b>Small daily habits.</b> A 30-second daily tracker, a routine planner, breathing and grounding. AI does the planning for you.</li><li><b>A garden, not a streak.</b> A calm 3D garden with Teju that grows when you show up and never punishes a missed day.</li><li><b>For everyone.</b> Employees, students, children with a guardian, parents and elders. Your employer never sees the personal side.</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="lbl">05 / Try it</div>
+  <h2>What happens when a request lands on a <em class="hot">full</em> week.</h2>
+  <p class="lead">This is My Shield. Add requests and watch the flow decide, kindly, before anyone burns out.</p>
+  <div class="sim">
+    <div class="panel">
+      <div class="n">MY SHIELD · THIS WEEK</div>
+      <div class="mlabels"><div class="hrs"><span id="sh-h">22</span> h <small>of 40 h committed</small></div><span class="zone z-room" id="sh-z">Room</span></div>
+      <div class="meter"><div class="mfill" id="sh-f"></div><div class="mmark" style="left:70%"></div><div class="mmark" style="left:85%"></div></div>
+      <div class="mscale"><span>0 h</span><span>healthy 70–80%</span><span>40 h</span></div>
+      <div class="row"><button class="btn bp bs" id="sh-add">+ New 6 h request</button><button class="btn bg bs" id="sh-undo">Undo last</button><button class="btn bg bs" id="sh-reset">Reset</button></div>
+      <div class="outcome" id="sh-o">Your week has room. Press <b>New request</b> to see what Shield does.</div>
+    </div>
+    <div class="panel">
+      <div class="n m">THE FLOW</div>
+      <ul class="ssteps" id="sh-steps">
+        <li><div class="k">1</div><div><b>A request arrives</b><span>6 hours of work, due Friday.</span></div></li>
+        <li><div class="k">2</div><div><b>Shield checks your real week</b><span>Meetings, tasks and hidden work against your limit.</span></div></li>
+        <li><div class="k">3</div><div><b>It picks the kind answer</b><span>Accept, accept with a heads-up, or hold and suggest someone with time.</span></div></li>
+        <li><div class="k">4</div><div><b>You stay in control</b><span>One tap undoes any answer.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="s-cream"><div class="wrap">
+  <div class="lbl">06 / What each person gets</div>
+  <h2>View as.</h2>
+  <div class="tabs" data-tabs="home"><span class="tab-ind"></span>
+    <button class="tab on" data-pane="p1">Employee</button><button class="tab" data-pane="p2">Team lead</button><button class="tab" data-pane="p3">HR &amp; leaders</button><button class="tab" data-pane="p4">CFO</button>
+  </div>
+  <div class="pane on" id="p1"><ul class="ck"><li><b>My Shield</b> shows your real week: free hours left, and whether you are comfortable, close to your limit, or full.</li><li>When a new request arrives and you are full, Manastej drafts a polite reply: later, or passed to a teammate with time. <b>One tap undoes</b> any answer.</li><li><b>Quiet hours and recovery.</b> Late asks wait until morning, and after a crunch week your limit is lowered for a while so recovery actually happens.</li><li><b>My Data</b> shows exactly what the company holds about you, and the same team numbers HR sees.</li><li>The phone app adds a private space to feel better: therapy, peer listeners, an AI companion, a daily check, calming practices, a journal and a garden.</li></ul></div>
+  <div class="pane" id="p2"><ul class="ck"><li>See who on your team <b>has room this week</b> and who is full, without seeing why anyone is busy.</li><li>Manastej stops you giving work to someone who is already full, and <b>suggests someone with time</b>.</li><li>New tasks come with a fair suggestion of who should take them, so the same people are not always overloaded.</li><li>Task moves are proposed, not forced: both people agree before anything changes.</li><li>A private view shows how your own habits, such as late messages and moved deadlines, affect your team.</li></ul></div>
+  <div class="pane" id="p3"><ul class="ck"><li>Each week opens with a <b>short list of decisions</b>: which team, how many hours, and what to do.</li><li>Every department on one page: engineering, HR, finance, contact centres, sales and operations, each compared with its own normal.</li><li>See when a team's work is changing too fast, and the step that will calm it down.</li><li>A <b>hiring case built from data</b> when a team stays over its limit for weeks, instead of a feeling in a meeting.</li><li><b>Team totals only.</b> No names, small teams stay hidden, and there are no surveys to chase.</li></ul></div>
+  <div class="pane" id="p4"><ul class="ck"><li>Overwork shows up as a <b>debt each team owes back</b> in recovery time.</li><li>A simple sheet shows what overload is likely to cost the company this year, <b>in rupees</b>, team by team.</li><li>Big changes, like a new project or a moved deadline, can be costed <b>before anyone says yes</b>.</li><li>Meetings and requests are priced in hours and money, so attention stops being free.</li><li>Finally, a wellness line with a number next to it.</li></ul></div>
+</div></section>
+
+<section class="s-mint"><div class="wrap">
+  <div class="lbl">07 / Features, in basic language</div>
+  <h2>What you actually get.</h2>
+  <div class="bento">
+    <div class="cell w3 dark"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div class="n">INDIA'S FIRST</div></div><h3>AI-built clinical ledger for therapists, with in-depth insights</h3><p>After every session, AI writes the notes and plan in English, Hindi, Bengali or Tamil, marks the key moments, and the therapist checks every line and signs. With consent, the therapist sees how the client slept and felt the week before.</p></div>
+    <div class="cell w3"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div class="n">SHIELD</div></div><h3>My Shield</h3><p>Your free hours this week and the next three. When you are full it answers new requests for you: accept, defer, pass on, or ask your lead. One tap undoes any answer.</p></div>
+    <div class="cell"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div class="n">CAPACITY</div></div><h3>Team Capacity</h3><p>How full every team is against a healthy 70–80% target, a forecast up to a year ahead, and a hiring case when a team stays full.</p></div>
+    <div class="cell"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-3 5-2"/></svg></span><div class="n">CHANGE</div></div><h3>VUCA Intelligence</h3><p>Volatility, uncertainty, complexity and ambiguity scored per team from work patterns, with a warning when a score jumps.</p></div>
+    <div class="cell warm"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 9h12M6 4c6 0 8 2 8 5s-3 5-8 5l8 6"/></svg></span><div class="n s">MONEY</div></div><h3>Load Debt &amp; Budgets</h3><p>Every hour over a healthy limit is logged like money owed and priced in rupees. Each team gets an hours budget with a warning before it runs out.</p></div>
+    <div class="cell pink"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg></span><div class="n m">CARE</div></div><h3>Humdard</h3><p>Video therapy with a licensed psychologist, consent before any recording, a summary and a Healing Plan between sessions.</p></div>
+    <div class="cell pink"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="2"/><rect x="17" y="14" width="5" height="6" rx="2"/></svg></span><div class="n m">CARE</div></div><h3>Mann Ka Dost</h3><p>A trained peer listener on a call right now, human to human. See who is free, save favourites, move up to a clinician any time.</p></div>
+    <div class="cell pink"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></span><div class="n m">CARE</div></div><h3>Asha</h3><p>An AI companion for any hour, with safety limits, a calming pause and a handover to a real person when it matters.</p></div>
+    <div class="cell w3 warm"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span><div class="n s">EVERY DAY</div></div><h3>Daily Tracker, Dinacharya, Sadhana</h3><p>A 30-second daily tracker of energy, sleep, stress recovery, focus and mood. A routine planner that bends to your day. Breathing and grounding in 3 to 10 minutes. AI does it for you, just for you, never for your employer.</p></div>
+    <div class="cell w3"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/></svg></span><div class="n">TEJU</div></div><h3>Teju's garden &amp; Tideways</h3><p>A calm 3D garden you grow by showing up. Short voyages with Teju: a cove to breathe, a place to set a worry down, a beacon to a listener or therapist. No streaks to lose.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="lbl">08 / The ROI question</div>
+  <h2>Wellness budgets get cut because nobody can prove they worked. <em class="tej">We fix that.</em></h2>
+  <div class="bento">
+    <div class="cell soft" style="text-align:center"><div class="big"><span data-count="70">0</span>–<span data-count="80">0</span>%</div><p style="margin-top:12px">The healthy capacity range every team is measured against, this week, not this quarter</p></div>
+    <div class="cell warm" style="text-align:center"><div class="big m">₹</div><p style="margin-top:12px">Overwork priced in rupees, so the fix gets funded instead of discussed</p></div>
+    <div class="cell pink" style="text-align:center"><div class="big m"><span data-count="0" data-from="12">12</span></div><p style="margin-top:12px">Surveys sent. The signal comes from work that is already happening</p></div>
+    <div class="cell w6 dark"><h3 style="margin:0 0 8px;font-size:24px">It speaks to HR in people terms and to the CFO in money terms.</h3><p>Most wellness tools help people cope with too much work. Manastej makes sure there is less of it to cope with, and still looks after people when work gets hard. Every figure is calculated from your own work data; we publish no benchmark claims we cannot back.</p><div class="row"><a class="btn bm" href="#page:For HR">Book a demo <span class="arr">→</span></a></div></div>
+  </div>
+</div></section>
+
+<section class="s-mint"><div class="wrap">
+  <div class="lbl">09 / Built on trust</div>
+  <h2>We measure the work, never the person.</h2>
+  <div class="bento">
+    <div class="cell w3"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 6c5 0 9 6 9 6a17 17 0 01-3.2 3.8M6.4 6.4C3.8 8 2 12 2 12s4 6 10 6c1.5 0 2.9-.4 4.1-1"/></svg></span><div class="n m">01</div></div><h3>No watching</h3><p>No screenshots, no keystroke tracking, no webcam. We never read messages or meeting titles. No face, voice or typing analysis, ever.</p></div>
+    <div class="cell w3"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.5 7.2L4 21l1.8-5.5A8 8 0 1121 12z"/></svg></span><div class="n m">02</div></div><h3>No surveys</h3><p>Nobody has to fill anything in. Everything comes from meeting times, task due dates and hidden work the person chooses to count.</p></div>
+    <div class="cell w3"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14c2.5.5 4 2.8 4 6"/></svg></span><div class="n">03</div></div><h3>Team numbers only</h3><p>HR never sees individuals. Teams under 8 stay hidden. Health and therapy data stays with the person, even when the company pays.</p></div>
+    <div class="cell w3"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 01-12 0zM12 17v5"/></svg></span><div class="n">04</div></div><h3>Works with your tools</h3><p>Connects to the tools each department already uses for calendars, tasks, chat, HR and accounts. Nothing new to learn.</p></div>
+  </div>
+  <div class="row"><a class="btn bg bs" href="#page:Privacy">Read the full privacy page <span class="arr">→</span></a></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="lbl">10 / Who it's for</div>
+  <h2>Three ways in.</h2>
+  <div class="bento">
+    <div class="cell"><div class="n">01 · HR &amp; LEADERS</div><h3>See the real load</h3><p>How full every team is, people protected automatically, overload costed in rupees. Connects to the HR tools you already run.</p><div class="row"><a class="btn bp bs" href="#page:For HR">Book a demo</a></div></div>
+    <div class="cell pink"><div class="n m">02 · INDIVIDUALS &amp; FAMILIES</div><h3>Private care on web and phone</h3><p>Join on your own, pay as you go. Therapy, peer listeners, Asha at 2 a.m. and daily tools for adults, students, children with a guardian and elders.</p><div class="row"><a class="btn bg bs" href="#page:Wellness">See private care</a></div></div>
+    <div class="cell warm"><div class="n s">03 · THERAPISTS &amp; LISTENERS</div><h3>Keep the judgement, lose the paperwork</h3><p>Sessions, schedule, clients and earnings in one place, with the clinical ledger drafting notes for you to check and sign.</p><div class="row"><a class="btn bg bs" href="#page:Therapists">Become a founding therapist</a></div></div>
+  </div>
+</div></section>
+
+<section class="s-mint"><div class="wrap" style="max-width:860px">
+  <div class="lbl">11 / Questions</div>
+  <h2>Straight answers.</h2>
+  <div style="margin-top:24px">
+  <details open><summary>Is this employee monitoring?</summary><p>No. Monitoring tools watch people to make them work more. Manastej counts the work so there is less of it on people who are already full. We never see what anyone writes or says, and managers never see why someone is busy.</p></details>
+  <details><summary>Do you send surveys?</summary><p>No surveys, ever. Everything comes from meeting times, task due dates and hidden work the person chooses to count.</p></details>
+  <details><summary>Who sees what?</summary><p>You see everything about you. Your lead sees free hours for their own team only. HR sees anonymous team totals. Nobody sees your health data, therapy or journal.</p></details>
+  <details><summary>Can we start with just the wellness side?</summary><p>Yes. Many companies begin with therapy and peer listening for everyone, then switch on the workload engine once the roster is connected.</p></details>
+  <details><summary>What does it cost?</summary><p>A simple price per person per month. Book a demo for a quote for your headcount.</p></details>
+  </div>
+</div></section>
+
+<div class="band"><h2>See your organisation's real load in 20 minutes.</h2><p>Bring one department. We show you how full it is, where the hidden work sits, what it costs in rupees, and the first three fixes the AI recommends.</p><div class="row" style="justify-content:center"><a class="btn bm" href="mailto:hello@manastej.com?subject=Manastej%20demo%20request">Book a demo <span class="arr">→</span></a><a class="btn bg" href="#page:Therapists">Join as a therapist</a></div></div>
+</div>
+
+<!-- ======================= FOR HR ======================= -->
+<div class="page" data-page="For HR">
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hgrid">
+    <div>
+      <div class="lbl up">For HR, people leaders and the CFO</div>
+      <h1 class="up d1">Stop burnout before it costs you <em class="hot">people</em>.</h1>
+      <p class="lead up d2">Manastej reads real work from calendars and tasks, not surveys. It finds who is overloaded before it shows in attrition, scores VUCA per team, names the fix, and prices overload in rupees. Every employee also gets private therapy and peer listeners, included and invisible to you.</p>
+      <div class="row up d3"><a class="btn bm" href="#hr-demo">Book a 20-minute demo <span class="arr">→</span></a><a class="btn bg" href="#hr-how">See how it works</a></div>
+    </div>
+    <div class="capcard up d2" id="capcard">
+      <h4>Team capacity this week</h4>
+      <div class="sub">Example dashboard · shaded band = healthy 70–80%</div>
+      <div class="caprow"><span>Contact centre</span><div class="capbar"><i class="fl" style="--w:calc(104%/1.1)"></i></div><b style="color:var(--melon-d)">104%</b></div>
+      <div class="caprow"><span>Engineering</span><div class="capbar"><i class="fl" style="--w:calc(92%/1.1)"></i></div><b style="color:var(--melon-d)">92%</b></div>
+      <div class="caprow"><span>Operations</span><div class="capbar"><i class="nr" style="--w:calc(85%/1.1)"></i></div><b style="color:var(--sun-d)">85%</b></div>
+      <div class="caprow"><span>Sales</span><div class="capbar"><i class="ok" style="--w:calc(78%/1.1)"></i></div><b style="color:var(--t)">78%</b></div>
+      <div class="caprow"><span>HR</span><div class="capbar"><i class="ok" style="--w:calc(71%/1.1)"></i></div><b style="color:var(--t)">71%</b></div>
+      <div class="caprow"><span>Finance</span><div class="capbar"><i class="ok" style="--w:calc(64%/1.1)"></i></div><b style="color:var(--t)">64%</b></div>
+      <div class="capnote"><b>Suggested fix:</b> move 38 hours of ticket review from Contact centre to Operations, and open a hiring case if it stays over 100% for three weeks.</div>
+    </div>
+  </div>
+</section>
+
+<section id="hr-how"><div class="wrap">
+  <div class="lbl">01 / How it works</div>
+  <h2>Four steps. First numbers in about <em class="tej">two weeks</em>.</h2>
+  <div class="steps"><div class="rail"></div>
+    <div class="step"><div class="sn">01</div><div><h3>Connect the roster and calendars</h3><p>Org chart from the HR system you already use. Calendar times and head-counts only, never titles, notes or messages. No new software for employees.</p></div></div>
+    <div class="step"><div class="sn">02</div><div><h3>See the real week</h3><p>Every person's committed hours, free hours and zone: room, near the limit, or full. Hidden work like mentoring, reviews and cover counted for the first time.</p></div></div>
+    <div class="step"><div class="sn">03</div><div><h3>Get the fix, not just the chart</h3><p>VUCA scores show which teams are absorbing the most change. The AI names the move: rebalance these tasks, cut this meeting block, name one owner for this handover, open a hiring case here.</p></div></div>
+    <div class="step"><div class="sn">04</div><div><h3>Care is already there</h3><p>The moment load spikes, the people in it already have therapy, a peer listener and daily tools in their pocket. Paid by the company, invisible to it.</p></div></div>
+  </div>
+</div></section>
+
+<section class="s-mint"><div class="wrap">
+  <div class="lbl">02 / The HR workspace</div>
+  <h2>What HR, leaders and the CFO see.</h2>
+  <div class="bento">
+    <div class="cell w3 dark"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div class="n">WEEKLY</div></div><h3>Overview &amp; weekly decisions</h3><p>Each week opens with a short list: which team, how many hours, what to do. Every department on one page, compared with its own normal.</p></div>
+    <div class="cell w3 warm"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 9h12M6 4c6 0 8 2 8 5s-3 5-8 5l8 6"/></svg></span><div class="n s">CFO</div></div><h3>Load Debt &amp; cost sheet</h3><p>Overwork logged as a debt each team owes back in recovery time, priced in rupees, with a simple sheet of what overload will likely cost this year.</p></div>
+    <div class="cell"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div class="n">PLAN</div></div><h3>Team Capacity</h3><p>Each team's load and a forecast up to a year, suggested task moves, and a hiring case when a team stays full.</p></div>
+    <div class="cell"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14c2.5.5 4 2.8 4 6"/></svg></span><div class="n">ASSIGN</div></div><h3>Fair Assign</h3><p>Ranks who should take the next task by free hours, past fairness and skill fit. Nobody suggested without time before the deadline.</p></div>
+    <div class="cell"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-3 5-2"/></svg></span><div class="n">CHANGE</div></div><h3>VUCA Intelligence</h3><p>Volatility, uncertainty, complexity and ambiguity scored per team from work patterns, with a resilience score and a jump warning.</p></div>
+    <div class="cell pink"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg></span><div class="n m">TEST</div></div><h3>Impact Simulator</h3><p>Cost a new project, a moved deadline or people leaving before anyone says yes. See which teams tip over, and when.</p></div>
+    <div class="cell warm"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M16 13h2M2 10h20"/></svg></span><div class="n s">BUDGET</div></div><h3>Load Budgets</h3><p>An hours budget per team, warnings at 80% and 100%, meetings and requests priced in time and money.</p></div>
+    <div class="cell"><div class="top-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><div class="n">ASK</div></div><h3>Copilot AI &amp; Action Matrix</h3><p>Ask HR questions in plain words, answered from team-level data only. Turn each insight into an owned action with a date.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="lbl">03 / Compared with what you have now</div>
+  <h2>Why it replaces the survey.</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Annual survey + helpline</th><th class="hl">Manastej</th></tr></thead>
+    <tbody>
+    <tr><td>Signal</td><td class="old">What people remember and are willing to say</td><td class="hl">Work already happening, in hours</td></tr>
+    <tr><td>Timing</td><td class="old">Once or twice a year, read months later</td><td class="hl">Recalculated as the week changes</td></tr>
+    <tr><td>VUCA</td><td class="old">Named in a workshop, measured nowhere</td><td class="hl">Scored per team, attached to a specific fix</td></tr>
+    <tr><td>Action</td><td class="old">A report and a webinar</td><td class="hl">Task moves, a hiring case, overload costed in rupees</td></tr>
+    <tr><td>Care</td><td class="old">A number few people call</td><td class="hl">Therapy, peer listeners and an AI companion in the app</td></tr>
+    <tr><td>Trust</td><td class="old">People answer what feels safe</td><td class="hl">Nothing to answer, nothing to game</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="s-mint"><div class="wrap">
+  <div class="lbl">04 / Privacy you can check</div>
+  <h2>Rules that run in the code, not in a policy document.</h2>
+  <div class="bento">
+    <div class="cell"><div class="n">01</div><h3>Purpose lock</h3><p>Built so nobody can score or rank one person. Leaders never see individual fairness detail.</p></div>
+    <div class="cell"><div class="n">02</div><h3>Small teams hidden</h3><p>Teams under 8 stay hidden, totals included, so nobody can be picked out of an average.</p></div>
+    <div class="cell"><div class="n">03</div><h3>Consent, reversible</h3><p>Every permission is visible to the person who gave it and can be taken back at any time.</p></div>
+    <div class="cell"><div class="n">04</div><h3>Glass box</h3><p>Employees open the same team totals HR opens. No hidden data, no surprises.</p></div>
+    <div class="cell"><div class="n">05</div><h3>Every look logged</h3><p>Each HR read of team figures is recorded and can be audited.</p></div>
+    <div class="cell pink"><div class="n m">06</div><h3>No emotion AI</h3><p>No face, voice, brainwave or typing analysis. We never built it.</p></div>
+  </div>
+</div></section>
+
+<div class="band" id="hr-demo"><h2>Book a demo with one department.</h2><p>Twenty minutes. Its real load, its VUCA read and the first three AI-recommended fixes. A simple price per person per month, quoted for your headcount.</p><div class="row" style="justify-content:center"><a class="btn bm" href="mailto:hello@manastej.com?subject=Manastej%20demo%20request">Email hello@manastej.com <span class="arr">→</span></a></div></div>
+</div>
+
+<!-- ======================= WELLNESS ======================= -->
+<div class="page" data-page="Wellness">
+<section class="hero">
+  <div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap hgrid">
+    <div>
+      <div class="lbl up">The app · for everyone</div>
+      <h1 class="up d1">A private companion for your mind and your working <em class="tej">week</em>.</h1>
+      <p class="lead up d2">People under pressure rarely ask for help until it is too late. Therapy feels like a big step, wellness apps feel like homework, and most of them nag you when you miss a day. Manastej makes looking after yourself small, private and easy, and puts real help a few taps away. Your employer never sees the personal side.</p>
+      <div class="row up d3"><a class="btn bm" href="#wl-join">Join the waitlist <span class="arr">→</span></a><a class="btn bg" href="#wl-who">Is it for me?</a></div>
+    </div>
+    <div class="phonewrap up d2">
+      <div class="phone"><div class="screen">
+        <div class="hi">Good evening</div>
+        <h5>How are you, really?</h5>
+        <div class="teju"><img src="https://www.manastej.com/_next/image?url=%2Fteju%2Fteju.webp&w=640&q=75" alt="Teju, the Manastej companion" onerror="this.remove()"><p>Teju here. Thirty seconds, then I'll leave you be.</p></div>
+        <div class="q">Energy today</div>
+        <div class="scale" id="energy"><button>1</button><button>2</button><button class="on">3</button><button>4</button><button>5</button></div>
+        <div class="q">Sleep last night</div>
+        <div class="sleep"><i></i></div><div class="sleepl"><span>5 h 50 m</span><span>goal 8 h</span></div>
+        <div class="breathe"><div class="orb"></div><div><b>Breathe for 2 minutes</b><br><span style="color:#9EE7D5">Sadhana picked this for a tired evening</span></div></div>
+        <div class="garden">Your garden grew a new leaf this week.<div class="leaves"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+      </div></div>
+      <div class="toast ptoast show"><div class="dot" style="background:linear-gradient(135deg,var(--melon),#F7737F)">♥</div><div><b>Only you see this</b>Your employer never sees the personal side.</div></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="wrap">
+  <div class="lbl">01 / Someone to talk to, any time</div>
+  <h2>Pick the level that fits the moment. <em class="tej">Move up any time.</em></h2>
+  <div class="flow" data-cycle>
+    <div class="fnode"><div class="ic">AI</div><div class="n">ASHA</div><h3 style="margin-top:10px">An AI companion, any hour</h3><p>There at 2 a.m. when no therapist is free. Safety limits, a calming pause, and a handover to a real person when you need one.</p></div>
+    <div class="flink"></div>
+    <div class="fnode s"><div class="ic">♥</div><div class="n s">MANN KA DOST</div><h3 style="margin-top:10px">A trained peer listener</h3><p>Human to human, on a call right now. See who is free, save the listeners you like, move up to a clinician whenever it feels right.</p></div>
+    <div class="flink"></div>
+    <div class="fnode m"><div class="ic">Rx</div><div class="n m">HUMDARD</div><h3 style="margin-top:10px">A licensed therapist</h3><p>Video sessions booked in a few taps. Consent before any recording, a summary after, and a Healing Plan with small steps between sessions.</p></div>
+  </div>
+  <div class="flow-cap"><div class="dots"><i></i><i></i><i></i></div><span>Every level hands you up to the next when you need it</span></div>
+  <div class="bento">
+    <div class="cell w3 soft"><div class="n">SHARING</div><h3>Off unless you choose</h3><p>You decide what summary your therapist sees. Your journal and private chats are never shared. Connecting a health app is optional.</p></div>
+    <div class="cell w3 pink"><div class="n m">SAFETY FIRST</div><h3>Real help before anything else</h3><p>If anything you share suggests you are at risk, the app points you to proper professional help first, including in Hindi and Hinglish.</p></div>
+  </div>
+</div></section>
+
+<section class="s-cream"><div class="wrap">
+  <div class="lbl">02 / Every day, not only in a crisis</div>
+  <h2>Small tools that keep a hard week from becoming a hard <em class="hot">year</em>.</h2>
+  <div class="bento">
+    <div class="cell w3 dark"><div class="n">AI DOES THE WORK</div><h3>A 30-second daily tracker</h3><p>Check in on mood, energy and sleep in seconds. Over time the app turns it into simple patterns, like what lifts your energy and what drains it. Only you can see them.</p></div>
+    <div class="cell"><div class="n s">DINACHARYA</div><h3>Daily routine</h3><p>A plan for the day that adjusts to how much energy and sleep you have had, so a hard week doesn't wipe the habit.</p></div>
+    <div class="cell"><div class="n">SADHANA</div><h3>Calming practices</h3><p>Short guided breathing and grounding in 3 to 10 minutes, picked for the moment you are in.</p></div>
+    <div class="cell"><div class="n">TEJU'S GARDEN</div><h3>A garden that grows when you show up</h3><p>Your answers never score you, and missing a day doesn't punish you.</p></div>
+    <div class="cell"><div class="n">TIDEWAYS</div><h3>Short calming voyages</h3><p>A place to breathe, a place to set a worry down, and a way to reach a real person.</p></div>
+    <div class="cell"><div class="n m">JOURNAL</div><h3>A private space</h3><p>For your thoughts. Never shared, never scored, never read by anyone else.</p></div>
+    <div class="cell"><div class="n s">SCREEN HABITS</div><h3>Gentle insight</h3><p>Into your phone use, like late-night scrolling, with ideas for calmer habits.</p></div>
+    <div class="cell"><div class="n">HEALTH LINKS</div><h3>Optional</h3><p>Connect Apple Health, Health Connect or Strava so sleep and activity add to your picture. It never reaches an employer.</p></div>
+    <div class="cell"><div class="n s">AROGYA HUB</div><h3>Wellness store &amp; wallet</h3><p>Products and services in one trusted place, paid from one private wallet.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="lbl">03 / If your company uses Manastej</div>
+  <h2>Protection for your working week.</h2>
+  <ul class="ck" style="margin-top:20px">
+    <li><b>See your free hours</b> this week, and whether you are close to your limit.</li>
+    <li><b>Requests handled politely</b> when you are full, and you can undo any answer with one tap.</li>
+    <li><b>See exactly what data</b> your company holds about you, and the same team totals HR sees.</li>
+  </ul>
+  <div class="row"><a class="btn bg bs" href="#page:Home">Try the Shield demo on the home page <span class="arr">→</span></a></div>
+</div></section>
+
+<section id="wl-who" class="s-mint"><div class="wrap">
+  <div class="lbl">04 / Who it's for</div>
+  <h2>Not only employees.</h2>
+  <ul class="ck" style="margin-top:20px">
+    <li><b>Working adults</b>: through your company, or on your own, pay as you go</li>
+    <li><b>Students</b>: exam pressure, placements, moving city, being far from home</li>
+    <li><b>Children, with a guardian</b>: age-appropriate sessions booked and consented by a parent</li>
+    <li><b>Parents and caregivers</b>: the load nobody counts at home either</li>
+    <li><b>Elders</b>: simple screens, video sessions in the language they are most comfortable in</li>
+  </ul>
+  <p style="margin-top:18px;font-size:14px;font-family:var(--mono)">Sessions and notes in English, Hindi, Bengali and Tamil.</p>
+</div></section>
+
+<div class="band" id="wl-join"><h2>Most wellness apps ask you to do more. This one makes it light.</h2><p>Join the waitlist for the web app and the phone app. Tell us whether it is for you, your family or your whole team.</p><div class="row" style="justify-content:center"><a class="btn bm" href="mailto:hello@manastej.com?subject=Wellness%20waitlist">Email hello@manastej.com <span class="arr">→</span></a></div><p class="note">If you are in immediate danger, contact local emergency services.</p></div>
+</div>
+
+<!-- ======================= THERAPISTS ======================= -->
+<div class="page" data-page="Therapists">
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div class="lbl up">Manastej care network · onboarding now</div>
+    <h1 class="up d1">Become a founding therapist. Keep the judgement. Lose the <em class="tej">paperwork</em>.</h1>
+    <p class="lead up d2">We are onboarding 50+ licensed psychologists and trained peer listeners. You bring the practice. We bring the clients, the schedule, the payments and India's first AI-built clinical ledger with in-depth insights, which you check and sign. The AI never acts without you.</p>
+    <div class="row up d3"><a class="btn bm" href="#th-apply">Apply to join <span class="arr">→</span></a><a class="btn bg" href="#th-what">What you get</a></div>
+  </div>
+</section>
+
+<section class="dark-sec"><div class="wrap">
+  <div class="lbl">The session flow</div>
+  <h2>The AI drafts. You decide. Nothing moves without your signature.</h2>
+  <div class="flow" data-cycle>
+    <div class="fnode"><div class="ic">01</div><h3>Client consents</h3><p>Recording starts only after the client says yes.</p></div>
+    <div class="flink"></div>
+    <div class="fnode"><div class="ic">02</div><h3>You hold the session</h3><p>With last week's sleep and mood in view, if the client shared it.</p></div>
+    <div class="flink"></div>
+    <div class="fnode s"><div class="ic">03</div><h3>AI drafts notes</h3><p>In four languages, with key moments marked.</p></div>
+    <div class="flink"></div>
+    <div class="fnode m"><div class="ic">04</div><h3>You check &amp; sign</h3><p>Edit or remove any line. A record of what the AI did is kept.</p></div>
+    <div class="flink"></div>
+    <div class="fnode"><div class="ic">05</div><h3>Healing Plan</h3><p>Small steps appear in the client's app between sessions.</p></div>
+  </div>
+  <div class="flow-cap"><div class="dots"><i></i><i></i><i></i><i></i><i></i></div><span>Hover any step to pause</span></div>
+</div></section>
+
+<section id="th-what"><div class="wrap">
+  <div class="lbl">01 / India's first AI clinical ledger</div>
+  <h2>Your workspace, on web and phone.</h2>
+  <div class="bento">
+    <div class="cell w3 dark"><div class="n">NOTES</div><h3>AI writes the notes, you sign them</h3><p>After every session, notes and a client plan in English, Hindi, Bengali or Tamil, with key moments marked: anxiety, low mood, body tension, tiredness, trauma or crisis. Check every line, edit or remove, then sign. A record of what the AI did is always kept.</p></div>
+    <div class="cell w3"><div class="n">INSIGHTS</div><h3>In-depth insights before the session</h3><p>With your client's consent, see how they slept and felt in the week before the call: energy, mood, stress recovery, focus. Spend the session on what matters, not on catching up.</p></div>
+    <div class="cell"><div class="n">PLAN</div><h3>Healing Plan between sessions</h3><p>Agree small steps with your client and they appear in their app, so progress does not stop when the call ends.</p></div>
+    <div class="cell warm"><div class="n s">PRACTICE</div><h3>Schedule, clients and earnings</h3><p>Live availability, client list, session history, earnings and colleagues for referrals in one place. No separate admin tool.</p></div>
+    <div class="cell pink"><div class="n m">SAFETY</div><h3>Crisis words caught</h3><p>Including in Hindi and Hinglish, with the right next steps shown to you straight away.</p></div>
+    <div class="cell w3"><div class="n">CONTROL</div><h3>You stay in charge</h3><p>Recording starts only after the client consents. Nothing reaches the client until you have checked and signed it. Clients choose what summary you see; their journal and private chats are never shared.</p></div>
+    <div class="cell w3 soft"><div class="n">FOR YOU</div><h3>Your own wellbeing tools</h3><p>Listeners need support too. Every therapist and peer listener gets the same daily tracker, calming practices and AI companion as any other user.</p></div>
+  </div>
+</div></section>
+
+<section class="s-mint"><div class="wrap">
+  <div class="lbl">02 / Why join early</div>
+  <h2>What founding members get.</h2>
+  <ul class="ck" style="margin-top:20px">
+    <li>Early client flow as companies and individuals come on to the platform</li>
+    <li>A say in how the clinical ledger, consent flow and session tools work. Your feedback shapes the product.</li>
+    <li>Listed as a founding member of the Manastej care network</li>
+    <li>Clients from two directions: employees of partner companies and individuals who join on their own</li>
+    <li>Peer listeners get a session dashboard, earnings, their own tracker and a clear path to hand someone over to a clinician</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap" style="max-width:860px">
+  <div class="lbl">03 / Before you apply</div>
+  <h2>Quick answers.</h2>
+  <div style="margin-top:24px">
+  <details open><summary>Who can apply?</summary><p>Licensed psychologists, counsellors and psychotherapists practising in India, and trained peer listeners for the Mann Ka Dost network. We verify credentials before any client is matched.</p></details>
+  <details><summary>Does the AI hear a session without consent?</summary><p>No. The client is asked before any recording begins. The transcript is used only to draft your notes. You edit and sign.</p></details>
+  <details><summary>Can an employer see my client's notes?</summary><p>Never. Employers pay for session credits and see nothing about who used them or why.</p></details>
+  <details><summary>Can I keep my own private practice?</summary><p>Yes. You set your own availability and take as many or as few Manastej sessions as you want.</p></details>
+  </div>
+</div></section>
+
+<div class="band" id="th-apply"><h2>Apply to the founding cohort.</h2><p>Send your registration number, specialisations and the languages you practise in. We come back within a week.</p><div class="row" style="justify-content:center"><a class="btn bm" href="mailto:care@manastej.com?subject=Founding%20therapist%20application">Email care@manastej.com <span class="arr">→</span></a></div></div>
+</div>
+
+<!-- ======================= PRIVACY ======================= -->
+<div class="page" data-page="Privacy">
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div class="lbl up">Privacy you can check</div>
+    <h1 class="up d1">We measure the work, never the <em class="tej">person</em>.</h1>
+    <p class="lead up d2">Manastej counts the work so there is less of it on people who are already full. The rules below are enforced by the system itself, not left to a policy document. Built to align with India's DPDP Act and the EU GDPR, with no emotion recognition at work.</p>
+  </div>
+</section>
+
+<section><div class="wrap">
+  <div class="lbl">01 / Where your data flows</div>
+  <h2>Two streams. Only one ever reaches the company.</h2>
+  <div class="dflow">
+    <svg viewBox="0 0 960 320" role="img" aria-label="Data flow: work signals go through the Shield engine to you, your team lead (free hours only) and HR (totals for teams of 8+). Care data stays with you and is blocked from HR.">
+      <defs>
+        <linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#3CC4A6"/><stop offset="1" stop-color="#0E7C74"/></linearGradient>
+        <linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#F2AE38"/><stop offset="1" stop-color="#F0506A"/></linearGradient>
+      </defs>
+      <path class="pth" stroke="url(#gw)" d="M230 76 H370"/>
+      <path class="pth" stroke="#3CC4A6" d="M590 76 C660 76 660 42 730 42"/>
+      <path class="pth" stroke="#3CC4A6" d="M590 76 C660 76 660 160 730 160"/>
+      <path class="pth" stroke="#3CC4A6" d="M590 76 C665 76 655 278 730 278"/>
+      <path class="pth" stroke="url(#gc)" d="M230 244 H370"/>
+      <path class="pth" stroke="#F0506A" d="M590 244 C680 244 640 42 730 42"/>
+      <path d="M590 244 C630 244 640 270 676 274" fill="none" stroke="#C9D8D5" stroke-width="2.5" stroke-dasharray="4 6"/>
+      <g transform="translate(690 276)"><circle r="13" fill="#FFE9EC" stroke="#F0506A" stroke-width="1.5"/><path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#F0506A" stroke-width="2.2" stroke-linecap="round"/></g>
+      <g class="nd"><rect x="10" y="40" width="220" height="72" rx="16" fill="#E1F6EF" stroke="#A9DCCF"/><text class="t1" x="28" y="70">Work signals</text><text class="t2" x="28" y="92">meeting times · due dates</text></g>
+      <g class="nd"><rect x="10" y="208" width="220" height="72" rx="16" fill="#FFE9EC" stroke="#F8C7CF"/><text class="t1" x="28" y="238">Care data</text><text class="t2" x="28" y="260">therapy · journal · tracker</text></g>
+      <g class="nd"><rect x="370" y="40" width="220" height="72" rx="16" fill="#0A3B38"/><text class="t1" x="388" y="70" style="fill:#fff">Shield engine</text><text class="t2" x="388" y="92" style="fill:#9EE7D5">adds up hours, no content</text></g>
+      <g class="nd"><rect x="370" y="208" width="220" height="72" rx="16" fill="#fff" stroke="#F8C7CF"/><text class="t1" x="388" y="238">Private vault</text><text class="t2" x="388" y="260">sharing off unless you choose</text></g>
+      <g class="nd"><rect x="730" y="10" width="220" height="64" rx="16" fill="#fff" stroke="#3CC4A6" stroke-width="1.5"/><text class="t1" x="748" y="38">You</text><text class="t2" x="748" y="58">everything about you</text></g>
+      <g class="nd"><rect x="730" y="128" width="220" height="64" rx="16" fill="#fff" stroke="#DDEDE9"/><text class="t1" x="748" y="156">Team lead</text><text class="t2" x="748" y="176">free hours, own team only</text></g>
+      <g class="nd"><rect x="730" y="246" width="220" height="64" rx="16" fill="#fff" stroke="#DDEDE9"/><text class="t1" x="748" y="274">HR &amp; leaders</text><text class="t2" x="748" y="294">totals, teams of 8+</text></g>
+    </svg>
+    <div class="legend"><span><i style="background:var(--mint)"></i>Work hours, never content</span><span><i style="background:var(--melon)"></i>Personal care, yours only</span><span><i style="background:#C9D8D5"></i>Blocked by design</span></div>
+  </div>
+</div></section>
+
+<section class="s-mint"><div class="wrap">
+  <div class="lbl">02 / Who sees what</div>
+  <h2>View as.</h2>
+  <div class="tabs" data-tabs="priv"><span class="tab-ind"></span>
+    <button class="tab on" data-pane="v1">You</button><button class="tab" data-pane="v2">Team lead</button><button class="tab" data-pane="v3">HR</button><button class="tab" data-pane="v4">Leaders</button><button class="tab" data-pane="v5">Therapist</button>
+  </div>
+  <div class="pane on" id="v1"><div class="vp"><h3>Everything about you.</h3><p>Your week, your free hours, every Shield answer, your tracker, journal, chats and therapy. Plus the same team totals HR opens, and a list of exactly what the company holds about you.</p></div></div>
+  <div class="pane" id="v2"><div class="vp"><h3>Free hours for their own team only.</h3><p>Who has room this week and who is full, so work is shared fairly. Nobody can make themselves a lead.</p><div class="no">Never: why you are busy, your health, your therapy, your journal.</div></div></div>
+  <div class="pane" id="v3"><div class="vp"><h3>Anonymous totals for teams of 8 or more.</h3><p>How full each team is and where the risk sits. Wellbeing numbers join team totals only if you say yes. Every time HR looks, it is logged.</p><div class="no">Never: names, individuals, small teams, clinical answers.</div></div></div>
+  <div class="pane" id="v4"><div class="vp"><h3>How full the organisation is, and what it costs.</h3><p>Capacity, risk and overload cost across teams, and how evenly load is shared.</p><div class="no">Never: a ranking or score of any individual.</div></div></div>
+  <div class="pane" id="v5"><div class="vp"><h3>Your sessions, only with your consent.</h3><p>Sharing stays off until you choose. You decide what summary your therapist sees.</p><div class="no">Never: your journal or private chats.</div></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="lbl">03 / What we never touch</div>
+  <h2>No watching. No <em class="hot">surveys</em>.</h2>
+  <div class="chips">
+    <span class="chip">Screenshots</span><span class="chip">Webcam recordings</span><span class="chip">App or website names</span><span class="chip">Window titles</span><span class="chip">Keystrokes</span><span class="chip">Mouse movements</span><span class="chip">Message text</span><span class="chip">Meeting titles or notes</span><span class="chip">Documents</span><span class="chip">Face or voice analysis</span><span class="chip">Typing patterns</span><span class="chip">Workplace surveys</span>
+  </div>
+</div></section>
+
+<section class="s-mint"><div class="wrap">
+  <div class="lbl">04 / What we do look at</div>
+  <h2>Only what is needed to add up the work.</h2>
+  <div class="bento b4">
+    <div class="cell"><div class="n">01</div><h3>Meeting times and head-counts</h3><p>When a meeting runs and how many people are in it. Never what it is called or what was said.</p></div>
+    <div class="cell"><div class="n">02</div><h3>Task due dates</h3><p>Work spread across the days up to the deadline, so the total adds up honestly.</p></div>
+    <div class="cell"><div class="n s">03</div><h3>Hidden work you choose to count</h3><p>Mentoring, interviews, reviews and cover, added only by you, shown as hours only.</p></div>
+    <div class="cell"><div class="n m">04</div><h3>Wellbeing scores, with consent</h3><p>Only tracker scores, never clinical answers, and only inside team totals you agreed to join.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="lbl">05 / Your controls</div>
+  <h2>You stay in charge of your data.</h2>
+  <div class="bento b4">
+    <div class="cell"><div class="n">CONSENT</div><h3>Consent Manager</h3><p>See every permission you have given and take any of them back whenever you like.</p></div>
+    <div class="cell"><div class="n">RECEIPT</div><h3>Monthly data receipt</h3><p>A plain receipt every month showing what was used and what was not collected.</p></div>
+    <div class="cell warm"><div class="n s">DELETE</div><h3>Raw data deleted after 90 days</h3><p>Only anonymous team figures are kept after that.</p></div>
+    <div class="cell pink"><div class="n m">ACCOUNT</div><h3>Delete your account</h3><p>Remove your account and personal data from inside the app, without asking anyone.</p></div>
+  </div>
+  <p style="margin-top:26px;font-size:15px">Questions about data: <a href="mailto:privacy@manastej.com" style="color:var(--t);font-weight:600;border-bottom:1.5px solid var(--mint)">privacy@manastej.com</a></p>
+</div></section>
+</div>
+
+<!-- ======================= TEAM ======================= -->
+<div class="page" data-page="Team">
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div class="lbl up">Our team</div>
+    <h1 class="up d1">The people behind Manas<em class="tej">Tej</em>.</h1>
+    <p class="lead up d2">A small team of engineers, AI researchers and people-analytics practitioners building the bridge between HR tools and mental wellness, where every mind at work is seen, supported and valued.</p>
+  </div>
+</section>
+
+<section><div class="wrap"><div class="tg">
+  <div class="mem"><div class="ph"><img loading="lazy" src="https://www.manastej.com/team/daliya.webp" alt="Daliya Chakraborty"></div><div class="mi"><h3>Daliya Chakraborty</h3><div class="role">Founder &amp; CEO</div><p>Spent five years on the frontlines of Indian education and institutional systems, where she saw how traditional organisations fail the human mind. Became a self-taught systems architect and built Manastej's foundational stack with Python, Firebase and Gemini AI, from its Cognitive Flow Tracker to its clinical access architecture and billing engine. Republic Day NCC representative, Governor's Silver Medalist, and author of How I Built the Hiring Velocity Method™.</p></div></div>
+  <div class="mem"><div class="ph"><img loading="lazy" src="https://www.manastej.com/team/haresh.webp" alt="Haresh Sainaath S"></div><div class="mi"><h3>Haresh Sainaath S</h3><div class="role">Technical Lead</div><p>Bridges AI and ML studies at Sri Krishna College of Technology with production work across Rust, Tauri, Next.js, Python and LangGraph. Shipped Nexa Ride to the Apple App Store at Dendo, built voice-driven industrial automation at Tenneco, and has 27 architected builds including ReliefStream and hybrid RAG pipelines. Hacks don't scale; systems do.</p></div></div>
+  <div class="mem"><div class="ph"><img loading="lazy" src="https://www.manastej.com/team/ashwath.webp" alt="Ashwath Srinivasan"></div><div class="mi"><h3>Ashwath Srinivasan</h3><div class="role">AI &amp; ML Lead</div><p>Specialises in agentic AI, LLM fine-tuning and advanced RAG architectures. Hands-on experience at Hexaware Technologies, with expertise in LangGraph, Python and neural networks. At Manastej, he drives the intelligence powering human-centred innovation.</p></div></div>
+  <div class="mem"><div class="ph"><img loading="lazy" src="https://www.manastej.com/team/disha.webp" alt="Disha"></div><div class="mi"><h3>Disha</h3><div class="role">HR Analyst</div><p>Works at the intersection of people analytics, organisational wellbeing and technology. Led the “Jo Koi Nahi Sunta, Hum Sunte Hain” campaign on real stories of mental health and resilience. Also built PRAVAH, a real-time flood hazard alert and GIS decision-support platform, and an AI-based multilingual handwritten character recognition system.</p></div></div>
+  <div class="mem"><div class="ph"><img loading="lazy" src="https://www.manastej.com/team/vedant.webp" alt="Vedant Bhamare"></div><div class="mi"><h3>Vedant Bhamare</h3><div class="role">AI + Full Stack Engineer</div><p>Specialises in agentic AI, multi-agent systems and generative AI, with 13+ applications built from concept to deployment. His signature project, InsightGen, uses LangGraph agents and a RAG pipeline. Works across Python, FastAPI, LangChain, Next.js and MongoDB, and placed in the Top 10 of 200 teams at the ByteCamp Hackathon. At Manastej, he builds the AI workflows, backend and app experience.</p></div></div>
+  <div class="mem"><div class="ph"><img loading="lazy" src="https://www.manastej.com/team/srishti.webp" alt="Srishti Anand"></div><div class="mi"><h3>Srishti Anand</h3><div class="role">AI &amp; ML Engineer</div><p>Works on LLM training, fine-tuning and evaluation, and on VUCA AI, which reads workplace patterns for volatility, uncertainty, complexity and ambiguity. Built FinAgentX, SmartFarm AI and WanderAI. Focused on practical, explainable and dependable AI.</p></div></div>
+</div></div></section>
+
+<div class="band"><h2>We are hiring and onboarding.</h2><p>Psychologists, peer listeners and engineers who want burnout solved at the source, not measured in an annual survey.</p><div class="row" style="justify-content:center"><a class="btn bm" href="#page:Therapists">Join as a therapist <span class="arr">→</span></a><a class="btn bg" href="mailto:hello@manastej.com?subject=Careers%20at%20Manastej">Email us about careers</a></div></div>
+</div>
+
+<!-- ======================= BLOG ======================= -->
+<div class="page" data-page="Blog">
+<section class="hero">
+  <div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div class="lbl up">Stories &amp; writing</div>
+    <h1 class="up d1">Things we noticed.<br>Things worth <em class="tej">saying</em>.</h1>
+    <p class="lead up d2">Writing from the Manastej team on workplace burnout, mental wellness and the gap between HR tools and human care. Plus stories from the people who reached out.</p>
+  </div>
+</section>
+
+<section style="padding-top:40px"><div class="wrap">
+  <div class="lbl">Latest</div>
+  <div class="bi">
+    <a href="#blog-art" class="bcard feat">
+      <div class="n m" style="align-self:flex-start;background:rgba(240,80,106,.25);color:#fff">Campaign · #IWishSomeoneHadListened</div>
+      <h3>“I'm just tired” and what those three words really mean</h3>
+      <p>We started a campaign asking people to share the moment they wished someone had just sat down and listened. This is what came back.</p>
+      <div class="bmeta">Manastej team · December 2026 · 5 min read</div>
+      <span class="read">Read the story <span class="arr">→</span></span>
+    </a>
+    <div class="aside-cards">
+      <div class="bcard"><div class="n s">WORKPLACE</div><h3>Sunday scaries aren't a mindset problem</h3><p>They are what happens when nobody adds up how full your week really is. And why we keep fixing the person instead of the workload.</p><div class="bmeta">Manastej team · November 2026</div></div>
+      <div class="bcard"><div class="n">HR &amp; COST</div><h3>The meeting that cost ₹83,000 and nobody noticed</h3><p>1 hour × 9 people is 9 hours of company time. What happens when every invite shows its price first?</p><div class="bmeta">Manastej team · November 2026</div></div>
+      <div class="bcard"><div class="n m">MENTAL WELLNESS</div><h3>Your mind doesn't need another lecture. It needs understanding.</h3><p>Sometimes we are more exhausted from thinking about a problem than from actually dealing with it.</p><div class="bmeta">Manastej team · November 2026</div></div>
+    </div>
+  </div>
+</div></section>
+
+<article class="art s-cream" id="blog-art"><div class="prose">
+  <div class="art-header">
+    <div class="art-meta"><span class="n m">CAMPAIGN</span><span class="n">#IWishSomeoneHadListened</span><span class="n s">DECEMBER 2026 · 5 MIN READ</span></div>
+    <h2>“I'm just tired.” And what those three words really mean.</h2>
+    <p style="margin-top:16px;font-size:17px;line-height:1.72">We started by asking a simple question. This is what happened next.</p>
+  </div>
+  <div class="art-body">
+    <blockquote><p>“Sometimes ‘I'm just tired’ really means ‘I don't have the energy to explain what's hurting.’”</p></blockquote>
+    <p>How many times have you said "I'm fine" this week? Not because you were fine, but because nobody asked twice, and even if they had, you weren't sure where to start.</p>
+    <p>That is the gap we keep thinking about at Manastej. Not the dramatic breakdown moment. The quieter, longer stretch before it, where something is clearly wrong but the words for it haven't arrived yet, and nobody is waiting for them anyway.</p>
+    <h3>Why we started this campaign</h3>
+    <p>We are building a platform that finds burnout in the work itself, before it shows up in a resignation letter or a sick day. But the technology only matters if people feel safe enough to let it in. And right now, most people don't feel safe. They say "I'm fine" at their desks, they say "I'm just tired" at home, and they scroll past mental health posts at 2 a.m. wondering if anyone actually means it when they say they will listen.</p>
+    <p>So we decided to listen first. Not in a focus group. Not in a survey. We opened a space and said: tell us your story. No judgment. No filters. And we named it <strong>#IWishSomeoneHadListened.</strong></p>
+    <h3>What people said</h3>
+    <p>We heard from people who had been saying "I'm fine" for years. People whose managers gave them more work because they kept delivering, never knowing that delivering was taking everything they had. People who cried in a bathroom between meetings, then walked back to their desk and answered the next message within two minutes.</p>
+    <p>We heard from students who felt they had no right to be struggling because their situation looked good on paper. From parents who had no room in the schedule to notice how they were feeling. From people who reached out to a friend or a colleague who, in that moment, just needed someone to sit still and hear them, not fix them, not redirect them, just hear them.</p>
+    <blockquote><p>“In this story, ‘I'm fine’ was the answer for years. Nobody asked twice, so nobody heard what was underneath.”</p></blockquote>
+    <p>Deepika Padukone once said she had someone who noticed, at a point when she could not name what was wrong herself. That noticing changed everything for her. Most people we heard from did not have that person. They are still waiting for them.</p>
+    <h3>What "tired" is really carrying</h3>
+    <p>When someone says they are tired, they almost always mean something more specific: a week where the hidden work, the reviews, the cover for a colleague who left, the late-night messages that couldn't wait until morning, stacked up against a limit that nobody else can see. Or a sadness they have been pushing down because there hasn't been a right moment to let it up. Or both at once.</p>
+    <p>Exhaustion is not weakness. It is what happens when a person carries more than a person should carry, for long enough that they stop expecting it to be different.</p>
+    <div class="aside"><p><strong>What the numbers say.</strong> In a 2023 McKinsey Health Institute survey across 30 countries, burnout symptoms were predicted roughly seven times more by workplace demands than by any other factor. India reported some of the highest rates of reported burnout in the survey. The cause is usually the work, not the person. But the person is the one who gets the helpline number. [Source: McKinsey Health Institute, 2023]</p></div>
+    <h3>What we are doing about it</h3>
+    <p>The campaign is one part of a larger thing we are building. Manastej exists to close the gap between HR tools that assign and measure work, and care that actually reaches the person underneath the work. We measure true load from calendars and tasks. We score VUCA from real work patterns. We find the people carrying too much, and we name the fix, in rupees and in actions, so it gets done.</p>
+    <p>And alongside that, we are building a space where therapy is a few taps away, where a trained peer listener picks up the call, where an AI companion is awake at 2 a.m. for the moment nobody else is. Where you do not have to be in crisis to deserve support.</p>
+    <p>None of that matters unless people believe they will actually be heard. So we are starting there. With this campaign. With these stories. With every DM that comes in and every message that says "I didn't think anyone was asking."</p>
+    <h3>This space is for you</h3>
+    <p>If you have ever wished someone had just sat down and listened, without trying to fix you, without telling you to look on the bright side, without checking their phone halfway through, we want to hear from you.</p>
+    <p>DM us on Instagram. Write to us. Share this with the person who always says "I'm fine" and means something much harder than that. You do not have to carry it alone.</p>
+    <div class="camp-box">
+      <h4>Join the campaign</h4>
+      <p>Share your story. Spread the word. This is how it starts.</p>
+      <div class="tagrow"><span class="ht">#IWishSomeoneHadListened</span><span class="ht">#MentalHealthMatters</span><span class="ht">#emotionalwellbeing</span></div>
+      <div class="row" style="margin-top:20px"><a class="btn bm" href="https://www.instagram.com/manastej_healing/" target="_blank" rel="noopener">Follow @manastej_healing <span class="arr">→</span></a><a class="btn bg" href="mailto:hr@manastej.com?subject=My%20story%20%E2%80%94%20%23IWishSomeoneHadListened">Write to us</a></div>
+    </div>
+  </div>
+</div></article>
+
+<section><div class="wrap">
+  <div class="lbl">We are on Instagram</div>
+  <h2>Follow the conversation at <em class="hot">@manastej_healing</em></h2>
+  <p class="lead">Overthinking, anxiety and burnout, explained gently. Stories from real people. And a campaign that is listening.</p>
+  <div class="ig-bio">
+    <div class="ig-av"><img src="https://scontent-bom5-2.cdninstagram.com/v/t51.82787-19/573208527_17843589183604863_1386265333732233453_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=101&ccb=7-5&_nc_sid=669407&_nc_ohc=f4LUs8UfJfkQ7kNvwEc1aUE&_nc_ht=scontent-bom5-2.cdninstagram.com&oh=00_AQU4A8v77GtVibFbj4Azzcv0VEnIeJazgq07GnaOCDoMXA&oe=6B19A5F3" alt="@manastej_healing profile picture" onerror="this.outerHTML='<span>M</span>'"></div>
+    <div><h4>Manastej | Mental Wellness</h4><p>@manastej_healing · You don't have to carry it alone. Overthinking, anxiety &amp; burnout, explained gently. Share your story: #IWishSomeoneHadListened</p><a class="btn bg bs" href="https://www.instagram.com/manastej_healing/" target="_blank" rel="noopener">Follow on Instagram <span class="arr">→</span></a></div>
+  </div>
+  <div class="ig-grid">
+    <a class="ig-card" href="https://www.instagram.com/p/DgehgBAsPex/" target="_blank" rel="noopener"><div class="ig-img"><img loading="lazy" src="https://scontent-bom5-2.cdninstagram.com/v/t51.71878-15/942207252_1031412990008792_4330889260036495680_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=108&ccb=7-5&_nc_sid=58cdad&_nc_ohc=A3qfmvdQAX8Q7kNvwH1qD5k&_nc_ht=scontent-bom5-2.cdninstagram.com&oh=00_AQVUDa_AT7u_Xy7dGxdGo5h6tov2YZN-MDgfAVsFbtuz3g&oe=6B19A8BD" alt="I'm just tired reel" onerror="this.remove()"></div><div class="icb"><div class="n m">CAMPAIGN REEL</div><p>“Sometimes ‘I'm just tired’ really means ‘I don't have the energy to explain what's hurting.’”</p></div></a>
+    <a class="ig-card" href="https://www.instagram.com/p/DghrNelzCrh/" target="_blank" rel="noopener"><div class="ig-img"><img loading="lazy" src="https://scontent-bom5-1.cdninstagram.com/v/t51.71878-15/944272252_1171617938719047_8364508668411517569_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=101&ccb=7-5&_nc_sid=58cdad&_nc_ohc=tFaFOWWc6ucQ7kNvwHPkL37&_nc_ht=scontent-bom5-1.cdninstagram.com&oh=00_AQVmxB3OJJLkof136xUjQbXequ4TFn4dqmcyPPkNYqWXJQ&oe=6B19C5AC" alt="I'm fine reel" onerror="this.remove()"></div><div class="icb"><div class="n">REAL STORY</div><p>“In this story, ‘I'm fine’ was the answer for years. Nobody asked twice, so nobody heard what was underneath.”</p></div></a>
+    <a class="ig-card" href="https://www.instagram.com/p/DgW2tc4zgjf/" target="_blank" rel="noopener"><div class="ig-img"><img loading="lazy" src="https://scontent-bom5-1.cdninstagram.com/v/t51.71878-15/938720969_2504819710343516_4724018560740988709_n.jpg?stp=dst-jpg_e15_p360x360_tt6&_nc_cat=104&ccb=7-5&_nc_sid=58cdad&_nc_ohc=BxUIz-VRFncQ7kNvwEV68iX&_nc_ht=scontent-bom5-1.cdninstagram.com&oh=00_AQU6m7GJDOwvLtGh4e7_NLUh9W9mYT0u4OI0LOgFf9o2xw&oe=6B19CAED" alt="Sunday scaries reel" onerror="this.remove()"></div><div class="icb"><div class="n s">WORKPLACE</div><p>“Dreading Monday? It's not you. It's your workload. Sunday scaries aren't a mindset problem.”</p></div></a>
+  </div>
+  <div style="text-align:center;margin-top:30px"><a class="btn bg" href="https://www.instagram.com/manastej_healing/" target="_blank" rel="noopener">See all posts on Instagram <span class="arr">→</span></a></div>
+</div></section>
+
+<div class="band"><h2>Help us spread the word.</h2><p>Share the campaign. DM us your story. Send this to the person who always says "I'm fine." You don't have to carry it alone, and neither do they.</p><div class="row" style="justify-content:center"><a class="btn bm" href="https://www.instagram.com/manastej_healing/" target="_blank" rel="noopener">Follow @manastej_healing <span class="arr">→</span></a><a class="btn bg" href="mailto:hr@manastej.com?subject=My%20story%20%E2%80%94%20%23IWishSomeoneHadListened">Share your story</a></div></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a class="brand" href="#page:Home" style="color:#fff"><img src="https://www.manastej.com/_next/image?url=%2Fmanastej-mark.webp&w=256&q=90" alt="Manastej" style="filter:brightness(0) invert(1)">Manas<em style="color:var(--mint);font-style:italic">Tej</em></a><p style="color:#8FC0B8;margin-top:12px;max-width:34ch">Fair work, private care, and the numbers to prove it.</p></div>
+    <div class="fl"><h4>Platform</h4><a href="#page:For HR">For HR &amp; leaders</a><a href="#page:Wellness">Mental wellness app</a><a href="#page:Therapists">For therapists</a></div>
+    <div class="fl"><h4>Company</h4><a href="#page:Team">Our team</a><a href="#page:Blog">Blog &amp; stories</a><a href="#page:Privacy">Privacy</a><a href="https://www.instagram.com/manastej_healing/" target="_blank" rel="noopener">Instagram</a><a href="mailto:hello@manastej.com">Contact</a></div>
+    <div class="fl"><h4>Get started</h4><a href="mailto:hello@manastej.com?subject=Demo">Book a demo</a><a href="#wl-join">Join the waitlist</a><a href="#th-apply">Founding therapist</a></div>
+  </div>
+  <div class="fb"><span>© 2026 Manastej · Made in India</span><span>DPDP &amp; GDPR aligned · No emotion recognition at work</span></div>
+</div></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pages = [].slice.call(document.querySelectorAll('.page'));
+  var titles = {'Home':'Manastej | Fair work, private care, and the numbers to prove it','For HR':'Stop burnout before it costs you people | Manastej for HR','Wellness':'A private companion for your mind | Manastej app','Therapists':'Become a founding therapist | Manastej','Privacy':'Privacy you can check | Manastej','Team':'The people behind Manastej','Blog':'Stories & Writing | Manastej'};
+  var current = null;
+
+  /* ---------- router ---------- */
+  function show(name){
+    if(current === name) return false;
+    pages.forEach(function(p){ p.classList.toggle('on', p.dataset.page === name); });
+    document.querySelectorAll('[data-nav]').forEach(function(a){ a.classList.toggle('act', a.dataset.nav === name); });
+    document.title = titles[name] || titles.Home;
+    current = name;
+    if(name === 'Home' && window.playWeek) playWeek();
+    var pg = document.querySelector('.page.on');
+    if(pg){ pg.querySelectorAll('.tabs').forEach(placeInd); }
+    return true;
+  }
+  function route(){
+    var h = decodeURIComponent(location.hash.slice(1));
+    var name = 'Home', target = null;
+    if(h.indexOf('page:') === 0){ name = h.slice(5); if(!titles[name]) name = 'Home'; }
+    else if(h){ target = document.getElementById(h); if(target){ var p = target.closest('.page'); if(p) name = p.dataset.page; } }
+    var changed = show(name);
+    document.getElementById('mob').classList.remove('open');
+    if(target){ requestAnimationFrame(function(){ target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }); }
+    else if(changed || h.indexOf('page:') === 0){ window.scrollTo({top:0, behavior: changed ? 'auto' : 'smooth'}); }
+  }
+  addEventListener('hashchange', route);
+
+  /* ---------- mobile menu ---------- */
+  document.getElementById('burger').addEventListener('click', function(){
+    var m = document.getElementById('mob'); var o = m.classList.toggle('open'); this.setAttribute('aria-expanded', o);
+  });
+
+  /* ---------- header + progress ---------- */
+  var hdr = document.getElementById('hdr'), prog = document.getElementById('prog');
+  function onScroll(){
+    var y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    hdr.classList.toggle('scrolled', y > 8);
+    prog.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    document.querySelectorAll('.page.on .steps').forEach(function(s){
+      var r = s.getBoundingClientRect(), rail = s.querySelector('.rail');
+      var p = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / (r.height - 40)));
+      rail.style.height = (p * (r.height - 40)) + 'px';
+    });
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---------- tabs with sliding indicator ---------- */
+  function placeInd(tabs){
+    var on = tabs.querySelector('.tab.on'), ind = tabs.querySelector('.tab-ind');
+    if(on && ind && on.offsetWidth){ ind.style.left = on.offsetLeft + 'px'; ind.style.width = on.offsetWidth + 'px'; ind.style.top = on.offsetTop + 'px'; ind.style.height = on.offsetHeight + 'px'; }
+  }
+  document.querySelectorAll('.tabs').forEach(function(tabs){
+    tabs.addEventListener('click', function(e){
+      var b = e.target.closest('.tab'); if(!b) return;
+      var sec = tabs.parentNode;
+      tabs.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t === b); });
+      sec.querySelectorAll('.pane').forEach(function(p){ p.classList.toggle('on', p.id === b.dataset.pane); });
+      placeInd(tabs);
+    });
+  });
+  addEventListener('resize', function(){ document.querySelectorAll('.page.on .tabs').forEach(placeInd); });
+
+  /* ---------- spotlight on cards ---------- */
+  document.addEventListener('pointermove', function(e){
+    var c = e.target.closest && e.target.closest('.cell'); if(!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); if(en.target.dataset.count !== undefined) countUp(en.target); } });
+  }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('section:not(.hero) h2, section:not(.hero) .lead, section:not(.hero) > .wrap > .lbl, .cell, .fnode, .step, .mem, .panel, .dflow, .tbl, details, .ck li, .chip, .band > *, .bcard, .ig-card, .ig-bio, .art-body > *').forEach(function(el){
+    el.classList.add('rv');
+    var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
+    if(el.matches('.cell,.fnode,.mem,.chip,.ck li,details,.bcard,.ig-card')) el.style.setProperty('--dl', Math.min(sib, 8) * 0.06 + 's');
+    io.observe(el);
+  });
+  document.querySelectorAll('[data-count], #capcard').forEach(function(el){ io.observe(el); });
+
+  /* ---------- hero week board ---------- */
+  var board = document.getElementById('board'), thu = document.getElementById('thu'), fri = document.getElementById('fri');
+  var wkTotal = document.getElementById('wk-total'), wkZone = document.getElementById('wk-zone');
+  var tA = document.getElementById('tA'), tB = document.getElementById('tB'), tC = document.getElementById('tC');
+  var timers = [];
+  function later(fn, t){ timers.push(setTimeout(fn, reduce ? 0 : t)); }
+  window.playWeek = function(){
+    timers.forEach(clearTimeout); timers = [];
+    board.querySelectorAll('.req').forEach(function(r){ r.remove(); });
+    [tA, tB, tC].forEach(function(t){ t.classList.remove('show'); });
+    thu.classList.remove('over');
+    wkTotal.textContent = '32 h committed of a 40 h limit';
+    wkZone.className = 'zone z-near'; wkZone.textContent = 'Near the limit';
+    var blks = [].slice.call(board.querySelectorAll('.blk'));
+    blks.forEach(function(b){ b.style.transitionDelay = '0s'; });
+    board.classList.add('pre'); void board.offsetWidth;
+    blks.forEach(function(b, i){ b.style.transitionDelay = reduce ? '0s' : (Math.floor(i / 3) * .1 + (i % 3) * .06 + .5) + 's'; });
+    board.classList.remove('pre');
+    later(function(){ tC.classList.add('show'); }, 1500);
+    var req = document.createElement('div'); req.className = 'blk req'; req.style.setProperty('--h', 3); req.textContent = 'New 3 h';
+    later(function(){ req.style.transitionDelay = '0s'; thu.appendChild(req); thu.classList.add('over'); tA.classList.add('show');
+      wkTotal.textContent = '35 h committed, Thursday at 10 h'; wkZone.className = 'zone z-full'; wkZone.textContent = 'Thursday full'; }, 2800);
+    later(function(){ thu.classList.remove('over'); req.classList.add('ok'); req.textContent = 'Moved'; fri.appendChild(req); tB.classList.add('show');
+      wkTotal.textContent = '35 h committed, every day under the limit'; wkZone.className = 'zone z-room'; wkZone.textContent = 'Protected'; }, 4800);
+  };
+  document.getElementById('replay').addEventListener('click', playWeek);
+
+  /* ---------- phone energy scale ---------- */
+  var en = document.getElementById('energy');
+  if(en) en.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; en.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); }); });
+  function countUp(el){
+    var to = +el.dataset.count, from = el.dataset.from ? +el.dataset.from : 0, t0 = null, d = 1400;
+    if(reduce){ el.textContent = to; return; }
+    function f(t){ if(!t0) t0 = t; var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if(k < 1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  }
+
+  /* ---------- auto-cycling flows ---------- */
+  document.querySelectorAll('.flow[data-cycle]').forEach(function(flow){
+    var nodes = [].slice.call(flow.querySelectorAll('.fnode'));
+    var cap = flow.nextElementSibling, dots = cap && cap.classList.contains('flow-cap') ? [].slice.call(cap.querySelectorAll('.dots i')) : [];
+    var i = 0, paused = false;
+    function set(k){ nodes.forEach(function(n, j){ n.classList.toggle('on', j === k); }); dots.forEach(function(d, j){ d.classList.toggle('on', j === k); }); }
+    set(0);
+    nodes.forEach(function(n, j){
+      n.addEventListener('mouseenter', function(){ paused = true; i = j; set(j); });
+      n.addEventListener('mouseleave', function(){ paused = false; });
+    });
+    if(!reduce) setInterval(function(){ if(paused || !flow.offsetParent) return; i = (i + 1) % nodes.length; set(i); }, 2000);
+  });
+
+  /* ---------- My Shield simulator ---------- */
+  var CAP = 40, START = 22, REQ = 6, hrs = START, hist = [], busy = false;
+  var fEl = document.getElementById('sh-f'), hEl = document.getElementById('sh-h'), zEl = document.getElementById('sh-z'), oEl = document.getElementById('sh-o');
+  var steps = [].slice.call(document.querySelectorAll('#sh-steps li'));
+  function zone(h){ var p = h / CAP; return p <= .7 ? 'room' : p <= .85 ? 'near' : 'full'; }
+  function paint(){
+    var z = zone(hrs);
+    fEl.style.width = (hrs / CAP * 100) + '%';
+    fEl.className = 'mfill' + (z === 'room' ? '' : ' ' + z);
+    hEl.textContent = hrs;
+    zEl.className = 'zone z-' + z;
+    zEl.textContent = z === 'room' ? 'Room' : z === 'near' ? 'Near the limit' : 'Full';
+  }
+  function say(html, cls){ oEl.className = 'outcome ' + (cls || '') ; void oEl.offsetWidth; oEl.classList.add('pop'); oEl.innerHTML = html; }
+  function lightSteps(done){
+    steps.forEach(function(s){ s.classList.remove('on'); });
+    if(reduce){ steps.forEach(function(s){ s.classList.add('on'); }); done(); return; }
+    steps.forEach(function(s, k){ setTimeout(function(){ s.classList.add('on'); if(k === 2) done(); }, k * 420); });
+  }
+  document.getElementById('sh-add').addEventListener('click', function(){
+    if(busy) return; busy = true;
+    lightSteps(function(){
+      busy = false;
+      var next = hrs + REQ, z = zone(next);
+      if(z === 'room'){ hist.push(REQ); hrs = next; paint(); say('<b>Accepted.</b> You still have ' + (CAP * .8 - hrs) + ' healthy hours left this week.', ''); }
+      else if(z === 'near'){ hist.push(REQ); hrs = next; paint(); say('<b>Accepted, with a heads-up.</b> You are now at ' + Math.round(hrs / CAP * 100) + '%. Your lead sees you are close to full, but not why.', 'near'); }
+      else { hist.push(0); say('<b>Held, kindly.</b> The asker sees: “This week is full. A teammate has 9 free hours, or this can start Monday.” One tap undoes it.', 'full'); }
+    });
+  });
+  document.getElementById('sh-undo').addEventListener('click', function(){
+    if(!hist.length){ say('Nothing to undo yet.', zone(hrs) === 'room' ? '' : zone(hrs)); return; }
+    hrs -= hist.pop(); paint(); say('<b>Undone.</b> Your last answer was reversed with one tap.', zone(hrs) === 'room' ? '' : zone(hrs));
+  });
+  document.getElementById('sh-reset').addEventListener('click', function(){
+    hrs = START; hist = []; paint(); steps.forEach(function(s){ s.classList.remove('on'); });
+    say('Your week has room. Press <b>New request</b> to see what Shield does.', '');
+  });
+  paint();
+
+  route(); onScroll();
+})();
+</script>
+</body>
+</html>

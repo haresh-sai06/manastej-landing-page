@@ -1,26 +1,17 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/content";
-import { Page } from "@/components/subpage/PageFrame";
-import { Masthead } from "@/components/subpage/therapists/Masthead";
-import { SignatureReport } from "@/components/subpage/therapists/SignatureReport";
-import { Spreads } from "@/components/subpage/therapists/Spreads";
-import { Transcript } from "@/components/subpage/therapists/Transcript";
+import { Site } from "@/components/Site";
+import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: seo.therapists.title,
   description: seo.therapists.description,
   alternates: { canonical: "/therapists" },
+  openGraph: {
+    title: seo.therapists.title,
+    description: seo.therapists.description,
+  },
 };
 
-export default function TherapistsPage() {
-  return (
-    <Page>
-      <Masthead />
-      <div className="relative bg-cream text-ink scheme-light">
-        <Transcript />
-        <SignatureReport />
-        <Spreads />
-      </div>
-    </Page>
-  );
+export default function Page() {
+  return <Site page="Therapists" />;
 }

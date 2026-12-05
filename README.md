@@ -1,8 +1,8 @@
-# Manastej: redesign concept
+# Manastej website
 
-A premium, motion-rich redesign concept for [manastej.com](https://manastej.com), built with Next.js 15 (App Router), Tailwind CSS v4, GSAP ScrollTrigger and Lenis.
+The public marketing site for [manastej.com](https://www.manastej.com).
 
-All copy comes from the current manastej.com. See [`DESIGN.md`](./DESIGN.md) for the concept, inspirations, motion system and open TODOs.
+This branch ports the design from [`manastej/Manastej-website-new`](https://github.com/manastej/Manastej-website-new) (`index.html`) into this Next.js app so existing URLs, sitemap, robots and metadata still work. The quieter `planner-redesign.html` is kept for reference in `docs/source/` and is not shipped.
 
 ```bash
 npm install
@@ -10,6 +10,15 @@ npm run dev     # http://localhost:3000
 npm run build && npm start
 ```
 
-Screenshots (desktop, mobile and reduced-motion) are in [`screenshots/`](./screenshots).
+| Path | Page in the source design |
+| --- | --- |
+| `/` | Home |
+| `/for-teams` | For HR |
+| `/individuals` | Mental wellness |
+| `/therapists` | For therapists |
+| `/privacy` | Privacy |
+| `/team` | Team |
+| `/blog` | Blog (new) |
+| `/features` | Redirects to `/` (no Features page in the new design) |
 
-> Unofficial redesign concept by Haresh Sainaath S. Manastej name, logo and copy belong to Manastej.
+CTAs still use `mailto:hello@manastej.com` (demo, sign in, waitlist) and `mailto:care@manastej.com` (founding therapist).

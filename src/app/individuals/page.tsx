@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/content";
-import { Page } from "@/components/subpage/PageFrame";
-import { IndividualsExperience } from "@/components/subpage/individuals/TidewaysHero";
+import { Site } from "@/components/Site";
+import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: seo.individuals.title,
   description: seo.individuals.description,
   alternates: { canonical: "/individuals" },
+  openGraph: {
+    title: seo.individuals.title,
+    description: seo.individuals.description,
+  },
 };
 
-export default function IndividualsPage() {
-  return (
-    <Page>
-      <IndividualsExperience />
-    </Page>
-  );
+export default function Page() {
+  return <Site page="Wellness" />;
 }

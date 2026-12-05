@@ -1,10 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Instrument_Serif } from "next/font/google";
-import { seo } from "@/lib/content";
+import { DM_Mono, Fraunces, Inter } from "next/font/google";
 import "./globals.css";
+import { seo } from "@/lib/seo";
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
-const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -20,21 +27,12 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#051311" };
+export const viewport: Viewport = { themeColor: "#FFFAF4" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${instrument.variable}`}>
-      <head>
-        {/* Hide hero intro elements only when JS + motion are available (avoids invisible content without JS). */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.remove('js-motion')},4000)}",
-          }}
-        />
-      </head>
-      <body className="grain">{children}</body>
+    <html lang="en" className={`${inter.variable} ${fraunces.variable} ${dmMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

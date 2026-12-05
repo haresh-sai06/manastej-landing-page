@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/content";
-import { Page } from "@/components/subpage/PageFrame";
-import { PressureStage } from "@/components/subpage/forteams/PressureStage";
-import { WhoSees } from "@/components/subpage/forteams/WhoSees";
-import { RoleSwitcher } from "@/components/subpage/privacy/RoleSwitcher";
+import { Site } from "@/components/Site";
+import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: seo.forTeams.title,
   description: seo.forTeams.description,
   alternates: { canonical: "/for-teams" },
+  openGraph: {
+    title: seo.forTeams.title,
+    description: seo.forTeams.description,
+  },
 };
 
-export default function ForTeamsPage() {
-  return (
-    <Page>
-      <PressureStage />
-      <WhoSees />
-      <RoleSwitcher />
-    </Page>
-  );
+export default function Page() {
+  return <Site page="For HR" />;
 }
