@@ -112,7 +112,15 @@ header {
   -webkit-backdrop-filter: blur(12px);
 }
 header.scrolled { border-bottom-color: var(--line); }
-.nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
+.nav-bar {
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  gap: 24px;
+}
 .brand {
   display: flex;
   align-items: center;
@@ -124,12 +132,22 @@ header.scrolled { border-bottom-color: var(--line); }
   font-weight: 600;
 }
 .brand img { height: 40px; width: 40px; border-radius: 10px; object-fit: cover; }
-.links { display: flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 500; color: var(--body); }
-.links a { padding: 8px 10px; border-radius: 8px; }
+.links {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 32px;
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--body);
+}
+.links a { padding: 8px 4px; border-radius: 8px; white-space: nowrap; }
 .links a:hover { color: var(--ink); background: var(--teal-50); }
 .links a.act { color: var(--ink); background: var(--teal-100); }
-.links .signin { font-weight: 500; font-size: 14px; color: var(--teal-700); margin-left: 6px; }
-.links .btn { margin-left: 6px; }
+.nav-cta { display: flex; align-items: center; flex-wrap: nowrap; gap: 16px; margin-left: 8px; }
+.links .signin { font-weight: 500; font-size: 14px; color: var(--teal-700); }
+.links .btn { margin-left: 0; padding: 9px 16px; }
 .burger { display: none; background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; cursor: pointer; }
 .mob { display: none; border-top: 1px solid var(--line); background: var(--white); padding: 8px 24px 18px; }
 .mob.open { display: block; }
@@ -218,12 +236,13 @@ section { padding: 88px 0; position: relative; }
 .hero-inner { width: 100%; max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
 .hero-copy { width: 56%; max-width: 690px; text-align: left; }
 .hero-home h1 {
-  font-size: clamp(43px, 4.25vw, 66px);
+  font-size: clamp(40px, 3.7vw, 53px);
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.03em;
-  max-width: 680px;
+  letter-spacing: -0.034em;
+  max-width: 100%;
   margin: 0 0 23px;
+  text-wrap: wrap;
 }
 .hero-home .sub {
   font-size: 18px;
