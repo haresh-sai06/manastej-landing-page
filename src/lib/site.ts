@@ -108,16 +108,6 @@ export function initSite(page: SitePage): () => void {
   const onResize = () => document.querySelectorAll(".page.on .tabs").forEach(placeInd);
   on(window, "resize", onResize);
 
-  const onPointer = (e: Event) => {
-    const ev = e as PointerEvent;
-    const c = (ev.target as HTMLElement | null)?.closest<HTMLElement>(".cell");
-    if (!c) return;
-    const r = c.getBoundingClientRect();
-    c.style.setProperty("--mx", ev.clientX - r.left + "px");
-    c.style.setProperty("--my", ev.clientY - r.top + "px");
-  };
-  on(document, "pointermove", onPointer);
-
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((en) => {
@@ -164,13 +154,16 @@ export function initSite(page: SitePage): () => void {
 
   function countUp(el: HTMLElement) {
     const to = Number(el.dataset.count);
-    const from = el.dataset.from ? Number(el.dataset.from) : 0;
-    let t0: number | null = null;
-    const d = 1400;
-    if (reduce) {
+    const hasFrom = el.dataset.from !== undefined && el.dataset.from !== "";
+    const from = hasFrom ? Number(el.dataset.from) : to;
+    // Markup already shows the final value. Only animate an explicit start
+    // (the surveys 12→0). Counting 70 and 80 up from 0 would flash 0–0%.
+    if (reduce || !hasFrom || from === to || Number.isNaN(to) || Number.isNaN(from)) {
       el.textContent = String(to);
       return;
     }
+    let t0: number | null = null;
+    const d = 1400;
     const f = (t: number) => {
       if (t0 === null) t0 = t;
       const k = Math.min(1, (t - t0) / d);

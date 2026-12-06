@@ -45,7 +45,7 @@ export function Site({ page }: { page: SitePage }) {
             </a>
           </nav>
           <button type="button" className="burger" id="burger" aria-label="Menu" aria-expanded="false">
-            <svg width="20" height="14" fill="none" stroke="#0E2A28" strokeWidth="2">
+            <svg width="20" height="14" fill="none" stroke="#122C2A" strokeWidth="2">
               <path d="M0 1h20M0 7h20M0 13h20" />
             </svg>
           </button>
@@ -57,6 +57,9 @@ export function Site({ page }: { page: SitePage }) {
             </Link>
           ))}
           <a href="mailto:info@manastej.com">Sign in</a>
+          <a className="btn bp" href={DEMO_HREF}>
+            Book a demo
+          </a>
         </div>
       </header>
       <main dangerouslySetInnerHTML={{ __html: PAGE_HTML[page] }} />
