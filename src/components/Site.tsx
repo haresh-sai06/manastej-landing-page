@@ -25,27 +25,29 @@ export function Site({ page }: { page: SitePage }) {
     <>
       <div id="prog" />
       <header id="hdr">
-        <div className="wrap nav">
+        <div className="nav-bar">
           <Link className="brand" href="/" aria-label="Manastej home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/logo.webp" alt="Manastej logo" width={40} height={40} />
             Manas<em className="tej">Tej</em>
           </Link>
-          <nav className="links">
+          <nav className="links" aria-label="Primary">
             {NAV.map((item) => (
               <Link key={item.page} href={item.href} data-nav={item.page} className={page === item.page ? "act" : undefined}>
                 {item.label}
               </Link>
             ))}
-            <a className="signin" href="mailto:info@manastej.com">
-              Sign in
-            </a>
-            <a className="btn bm bs" href={DEMO_HREF}>
-              Book a demo <span className="arr">→</span>
-            </a>
+            <div className="nav-cta">
+              <a className="signin" href="mailto:info@manastej.com">
+                Sign in
+              </a>
+              <a className="btn bm bs" href={DEMO_HREF}>
+                Book a demo <span className="arr">→</span>
+              </a>
+            </div>
           </nav>
           <button type="button" className="burger" id="burger" aria-label="Menu" aria-expanded="false">
-            <svg width="20" height="14" fill="none" stroke="#0E2A28" strokeWidth="2">
+            <svg width="20" height="14" fill="none" stroke="#122C2A" strokeWidth="2">
               <path d="M0 1h20M0 7h20M0 13h20" />
             </svg>
           </button>
@@ -57,6 +59,9 @@ export function Site({ page }: { page: SitePage }) {
             </Link>
           ))}
           <a href="mailto:info@manastej.com">Sign in</a>
+          <a className="btn bp" href={DEMO_HREF}>
+            Book a demo
+          </a>
         </div>
       </header>
       <main dangerouslySetInnerHTML={{ __html: PAGE_HTML[page] }} />
