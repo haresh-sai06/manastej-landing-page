@@ -228,7 +228,7 @@ section { padding: 88px 0; position: relative; }
 .hero-intro {
   width: min(1280px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 36px 0 28px;
+  padding: 28px 0 20px;
 }
 .hero-home h1 {
   font-size: clamp(46px, 4.3vw, 62px);
@@ -236,21 +236,72 @@ section { padding: 88px 0; position: relative; }
   line-height: 1.06;
   letter-spacing: -0.034em;
   max-width: 22ch;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   text-wrap: balance;
 }
-.hero-home .sub {
+.hero-home .hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 65ch;
+  margin: 0 0 20px;
   font-size: 18px;
-  line-height: 1.55;
-  color: var(--body);
-  max-width: 46em;
-  margin: 0 0 22px;
+  line-height: 1.6;
+}
+.hero-home .hero-copy p {
+  max-width: none;
+  margin: 0;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 400;
+  line-height: inherit;
+  text-wrap: pretty;
+}
+.hero-home .hero-problem { color: var(--muted); }
+.hero-home .hero-answer { color: var(--ink); }
+.hero-home .hero-foot {
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
 .hero-home .hero-ctas {
   display: flex;
   flex-wrap: nowrap;
   gap: 12px;
   margin-top: 0;
+}
+.hero-home .hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+  padding: 2px 0 2px 28px;
+  border-left: 1px solid var(--teal-300);
+}
+.hero-home .hero-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.hero-home .hero-stats dt,
+.hero-home .hero-stats dd { margin: 0; }
+.hero-home .hero-stats dt {
+  font-family: var(--font-fraunces), Fraunces, Georgia, serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.hero-home .hero-stats dd {
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.35;
+  color: var(--body);
 }
 .hero-home .hero-ctas .btn {
   min-height: 52px;
@@ -1035,16 +1086,29 @@ footer .fl small { color: var(--muted); }
   .cell { grid-column: span 3; }
 }
 @media (max-width: 900px) {
-  .hero-intro { padding: 28px 0 24px; }
+  .hero-intro { padding: 24px 0 20px; }
   .hero-home h1 {
     font-size: 36px;
     letter-spacing: -0.02em;
     margin-bottom: 14px;
     max-width: none;
   }
-  .hero-home .sub { font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+  .hero-home .hero-copy { margin-bottom: 18px; max-width: none; font-size: 16.5px; }
+  .hero-home .hero-copy p { font-size: inherit; line-height: 1.6; max-width: none; }
+  .hero-home .hero-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
   .hero-home .hero-ctas { display: grid; grid-template-columns: 1fr; gap: 12px; }
   .hero-home .hero-ctas .btn { width: 100%; min-height: 52px; white-space: normal; }
+  .hero-home .hero-stats {
+    border-left: 0;
+    border-top: 1px solid var(--teal-300);
+    padding: 16px 0 0;
+    gap: 24px;
+  }
+  .hero-home .hero-stats dt { font-size: 32px; }
   .hero-audiences { padding: 22px 0 32px; }
   .audience-grid { grid-template-columns: 1fr; gap: 22px; }
   .audience-card img { height: 220px; }
