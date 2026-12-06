@@ -38,9 +38,6 @@ export function Site({ page }: { page: SitePage }) {
               </Link>
             ))}
             <div className="nav-cta">
-              <a className="signin" href="mailto:info@manastej.com">
-                Sign in
-              </a>
               <a className="btn bm bs" href={DEMO_HREF}>
                 Book a demo <span className="arr">→</span>
               </a>
@@ -58,7 +55,6 @@ export function Site({ page }: { page: SitePage }) {
               {item.label}
             </Link>
           ))}
-          <a href="mailto:info@manastej.com">Sign in</a>
           <a className="btn bp" href={DEMO_HREF}>
             Book a demo
           </a>
