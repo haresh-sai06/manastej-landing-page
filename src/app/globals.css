@@ -355,8 +355,8 @@ section { padding: 88px 0; position: relative; }
 .audience-card:hover img { border-color: var(--teal-700); }
 .audience-card:hover h2 { color: var(--teal-800); }
 .ph-emp { object-position: 48% 32%; }
-.ph-hr { object-position: 50% 46%; }
-.ph-th { object-position: 50% 72%; }
+.ph-hr { object-position: 50% 50%; }
+.ph-th { object-position: 50% 50%; }
 .trust {
   display: inline-flex;
   align-items: center;
