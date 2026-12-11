@@ -679,7 +679,7 @@ details[open] summary::after { transform: rotate(45deg); }
 details p { margin-top: 10px; font-size: 15px; }
 
 /* team */
-.tg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 820px; margin-inline: auto; }
 .mem { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); }
 .mem:hover { box-shadow: var(--sh-2); border-color: var(--teal-200); }
 .ph { height: 310px; background: var(--teal-50); overflow: hidden; }
