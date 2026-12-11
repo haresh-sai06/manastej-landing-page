@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Fraunces, Inter } from "next/font/google";
+import { DM_Mono, Fraunces, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { jsonLd, seo } from "@/lib/seo";
 
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",
@@ -48,7 +48,7 @@ export const viewport: Viewport = { themeColor: "#F3FAF8" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${fraunces.variable} ${dmMono.variable}`}>
+    <html lang="en-IN" className={`${hanken.variable} ${fraunces.variable} ${dmMono.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{

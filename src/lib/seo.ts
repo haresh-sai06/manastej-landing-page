@@ -31,6 +31,16 @@ export const seo: Record<SitePage, { title: string; description: string }> = {
     description:
       "Writing from the Manastej team on workplace burnout, anxiety, overthinking and the gap between HR tools and human care. Plus stories from our listening campaign.",
   },
+  Article: {
+    title: "“I'm Just Tired”: What Those Three Words Really Mean | Manastej",
+    description:
+      "The story behind the #IWishSomeoneHadListened campaign, and why the hardest things people carry are rarely said out loud.",
+  },
+  App: {
+    title: "Manastej App Features | Life Kit, Therapy & Daily Tools",
+    description:
+      "Every feature of the Manastej app: Life Kit for early warning and daily balance, Asha, Mann Ka Dost, Humdard, Teju's garden, and your privacy controls.",
+  },
 };
 
 export const jsonLd = {
