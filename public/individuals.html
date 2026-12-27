@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mental wellness | Manastej</title>
+<meta name="description" content="Daily habits, early warning signs, peer listeners and licensed therapists in one private app from Manastej.">
+<meta name="theme-color" content="#c2ebe4">
+<link rel="icon" type="image/webp" sizes="32x32" href="assets/favicon-32.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500..600;1,6..72,500..600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="individuals">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icon set, referenced with <use> -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="i-arrow"><path d="M4 12h15M13 6l6 6-6 6"/></g>
+    <g id="i-plus"><circle cx="12" cy="12" r="9"/><path d="M12 8.5v7M8.5 12h7"/></g>
+    <g id="i-play"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.8v6.4l5-3.2z" fill="currentColor"/></g>
+    <g id="i-chevron"><path d="m6 9 6 6 6-6"/></g>
+    <g id="i-close"><path d="M6 6l12 12M18 6 6 18"/></g>
+    <g id="i-box"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.400z"/><path d="m4 7.4 8 4.6 8-4.600M12 12v9.2"/></g>
+    <g id="i-chart"><path d="M4 4v16h16"/><path d="m7.5 14.5 4-4 3 2.5 5-6M15.5 7h4v4"/></g>
+    <g id="i-calendar"><rect x="4" y="5" width="16" height="15.5" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></g>
+    <g id="i-brain"><path d="M12 5.500v13M12 5.500A2.6 2.6 0 0 0 7 6.300a3 3 0 0 0-2.3 4.2 3 3 0 0 0 .5 5A2.9 2.9 0 0 0 8 19.300a2.5 2.5 0 0 0 4-.8M12 5.500a2.6 2.6 0 0 1 5 .8 3 3 0 0 1 2.3 4.2 3 3 0 0 1-.5 5 2.9 2.9 0 0 1-2.8 3.8 2.5 2.5 0 0 1-4-.8M8.5 10v4M15.5 10v4"/></g>
+    <g id="i-layers"><path d="m12 3.5 8 4-8 4-8-4zM4 12l8 4 8-4M4 16.300l8 4 8-4"/></g>
+    <g id="i-cloud"><path d="M7 18.500a4.3 4.3 0 0 1-.4-8.6 5.7 5.7 0 0 1 11-.3 4.5 4.5 0 0 1-.4 8.900z"/></g>
+    <g id="i-leaf"><path d="M20 4c-8-.5-13 2.5-13 8.5 0 1.7.5 3 1.3 4 5.2 1 11.7-2.5 11.7-12.500zM4 20c2-5 5.5-8.5 10-10.5"/><path d="M7 12.500c-1.8 0-3 .8-3.5 2.5"/></g>
+    <g id="i-bag"><path d="M5 8h14l-1 12H6zM8.5 8a3.5 3.5 0 0 1 7 0M9 12.500a3 3 0 0 0 6 0"/></g>
+    <g id="i-health"><path d="m12 3 7.8 4.500v9L12 21l-7.8-4.500v-9z"/><path d="M12 8.500v7M8.5 12h7"/></g>
+    <g id="i-finance"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 16V8.500M8.8 11.5 12 8.300l3.2 3.2"/></g>
+    <g id="i-shield"><path d="M12 3 5 5.800v5.700c0 4.4 2.9 7.6 7 9.5 4.1-1.9 7-5.1 7-9.500V5.800z"/><path d="m9 12 2.2 2.200L15.3 10"/></g>
+    <g id="i-gauge"><path d="M4.5 17.500a8.5 8.5 0 1 1 15 0M12 14l3.5-4.5"/><circle cx="12" cy="14.5" r="1.2"/></g>
+    <g id="i-rupee"><path d="M7 5h10M7 9.500h10M7 5h3.500a4.5 4.5 0 0 1 0 9H7l7 6"/></g>
+    <g id="i-video"><rect x="3.5" y="6.5" width="11.5" height="11" rx="2.5"/><path d="m15 11 5.5-3v8L15 13"/></g>
+    <g id="i-chat"><path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4.5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM8 9.500h8M8 12.500h5"/></g>
+    <g id="i-phone"><path d="M6.5 4h3l1.5 4-2 1.500a11 11 0 0 0 5.5 5.500l1.5-2 4 1.500v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></g>
+    <g id="i-heart"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></g>
+    <g id="i-lock"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.5"/></g>
+    <g id="i-eyeoff"><path d="M4 4l16 16M9.5 5.500A10 10 0 0 1 12 5.200c5 0 8.5 4.3 9.5 6.800a13 13 0 0 1-3 4.200M6.2 7.500A13 13 0 0 0 2.5 12c1 2.5 4.5 6.8 9.5 6.800a9.5 9.5 0 0 0 4-.9"/></g>
+    <g id="i-users"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.500c0-3.3 2.7-5.5 6-5.500s6 2.2 6 5.500M16 5.700a3.2 3.2 0 0 1 0 5.600M17.5 14.500c2.1.7 3.5 2.5 3.5 5"/></g>
+    <g id="i-noform"><path d="M7 3.500h7l4 4V20H7zM4 4l16 16"/></g>
+    <g id="i-pin"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g>
+    <g id="i-pen"><path d="M4 20l1-4.500L16 4.500l3.5 3.500L8.5 19zM13.5 7l3.5 3.5"/></g>
+    <g id="i-moon"><path d="M19.5 14.500A8 8 0 0 1 9.5 4.500a8 8 0 1 0 10 10z"/></g>
+    <g id="i-check"><path d="m5 12.5 4.5 4.500L19 7.5"/></g>
+  </defs>
+</svg>
+
+
+<header class="hero hero-sub">
+  <div class="hero-sky" aria-hidden="true"></div>
+
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="assets/logo.webp" alt="" width="36" height="36"><span>Manas <i>Tej</i></span></a>
+    <nav id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <div class="drop here">
+        <button type="button" aria-expanded="false" aria-controls="who">Who it&rsquo;s for <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <div id="who" class="drop-panel">
+          <a href="for-teams.html"><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><span><b>HR &amp; leaders</b>See the real load</span></a>
+          <a href="individuals.html" aria-current="page"><span class="dot sky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></span><span><b>Mental wellness</b>For you and your family</span></a>
+          <a href="therapists.html"><span class="dot violet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg></span><span><b>Therapists &amp; listeners</b>Less paperwork</span></a>
+        </div>
+      </div>
+      <a href="team.html">Our team</a>
+      <a href="blog.html">Stories</a>
+      <button type="button" class="btn nav-cta-mobile" data-open="demo">Book a demo</button>
+    </nav>
+    <button type="button" class="btn nav-cta" data-open="demo">Book a demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+
+  <div class="hero-main">
+  <main id="main" class="hero-copy">
+    <h1>Care for your mind and body, <em>before it turns serious.</em></h1>
+    <p>Small daily habits, early warning signs you can act on, and real help a few taps away. Your employer never sees the personal side.</p>
+    <div class="actions"><a class="btn btn-disc" href="mailto:info@manastej.com?subject=Join%20the%20Manastej%20waitlist">Join the waitlist <span class="disc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a class="ghost" href="features.html">See every feature <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </main>
+  <div class="show">
+    <img class="show-art show-lotus" src="assets/lotus.webp" alt="" width="900" height="820">
+    <div class="mock"><div class="mock-h"><b>Daily Tracker</b><span>Example</span></div>
+      <div class="scale"><span>Energy</span><span class="dots" role="img" aria-label="3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+      <div class="sleep"><span>Sleep last night</span><b>6 h 45 m</b><small>goal 8 h</small><span class="track"><i style="width:84%"></i></span></div>
+      <p class="mood"><b>What lifted you</b>A walk after lunch and dinner before 9</p>
+      <p class="mood low"><b>What drained you</b>Calls after 10 p.m.</p>
+      <p class="sign">Only you can see this.</p></div>
+  </div>
+  </div>
+  <div class="tiles tiles-3">
+    <button type="button" class="tile tile-s" data-open="dost"><span class="tile-h"><span class="dot violet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg></span><svg class="ic lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></span><b>Mann Ka Dost</b><span class="tile-p">An AI companion, any hour, with a handover to a real person</span></button>
+    <button type="button" class="tile tile-s" data-open="listener"><span class="tile-h"><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></span><svg class="ic lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></span><b>A trained peer listener</b><span class="tile-p">Human to human, on a call. See who is free right now</span></button>
+    <button type="button" class="tile tile-s" data-open="humdard"><span class="tile-h"><span class="dot sky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg></span><svg class="ic lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></span><b>A licensed therapist</b><span class="tile-p">Humdard video sessions, booked in a few taps</span></button>
+  </div>
+</header>
+
+<div class="page">
+
+<section class="solutions kit" id="life-kit">
+  <div class="sol-copy">
+    <p class="label">Life Kit</p>
+    <h2>Daily habits, sorted <em>one easy step at a time.</em></h2>
+    <p>Prediabetes, high BP, fatty liver, thyroid trouble and PCOS usually start in ordinary days. Life Kit learns how you live, flags the warning signs early, and adjusts your plan every morning.</p>
+    <p class="plain"><b>A wellness guide, not a diagnosis.</b> It works alongside your doctor.</p>
+  </div>
+  <div class="card"><ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Real Indian food, or the food you prefer</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>About 10 minutes of prep</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>English, Hindi, Tamil and global languages</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Tells you which specialist to see, when it matters</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>A report for your doctor</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Your employer never sees it</li></ul></div>
+</section>
+
+<section class="block" id="every-day">
+  <div class="head"><p class="label">Every day</p><h2>Most wellness apps ask you to do more. <em>This one makes it light.</em></h2></div>
+  <div class="cards">
+    <article class="card"><span class="dot sky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>A routine that bends</h3><p>Dinacharya is a daily plan that follows your energy, with breathing or grounding in 3 to 10 minutes.</p></article>
+    <article class="card"><span class="dot violet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg></span><h3>A garden, not a streak</h3><p>Teju&rsquo;s garden grows when you show up and never punishes a missed day.</p></article>
+    <article class="card"><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Private unless you choose</h3><p>You decide what summary your therapist sees. Your journal and private chats are never shared.</p></article>
+  </div>
+</section>
+
+<section class="split" id="for-you">
+  <div class="head"><p class="label">Who it&rsquo;s for</p><h2>Not only <em>employees.</em></h2><p>Sessions and notes in English, Hindi, Bengali and Tamil.</p></div>
+  <dl class="people-for">
+    <div><dt>Working adults</dt><dd>Through your company, or on your own, pay as you go</dd></div>
+    <div><dt>Students</dt><dd>Exam pressure, placements, moving city, being far from home</dd></div>
+    <div><dt>Children, with a guardian</dt><dd>Age-appropriate sessions, booked and consented by a parent</dd></div>
+    <div><dt>Parents and caregivers</dt><dd>The load nobody counts at home either</dd></div>
+    <div><dt>Elders</dt><dd>Simple screens, and video sessions in their own language</dd></div>
+  </dl>
+</section>
+
+<aside class="safety"><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></span><p><b>Real help before anything else.</b> If anything you share suggests you are at risk, the app points you to professional or urgent help first, including in Hindi and Hinglish.</p></aside>
+
+<section class="start" id="start">
+  <div class="start-copy">
+    <p class="label">Join us</p>
+    <h2>For you, your family <em>or your whole team.</em></h2>
+    <p>Join the waitlist for the web app and the phone app, and tell us who it is for.</p>
+  </div>
+  <a class="btn" href="mailto:info@manastej.com?subject=Join%20the%20Manastej%20waitlist">Join the waitlist <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a class="consult" href="for-teams.html"><span class="chip"><svg class="ic lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg></span><span><b>Bringing a company?</b>See Manastej for HR</span></a>
+  <img class="knot" src="assets/knot.webp" alt="" loading="lazy" width="900" height="900">
+</section>
+
+<footer>
+  <div class="foot-brand">
+    <a class="brand" href="index.html"><img src="assets/logo.webp" alt="" width="36" height="36" loading="lazy"><span>Manas <i>Tej</i></span></a>
+    <p>Volatile world. Steady minds.</p>
+  </div>
+  <nav aria-label="Footer">
+    <div><h2>Who it&rsquo;s for</h2><a href="for-teams.html">HR &amp; leaders</a><a href="individuals.html">Mental wellness</a><a href="therapists.html">Therapists &amp; listeners</a></div>
+    <div><h2>Manastej</h2><a href="features.html">Features</a><a href="team.html">Our team</a><a href="blog.html">Stories</a></div>
+    <div><h2>Contact</h2><a href="mailto:info@manastej.com">info@manastej.com</a><a href="tel:+919903812807">+91 99038 12807</a><a href="https://www.instagram.com/manastej_healing/">Instagram</a></div>
+  </nav>
+  <div class="foot-end">
+    <p>In immediate danger in India, call <a href="tel:112">112</a>. For free mental health support, call Tele-MANAS on <a href="tel:14416">14416</a>.</p>
+    <small>&copy; <span id="year">2026</span> Manastej. Made in India. DPDP &amp; GDPR aligned.</small>
+  </div>
+</footer>
+</div>
+
+<!-- Detail panel: content comes from script.js -->
+<dialog id="detail" aria-labelledby="detail-title">
+  <button type="button" class="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div id="detail-body"></div>
+</dialog>
+
+<dialog id="demo" aria-labelledby="demo-title">
+  <button type="button" class="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <h2 id="demo-title">Book a 20-minute demo</h2>
+  <p>Bring one department. This opens a ready-to-send request in your email app.</p>
+  <form novalidate>
+    <div class="pair"><label>Name<input id="demo-name" name="name" autocomplete="name" required></label>
+    <label>Work email<input id="demo-email" name="email" type="email" autocomplete="email" required></label></div>
+    <div class="pair"><label>Company<input id="demo-company" name="company" autocomplete="organization" required></label>
+    <label>Role<input id="demo-role" name="role" autocomplete="organization-title"></label></div>
+    <div class="pair"><label>Team size<input id="demo-size" name="size" inputmode="numeric"></label>
+    <label>Phone<input id="demo-phone" name="phone" type="tel" autocomplete="tel"></label></div>
+    <label>Preferred date and time<input id="demo-when" name="when"></label>
+    <p class="form-note" role="status"></p>
+    <button class="btn" type="submit">Write email <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+
+</body>
+</html>

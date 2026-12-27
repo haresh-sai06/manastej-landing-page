@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every feature | Manastej</title>
+<meta name="description" content="Everything in Manastej: fair work tools for teams, private care for people, and a clinical ledger for therapists.">
+<meta name="theme-color" content="#c2ebe4">
+<link rel="icon" type="image/webp" sizes="32x32" href="assets/favicon-32.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500..600;1,6..72,500..600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="features">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icon set, referenced with <use> -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="i-arrow"><path d="M4 12h15M13 6l6 6-6 6"/></g>
+    <g id="i-plus"><circle cx="12" cy="12" r="9"/><path d="M12 8.5v7M8.5 12h7"/></g>
+    <g id="i-play"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.8v6.4l5-3.2z" fill="currentColor"/></g>
+    <g id="i-chevron"><path d="m6 9 6 6 6-6"/></g>
+    <g id="i-close"><path d="M6 6l12 12M18 6 6 18"/></g>
+    <g id="i-box"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.400z"/><path d="m4 7.4 8 4.6 8-4.600M12 12v9.2"/></g>
+    <g id="i-chart"><path d="M4 4v16h16"/><path d="m7.5 14.5 4-4 3 2.5 5-6M15.5 7h4v4"/></g>
+    <g id="i-calendar"><rect x="4" y="5" width="16" height="15.5" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></g>
+    <g id="i-brain"><path d="M12 5.500v13M12 5.500A2.6 2.6 0 0 0 7 6.300a3 3 0 0 0-2.3 4.2 3 3 0 0 0 .5 5A2.9 2.9 0 0 0 8 19.300a2.5 2.5 0 0 0 4-.8M12 5.500a2.6 2.6 0 0 1 5 .8 3 3 0 0 1 2.3 4.2 3 3 0 0 1-.5 5 2.9 2.9 0 0 1-2.8 3.8 2.5 2.5 0 0 1-4-.8M8.5 10v4M15.5 10v4"/></g>
+    <g id="i-layers"><path d="m12 3.5 8 4-8 4-8-4zM4 12l8 4 8-4M4 16.300l8 4 8-4"/></g>
+    <g id="i-cloud"><path d="M7 18.500a4.3 4.3 0 0 1-.4-8.6 5.7 5.7 0 0 1 11-.3 4.5 4.5 0 0 1-.4 8.900z"/></g>
+    <g id="i-leaf"><path d="M20 4c-8-.5-13 2.5-13 8.5 0 1.7.5 3 1.3 4 5.2 1 11.7-2.5 11.7-12.500zM4 20c2-5 5.5-8.5 10-10.5"/><path d="M7 12.500c-1.8 0-3 .8-3.5 2.5"/></g>
+    <g id="i-bag"><path d="M5 8h14l-1 12H6zM8.5 8a3.5 3.5 0 0 1 7 0M9 12.500a3 3 0 0 0 6 0"/></g>
+    <g id="i-health"><path d="m12 3 7.8 4.500v9L12 21l-7.8-4.500v-9z"/><path d="M12 8.500v7M8.5 12h7"/></g>
+    <g id="i-finance"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 16V8.500M8.8 11.5 12 8.300l3.2 3.2"/></g>
+    <g id="i-shield"><path d="M12 3 5 5.800v5.700c0 4.4 2.9 7.6 7 9.5 4.1-1.9 7-5.1 7-9.500V5.800z"/><path d="m9 12 2.2 2.200L15.3 10"/></g>
+    <g id="i-gauge"><path d="M4.5 17.500a8.5 8.5 0 1 1 15 0M12 14l3.5-4.5"/><circle cx="12" cy="14.5" r="1.2"/></g>
+    <g id="i-rupee"><path d="M7 5h10M7 9.500h10M7 5h3.500a4.5 4.5 0 0 1 0 9H7l7 6"/></g>
+    <g id="i-video"><rect x="3.5" y="6.5" width="11.5" height="11" rx="2.5"/><path d="m15 11 5.5-3v8L15 13"/></g>
+    <g id="i-chat"><path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4.5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM8 9.500h8M8 12.500h5"/></g>
+    <g id="i-phone"><path d="M6.5 4h3l1.5 4-2 1.500a11 11 0 0 0 5.5 5.500l1.5-2 4 1.500v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></g>
+    <g id="i-heart"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></g>
+    <g id="i-lock"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.5"/></g>
+    <g id="i-eyeoff"><path d="M4 4l16 16M9.5 5.500A10 10 0 0 1 12 5.200c5 0 8.5 4.3 9.5 6.800a13 13 0 0 1-3 4.200M6.2 7.500A13 13 0 0 0 2.5 12c1 2.5 4.5 6.8 9.5 6.800a9.5 9.5 0 0 0 4-.9"/></g>
+    <g id="i-users"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.500c0-3.3 2.7-5.5 6-5.500s6 2.2 6 5.500M16 5.700a3.2 3.2 0 0 1 0 5.600M17.5 14.500c2.1.7 3.5 2.5 3.5 5"/></g>
+    <g id="i-noform"><path d="M7 3.500h7l4 4V20H7zM4 4l16 16"/></g>
+    <g id="i-pin"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g>
+    <g id="i-pen"><path d="M4 20l1-4.500L16 4.500l3.5 3.500L8.5 19zM13.5 7l3.5 3.5"/></g>
+    <g id="i-moon"><path d="M19.5 14.500A8 8 0 0 1 9.5 4.500a8 8 0 1 0 10 10z"/></g>
+    <g id="i-check"><path d="m5 12.5 4.5 4.500L19 7.5"/></g>
+  </defs>
+</svg>
+
+
+<header class="hero hero-sub">
+  <div class="hero-sky" aria-hidden="true"></div>
+
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="assets/logo.webp" alt="" width="36" height="36"><span>Manas <i>Tej</i></span></a>
+    <nav id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="features.html" aria-current="page">Features</a>
+      <div class="drop">
+        <button type="button" aria-expanded="false" aria-controls="who">Who it&rsquo;s for <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <div id="who" class="drop-panel">
+          <a href="for-teams.html"><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><span><b>HR &amp; leaders</b>See the real load</span></a>
+          <a href="individuals.html"><span class="dot sky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></span><span><b>Mental wellness</b>For you and your family</span></a>
+          <a href="therapists.html"><span class="dot violet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg></span><span><b>Therapists &amp; listeners</b>Less paperwork</span></a>
+        </div>
+      </div>
+      <a href="team.html">Our team</a>
+      <a href="blog.html">Stories</a>
+      <button type="button" class="btn nav-cta-mobile" data-open="demo">Book a demo</button>
+    </nav>
+    <button type="button" class="btn nav-cta" data-open="demo">Book a demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+
+  <div class="hero-main">
+  <main id="main" class="hero-copy">
+    <h1>Everything inside <em>one app.</em></h1>
+    <p>Work tools that keep the load fair, and private care that stays with the person. Here is what each part does.</p>
+    <div class="actions"><button type="button" class="btn" data-open="demo">Book a demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="ghost" href="index.html#product">See it by role <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </main>
+  <div class="show">
+    <img class="show-art show-ribbon" src="assets/ribbon.webp" alt="" width="900" height="640">
+    <div class="mock"><div class="mock-h"><b>My Shield</b><span>Example</span></div>
+      <div class="weeks">
+          <span><b>2 h</b><i class="over" style="--h:12%"></i>This week</span><span><b>9 h</b><i class="near" style="--h:50%"></i>Next week</span><span><b>14 h</b><i style="--h:78%"></i>In 2 weeks</span><span><b>17 h</b><i style="--h:94%"></i>In 3 weeks</span>
+        </div>
+        <div class="ask">
+          <p><b>New request: monthly report</b>4 hours, asked for this Friday</p>
+          <div class="choices" role="group" aria-label="Try a reply">
+            <button type="button" data-reply="Accepted. It now sits in this week, and your lead can see you are over your free hours.">Accept</button><button type="button" data-reply="&ldquo;I&rsquo;m full this week. I can start this on Monday. Does that work?&rdquo;" aria-pressed="true">Defer</button><button type="button" data-reply="&ldquo;I&rsquo;m full this week. A teammate has time for this, so I&rsquo;ve suggested them.&rdquo;">Pass on</button><button type="button" data-reply="&ldquo;I&rsquo;m full this week. I&rsquo;ve asked our lead which task should come first.&rdquo;">Ask lead</button>
+          </div>
+          <p class="reply" aria-live="polite">&ldquo;I&rsquo;m full this week. I can start this on Monday. Does that work?&rdquo;</p>
+        </div></div>
+  </div>
+  </div>
+</header>
+
+<div class="page">
+
+<section class="block" id="work-tools">
+  <div class="head"><p class="label">At work</p><h2>Keep the load <em>fair.</em></h2></div>
+  <div class="feats"><div><span class="dot sky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>My Shield</h3><p>Your free hours this week and the next three, with polite replies when you are full.</p></div><div><span class="dot violet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gauge"/></svg></span><h3>Team Capacity</h3><p>How full each team is against a healthy 70&ndash;80%, with a forecast up to a year.</p></div><div><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Fair Assign</h3><p>Who should take the next task, by free hours, past fairness and skill fit.</p></div><div><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>VUCA Intelligence</h3><p>Change scored team by team, with a warning when it jumps and a step to calm it.</p></div><div><span class="dot sky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rupee"/></svg></span><h3>Load Debt</h3><p>Hours over a healthy limit, logged like money owed and priced in rupees.</p></div><div><span class="dot violet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"/></svg></span><h3>Load Budgets</h3><p>An hours budget for each team, with warnings at 80% and 100%.</p></div><div><span class="dot violet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Impact Simulator</h3><p>The cost of a new project or a moved deadline, before anyone says yes.</p></div><div><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></span><h3>Copilot AI</h3><p>Plain answers to HR questions, from team-level data only.</p></div><div><span class="dot sky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eyeoff"/></svg></span><h3>My Data</h3><p>Exactly what your company holds about you, and the same team numbers HR sees.</p></div></div>
+</section>
+
+<section class="solutions stack" id="care">
+  <div class="sol-copy"><p class="label">Private care</p><h2>Look after the <em>person.</em></h2></div>
+  <div class="feats"><div><span class="dot sky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg></span><h3>Humdard</h3><p>Video therapy with a licensed psychologist, a summary after, and a Healing Plan.</p></div><div><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Peer listeners</h3><p>A trained listener on a call. Save the ones you like, and move up to a clinician any time.</p></div><div><span class="dot violet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg></span><h3>Mann Ka Dost</h3><p>An AI companion at any hour, with safety limits and a handover to a person.</p></div><div><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg></span><h3>Life Kit</h3><p>Early signs for your body and a plan that adjusts every morning. Not a diagnosis.</p></div><div><span class="dot sky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gauge"/></svg></span><h3>Daily Tracker</h3><p>Energy, sleep, stress, focus and mood in about 30 seconds.</p></div><div><span class="dot violet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>Dinacharya &amp; Sadhana</h3><p>A daily routine that bends to your energy, with breathing and grounding in 3 to 10 minutes.</p></div><div><span class="dot violet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cloud"/></svg></span><h3>Tideways &amp; Teju&rsquo;s garden</h3><p>A place to set a worry down, and a calm 3D garden with no streaks to lose.</p></div><div><span class="dot lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg></span><h3>Journal</h3><p>Your own words, never shared.</p></div><div><span class="dot sky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bag"/></svg></span><h3>Arogya Hub</h3><p>A wellness store and wallet inside the app.</p></div></div>
+</section>
+
+<section class="split" id="clinicians">
+  <div class="head"><p class="label">For therapists</p><h2>Less paperwork, <em>more listening.</em></h2><p>India&rsquo;s first AI clinical ledger. <a href="therapists.html">See the therapist page</a>.</p></div>
+  <ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>AI drafts notes and a plan in English, Hindi, Bengali or Tamil</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>You check every line and sign before anything is shared</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Recording starts only after the client says yes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Schedule, clients and earnings in one place</li></ul>
+</section>
+
+<section class="start" id="start">
+  <div class="start-copy">
+    <p class="label">Get started</p>
+    <h2>See it with <em>your own team.</em></h2>
+    <p>Bring one department. We show you how full it is, what it costs in rupees, and the first three fixes.</p>
+  </div>
+  <button type="button" class="btn" data-open="demo">Book a demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  <a class="consult" href="tel:+919903812807"><span class="chip"><svg class="ic lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>Prefer to talk?</b>+91 99038 12807</span></a>
+  <img class="knot" src="assets/knot.webp" alt="" loading="lazy" width="900" height="900">
+</section>
+
+<footer>
+  <div class="foot-brand">
+    <a class="brand" href="index.html"><img src="assets/logo.webp" alt="" width="36" height="36" loading="lazy"><span>Manas <i>Tej</i></span></a>
+    <p>Volatile world. Steady minds.</p>
+  </div>
+  <nav aria-label="Footer">
+    <div><h2>Who it&rsquo;s for</h2><a href="for-teams.html">HR &amp; leaders</a><a href="individuals.html">Mental wellness</a><a href="therapists.html">Therapists &amp; listeners</a></div>
+    <div><h2>Manastej</h2><a href="features.html">Features</a><a href="team.html">Our team</a><a href="blog.html">Stories</a></div>
+    <div><h2>Contact</h2><a href="mailto:info@manastej.com">info@manastej.com</a><a href="tel:+919903812807">+91 99038 12807</a><a href="https://www.instagram.com/manastej_healing/">Instagram</a></div>
+  </nav>
+  <div class="foot-end">
+    <p>In immediate danger in India, call <a href="tel:112">112</a>. For free mental health support, call Tele-MANAS on <a href="tel:14416">14416</a>.</p>
+    <small>&copy; <span id="year">2026</span> Manastej. Made in India. DPDP &amp; GDPR aligned.</small>
+  </div>
+</footer>
+</div>
+
+<!-- Detail panel: content comes from script.js -->
+<dialog id="detail" aria-labelledby="detail-title">
+  <button type="button" class="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div id="detail-body"></div>
+</dialog>
+
+<dialog id="demo" aria-labelledby="demo-title">
+  <button type="button" class="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <h2 id="demo-title">Book a 20-minute demo</h2>
+  <p>Bring one department. This opens a ready-to-send request in your email app.</p>
+  <form novalidate>
+    <div class="pair"><label>Name<input id="demo-name" name="name" autocomplete="name" required></label>
+    <label>Work email<input id="demo-email" name="email" type="email" autocomplete="email" required></label></div>
+    <div class="pair"><label>Company<input id="demo-company" name="company" autocomplete="organization" required></label>
+    <label>Role<input id="demo-role" name="role" autocomplete="organization-title"></label></div>
+    <div class="pair"><label>Team size<input id="demo-size" name="size" inputmode="numeric"></label>
+    <label>Phone<input id="demo-phone" name="phone" type="tel" autocomplete="tel"></label></div>
+    <label>Preferred date and time<input id="demo-when" name="when"></label>
+    <p class="form-note" role="status"></p>
+    <button class="btn" type="submit">Write email <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+
+</body>
+</html>

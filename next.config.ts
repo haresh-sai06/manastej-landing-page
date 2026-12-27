@@ -1,20 +1,33 @@
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
-// Legacy paths that the source design does not have. New design pages are real routes.
-const retired = [
-  { source: "/privacy", destination: "/" },
-  { source: "/features", destination: "/" },
-  { source: "/for-teams", destination: "/for-hr" },
-  { source: "/individuals", destination: "/wellness" },
-];
+const landingPages: Record<string, string> = {
+  "/": "index",
+  "/team": "team",
+  "/features": "features",
+  "/for-hr": "for-teams",
+  "/for-teams": "for-teams",
+  "/wellness": "individuals",
+  "/individuals": "individuals",
+  "/therapists": "therapists",
+  "/blog": "blog",
+};
 
 export default function nextConfig(phase: string): NextConfig {
   return {
-    // Keep live development from replacing the production preview's assets.
     distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
+    async rewrites() {
+      return {
+        beforeFiles: Object.entries(landingPages).map(([source, page]) => ({
+          source,
+          destination: "/" + page + ".html",
+        })),
+        afterFiles: [],
+        fallback: [],
+      };
+    },
     async redirects() {
-      return retired.map((r) => ({ ...r, permanent: false }));
+      return [{ source: "/privacy", destination: "/", permanent: false }];
     },
   };
 }
