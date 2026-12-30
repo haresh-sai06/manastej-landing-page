@@ -684,3 +684,6 @@ dialog .actions { margin-top: 24px; } dialog .actions .btn { margin-top: 0; }
 .foot-brand .brand { width: max-content; }
 .foot-brand .brand img { width: 34px; height: 34px; object-fit: cover; border-radius: 50%; }
 .foot-brand .brand span { transform: translateY(.08em); }
+
+/* Keep the leadership cards on one row when the viewport has room. */
+@media (min-width: 960px) { .cards.team-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
